@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://dot-and-sphere.vercel.app/sitemap.xml
+# AI Agent Instructions: https://dot-and-sphere.vercel.app/llms.txt
+# OpenAPI Specification: https://dot-and-sphere.vercel.app/openapi.json

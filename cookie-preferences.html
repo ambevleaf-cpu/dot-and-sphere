@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Preferences — dot and sphere</title>
+  <meta name="description" content="Manage strictly necessary, performance telemetry, and UI preference cookie consent controls on dot and sphere." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/cookie-preferences" />
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cookie Preferences — dot and sphere" />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/cookie-preferences" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <style>
+    .prefs-wrap { max-width: 780px; margin: 0 auto; }
+    .prefs-card { background: var(--c-50); border: 1px solid var(--c-400); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+    .pref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--c-200);
+      border: 1px solid var(--c-400);
+    }
+    .pref-row strong { display: block; font-size: 15px; color: var(--c-900); margin-bottom: 4px; }
+    .pref-row span { display: block; font-size: 13px; color: var(--c-600); }
+    .pref-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-900); cursor: pointer; }
+    .pref-status {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--c-900);
+      color: var(--c-50);
+      font-size: 13px;
+      display: none;
+    }
+    .pref-status.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="status-chip"><span class="pulse-dot"></span><span class="mono">PRIVACY CONTROLS</span></div>
+      <h1 style="font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px;">Cookie Preferences</h1>
+      <p class="section-desc">Inspect and customize your active privacy and storage settings for dot and sphere.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prefs-wrap">
+      <div class="prefs-card">
+        <div class="pref-row">
+          <div>
+            <strong>Strictly Necessary Cookies</strong>
+            <span>Required for security, CSRF protection, and saving your consent choice. Always active.</span>
+          </div>
+          <input type="checkbox" checked disabled />
+        </div>
+
+        <div class="pref-row">
+          <div>
+            <strong>Performance Telemetry</strong>
+            <span>Optional anonymous diagnostics to monitor page load reliability.</span>
+          </div>
+          <input id="page-ck-analytics" type="checkbox" />
+        </div>
+
+        <div class="pref-row">
+          <div>
+            <strong>Region &amp; UI Preferences</strong>
+            <span>Remembers your preferred documentation and regional display choices.</span>
+          </div>
+          <input id="page-ck-region" type="checkbox" />
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+          <button id="save-prefs-btn" type="button" class="btn btn-primary">Save My Preferences</button>
+          <button id="accept-all-prefs-btn" type="button" class="btn btn-secondary">Accept All</button>
+          <button id="essential-prefs-btn" type="button" class="btn btn-secondary">Essential Only</button>
+        </div>
+
+        <div id="prefs-status" class="pref-status" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/shared/site.js"></script>
+  <script>
+    const KEY = 'dot_sphere_cookie_consent_v1';
+    const analyticsEl = document.getElementById('page-ck-analytics');
+    const regionEl = document.getElementById('page-ck-region');
+    const statusEl = document.getElementById('prefs-status');
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      analyticsEl.checked = Boolean(saved.analytics);
+      regionEl.checked = Boolean(saved.region);
+    } catch (_) {}
+
+    function persist(mode, analytics, region) {
+      analyticsEl.checked = analytics;
+      regionEl.checked = region;
+      localStorage.setItem(KEY, JSON.stringify({
+        mode,
+        necessary: true,
+        analytics,
+        region,
+        updatedAt: new Date().toISOString(),
+      }));
+      statusEl.textContent = `Preferences saved (${mode}) at ${new Date().toLocaleTimeString()}.`;
+      statusEl.classList.add('visible');
+    }
+
+    document.getElementById('save-prefs-btn').addEventListener('click', () => {
+      persist('custom', analyticsEl.checked, regionEl.checked);
+    });
+    document.getElementById('accept-all-prefs-btn').addEventListener('click', () => {
+      persist('all', true, true);
+    });
+    document.getElementById('essential-prefs-btn').addEventListener('click', () => {
+      persist('essential', false, false);
+    });
+  </script>
+</body>
+</html>

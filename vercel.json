@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": [
+      "/((?!api/|images/|shared/|components/|app\\.js|favicon\\.ico|robots\\.txt|sitemap\\.xml|openapi\\.json|llms.*\\.txt|\\.well-known/).*)"
+    ]
+  },
+  "rewrites": [
+    { "source": "/service", "destination": "/services" },
+    { "source": "/case-study", "destination": "/work" },
+    { "source": "/case-studies", "destination": "/work" },
+    { "source": "/contract", "destination": "/legal" },
+    { "source": "/legal-contract", "destination": "/legal" },
+    { "source": "/privacy-policy", "destination": "/privacy" },
+    { "source": "/terms-and-condition", "destination": "/terms" },
+    { "source": "/cookie-policy", "destination": "/cookies" },
+    { "source": "/cookie-preference", "destination": "/cookie-preferences" },
+    { "source": "/documentation", "destination": "/docs" }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/api-catalog",
+      "headers": [
+        { "key": "Content-Type", "value": "application/linkset+json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+      ]
+    }
+  ]
+}

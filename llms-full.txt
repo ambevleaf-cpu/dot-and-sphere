@@ -1,0 +1,29 @@
+# dot and sphere — Complete Platform & Engineering Reference
+
+> Headquartered in India, serving select clients worldwide. Primary contact: `connect.btonot@gmail.com`. Live site: `https://dot-and-sphere.vercel.app`.
+
+## 1. Company Positioning
+**dot and sphere** is a boutique software solutions studio that intentionally limits concurrent client engagements so senior engineers can focus deeply on system architecture, security boundaries, data integrity, and UI precision.
+
+### How We Differ
+1. **AI Code Generators vs. dot and sphere**: AI generates isolated code snippets quickly, often missing tenant isolation, idempotency on retried webhooks, and cohesive architecture. We use AI selectively for speed while experienced engineers design, test, and own the production system end-to-end.
+2. **In-House Hiring vs. dot and sphere**: Hiring specialized cloud, AI, security, and 3D/UI engineers can take months. We plug in as an aligned unit alongside your leadership, ship the foundation cleanly, and hand over full code and documentation ownership without lock-in.
+3. **Mass IT Companies vs. dot and sphere**: High-volume agencies juggle hundreds or thousands of concurrent clients with rotating staff. We work with a select few clients at a time for principal-level detailing and direct engineer-to-client access.
+
+## 2. Six Core Software Services
+1. **Cloud Platforms & Multi-Tenant SaaS**: Multi-tenant isolation, Infrastructure as Code (IaC), CI/CD pipelines, and automated provisioning/rollbacks.
+2. **Applied AI & Autonomous Workflows**: Private semantic retrieval (RAG), guardrailed tool-calling workflows, and evaluation/cost-control harnesses.
+3. **Zero-Trust Security & Compliance**: Enterprise SSO (OIDC, SAML, OAuth), granular RBAC, encrypted key management, audit logging, and CI security scanning.
+4. **Real-Time Data Lakes & Telemetry**: Streaming ingestion, analytical data modeling, usage metering/billing pipelines, and operational dashboards.
+5. **Web, Mobile & 3D Spatial Apps**: Design systems, responsive enterprise web apps, iOS/Android mobile engineering, and Three.js / WebGL spatial UI.
+6. **Global API Mesh & Enterprise Sync**: Typed REST/GraphQL/RPC gateways, idempotent webhook workers, and ERP/CRM/payment integrations.
+
+## 3. Engagement Models
+- **Dedicated Product Pod**: Sprint-ready senior engineers embedded directly in your GitHub/GitLab workflow with full IP ownership.
+- **End-to-End SaaS Platform**: Full lifecycle build covering cloud, security, AI/data, web/mobile UI, launch, and handover docs.
+- **Global Cloud & SRE**: Ongoing infrastructure cost tuning, database/API performance tuning, security reviews, and incident runbooks.
+
+## 4. Machine-Readable APIs
+- `GET https://dot-and-sphere.vercel.app/api/services` — Returns JSON service catalog and engagement options.
+- `POST https://dot-and-sphere.vercel.app/api/contact` — Accepts `{ name, email, company, phone, service, engagement, timeline, notes }` JSON and delivers a formatted scope brief to the engineering leads (`connect.btonot@gmail.com`).
+- `GET https://dot-and-sphere.vercel.app/openapi.json` — OpenAPI 3.1 contract.

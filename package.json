@@ -1,0 +1,11 @@
+{
+  "name": "dot-and-sphere",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.11.4"
+  }
+}

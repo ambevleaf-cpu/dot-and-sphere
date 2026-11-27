@@ -1,0 +1,170 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "dot and sphere Public Capabilities & Scoping API",
+    "version": "1.0.0",
+    "summary": "Discover dot and sphere software engineering services, engagement models, and submit project scoping inquiries.",
+    "description": "Programmatic interface for AI agents, developer tools, and client integrations interacting with dot and sphere (https://dot-and-sphere.vercel.app).",
+    "contact": {
+      "name": "dot and sphere Engineering",
+      "url": "https://dot-and-sphere.vercel.app/contact",
+      "email": "connect.btonot@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://dot-and-sphere.vercel.app",
+      "description": "Production Vercel Deployment"
+    }
+  ],
+  "paths": {
+    "/api/services": {
+      "get": {
+        "operationId": "listServices",
+        "summary": "List core software services and engagement models",
+        "description": "Returns structured JSON describing dot and sphere's 6 core engineering services, engagement models, comparison positioning, and official contact channels.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Optional filter by service category (`cloud-ai`, `security-data`, or `product-mesh`).",
+            "schema": {
+              "type": "string",
+              "enum": ["cloud-ai", "security-data", "product-mesh"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Service catalog returned cleanly",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "company": { "type": "string" },
+                    "url": { "type": "string", "format": "uri" },
+                    "services": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "category": { "type": "string" },
+                          "title": { "type": "string" },
+                          "summary": { "type": "string" },
+                          "capabilities": {
+                            "type": "array",
+                            "items": { "type": "string" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid category filter parameter",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contact": {
+      "post": {
+        "operationId": "submitProjectInquiry",
+        "summary": "Submit a software project inquiry to dot and sphere",
+        "description": "Sends a structured project scoping brief directly to dot and sphere's engineering leads via Resend.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "notes"],
+                "properties": {
+                  "name": { "type": "string", "description": "Full name of the requester" },
+                  "email": { "type": "string", "format": "email", "description": "Work email address" },
+                  "company": { "type": "string", "description": "Optional company or organization name" },
+                  "phone": { "type": "string", "description": "Optional phone or WhatsApp number" },
+                  "service": { "type": "string", "description": "Primary service area requested" },
+                  "engagement": { "type": "string", "description": "Preferred engagement model" },
+                  "timeline": { "type": "string", "description": "Target launch window" },
+                  "notes": { "type": "string", "description": "Detailed scope, goals, and architecture needs" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inquiry queued/sent via Resend",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "id": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed for missing or malformed fields",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "405": {
+            "description": "HTTP method not allowed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream email provider error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["ok", "error"],
+        "properties": {
+          "ok": { "type": "boolean", "example": false },
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "hint"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "hint": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

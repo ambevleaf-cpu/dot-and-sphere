@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Policy — dot and sphere</title>
+  <meta name="description" content="Cookie Policy describing strictly necessary storage keys and optional consent preferences used on dot and sphere." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/cookies" />
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cookie Policy — dot and sphere" />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/cookies" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <style>
+    .legal-wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .legal-card { background: var(--c-50); border: 1px solid var(--c-400); border-radius: 16px; padding: 28px; }
+    .legal-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .legal-card p { font-size: 14.5px; color: var(--c-600); line-height: 1.7; }
+    table.ck-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+    table.ck-table th, table.ck-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--c-200); }
+    table.ck-table th { background: var(--c-200); color: var(--c-900); font-weight: 700; }
+    table.ck-table td { color: var(--c-600); }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="status-chip"><span class="pulse-dot"></span><span class="mono">LEGAL • COOKIE POLICY</span></div>
+      <h1 style="font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px;">Cookie Policy</h1>
+      <p class="section-desc">Transparent explanation of browser storage and cookies used by dot and sphere.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-wrap">
+      <article class="legal-card">
+        <h2>1. How We Use Cookies &amp; Local Storage</h2>
+        <p>dot and sphere minimizes tracking. We do not run third-party ad-network trackers. We use browser storage strictly to remember your privacy consent choices, maintain form/session integrity, and optionally remember UI preferences.</p>
+      </article>
+
+      <article class="legal-card">
+        <h2>2. Categories &amp; Storage Keys</h2>
+        <table class="ck-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Key / Mechanism</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Strictly Necessary</strong></td>
+              <td class="mono">dot_sphere_cookie_consent_v1</td>
+              <td>Stores your consent decision so the cookie banner respects your choice across pages.</td>
+            </tr>
+            <tr>
+              <td><strong>Performance Telemetry</strong></td>
+              <td class="mono">Optional Flag</td>
+              <td>Enables anonymous page performance diagnostics when explicitly consented.</td>
+            </tr>
+            <tr>
+              <td><strong>Region Preferences</strong></td>
+              <td class="mono">Optional Flag</td>
+              <td>Remembers preferred documentation and regional view settings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="legal-card">
+        <h2>3. Managing Your Preferences</h2>
+        <p style="margin-bottom: 16px;">You can update or withdraw your consent at any time using our dedicated Cookie Preferences page.</p>
+        <a href="/cookie-preferences" class="btn btn-primary">Open Cookie Preferences →</a>
+      </article>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

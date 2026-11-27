@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dot and sphere API &amp; Engineering Documentation | Architecture &amp; Delivery Docs</title>
+  <meta name="description" content="Official dot and sphere API, onboarding, architecture, zero-trust security, and IP handover documentation for clients and AI developer agents." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/docs" />
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="dot and sphere API &amp; Engineering Documentation" />
+  <meta property="og:description" content="Client onboarding, modular SaaS standards, REST API response/error envelopes, and zero-trust security guidelines." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/docs" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <style>
+    .docs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start; }
+    .docs-sidebar {
+      position: sticky;
+      top: 96px;
+      background: var(--c-200);
+      border: 1px solid var(--c-400);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .docs-sidebar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-600); margin-bottom: 12px; }
+    .docs-nav { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .docs-nav a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--c-600);
+      transition: all 0.15s ease;
+    }
+    .docs-nav a:hover, .docs-nav a.active {
+      background: var(--c-50);
+      color: var(--c-900);
+    }
+    .docs-content { display: flex; flex-direction: column; gap: 28px; }
+    .doc-section {
+      background: var(--c-50);
+      border: 1px solid var(--c-400);
+      border-radius: 16px;
+      padding: 30px;
+    }
+    .doc-section h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .doc-section h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+    .doc-section p, .doc-section li { font-size: 14.5px; color: var(--c-600); line-height: 1.65; }
+    .doc-section ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .code-block {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--c-900);
+      color: var(--c-50);
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    @media (max-width: 960px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .docs-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="status-chip">
+        <span class="pulse-dot"></span>
+        <span class="mono">DOCUMENTATION PORTAL</span>
+      </div>
+      <h1 style="font-size: clamp(34px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; max-width: 780px; margin-bottom: 16px;">
+        Engineering Standards, Architecture &amp; Delivery Playbook.
+      </h1>
+      <p class="section-desc" style="max-width: 650px; font-size: 17px;">
+        How dot and sphere structures repositories, authentication, API contracts, security controls, and client handover.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar">
+        <h4>Documentation Index</h4>
+        <ul class="docs-nav">
+          <li><a href="#onboarding" class="active">1. Client Onboarding</a></li>
+          <li><a href="#architecture">2. Architecture Blueprints</a></li>
+          <li><a href="#api-auth">3. API &amp; Auth Standards</a></li>
+          <li><a href="#security-compliance">4. Security &amp; Zero-Trust</a></li>
+          <li><a href="#delivery-handover">5. Delivery &amp; IP Handover</a></li>
+        </ul>
+      </aside>
+
+      <div class="docs-content">
+        <article id="onboarding" class="doc-section">
+          <div class="section-kicker">01 // Getting Started</div>
+          <h2>Client Onboarding &amp; Discovery</h2>
+          <p>Every engagement begins with a structured technical discovery phase so expectations, boundaries, and deliverables are crystal clear before implementation starts.</p>
+          <ul>
+            <li><strong>Repository &amp; Access Setup:</strong> Dedicated GitHub/GitLab organization or client-owned repo with branch protection and CI checks enabled from day one.</li>
+            <li><strong>Architecture RFC:</strong> Written specification covering domain entities, tenant isolation strategy, third-party integrations, and deployment topology.</li>
+            <li><strong>Milestone Cadence:</strong> Weekly async updates paired with live staging demos so stakeholders inspect real working software continuously.</li>
+          </ul>
+        </article>
+
+        <article id="architecture" class="doc-section">
+          <div class="section-kicker">02 // System Design</div>
+          <h2>Modular Architecture Standards</h2>
+          <p>We avoid tangled monoliths and premature microservice sprawl by organizing systems around clear domain boundaries and typed interfaces.</p>
+          <ul>
+            <li><strong>Clear Layer Separation:</strong> Transport/API validation, domain services, and persistence adapters remain cleanly decoupled.</li>
+            <li><strong>Reproducible Environments:</strong> Infrastructure as Code (Terraform / container manifests) ensures staging and production match reliably.</li>
+            <li><strong>Graceful Failure Handling:</strong> Idempotency keys, dead-letter queues, and explicit timeouts prevent cascading failures.</li>
+          </ul>
+        </article>
+
+        <article id="api-auth" class="doc-section">
+          <div class="section-kicker">03 // Connectivity</div>
+          <h2>API &amp; Authentication Reference</h2>
+          <p>All APIs built by dot and sphere follow consistent versioning, strict input validation, and structured error envelopes.</p>
+          <pre class="code-block mono">// Standard API Response Envelope
+{
+  "ok": true,
+  "requestId": "req_01J...",
+  "data": {
+    "tenantId": "tn_...",
+    "status": "active"
+  }
+}
+
+// Standard Error Envelope
+{
+  "ok": false,
+  "requestId": "req_01J...",
+  "error": {
+    "code": "FORBIDDEN_TENANT_SCOPE",
+    "message": "Caller lacks permission for requested workspace."
+  }
+}</pre>
+        </article>
+
+        <article id="security-compliance" class="doc-section">
+          <div class="section-kicker">04 // Security</div>
+          <h2>Security &amp; Zero-Trust Baseline</h2>
+          <p>Security controls are verified in code review and CI rather than treated as a pre-launch checklist.</p>
+          <ul>
+            <li><strong>Authentication &amp; RBAC:</strong> OIDC/SAML enterprise SSO support, short-lived signed tokens, and server-side permission checks on every route.</li>
+            <li><strong>Data Protection:</strong> TLS in transit, encrypted secrets management (never hardcoded in client bundles), and strict tenant query scoping.</li>
+            <li><strong>Auditability:</strong> Structured immutable logs for administrative actions, role changes, and sensitive data access.</li>
+          </ul>
+        </article>
+
+        <article id="delivery-handover" class="doc-section">
+          <div class="section-kicker">05 // Ownership</div>
+          <h2>Delivery, Documentation &amp; IP Handover</h2>
+          <p>Upon milestone completion or final transition, your internal team receives complete operational control:</p>
+          <ul>
+            <li>100% source code and commit history under your organization's ownership.</li>
+            <li>Environment variable reference, deployment runbooks, and local setup guides.</li>
+            <li>Recorded or live architectural walkthroughs for your engineering staff.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

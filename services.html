@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — dot and sphere | Custom SaaS, Cloud, AI &amp; 3D Software Solutions (India)</title>
+  <meta name="description" content="Explore dot and sphere engineering services: multi-tenant cloud SaaS, applied AI workflows, zero-trust security, real-time telemetry, and web/mobile/3D spatial applications built in India for global teams." />
+  <meta name="keywords" content="custom SaaS engineering India, AI workflow integration, multi-tenant cloud architecture, zero-trust security SaaS, software studio India, dot and sphere services" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/services" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Services — dot and sphere | Global Software Engineering" />
+  <meta property="og:description" content="Boutique engineering precision: multi-tenant SaaS, applied AI, zero-trust security, data lakes, and interactive 3D web apps." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/services" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Services — dot and sphere | Global Software Engineering" />
+  <meta name="twitter:description" content="Explore how dot and sphere differs from generic AI snippets, slow in-house hiring, and mass-market IT outsourcing." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/services",
+        "logo": "https://dot-and-sphere.vercel.app/images/logo.png",
+        "areaServed": "Worldwide",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "connect.btonot@gmail.com"
+        },
+        "serviceType": [
+          "Cloud Platforms & Multi-Tenant SaaS",
+          "Applied AI & Autonomous Workflows",
+          "Zero-Trust Security & Compliance",
+          "Real-Time Data Lakes & Telemetry",
+          "Web, Mobile & 3D Spatial Apps",
+          "Global API Mesh & Enterprise Sync"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is dot and sphere different from large IT outsourcing companies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mass-market IT agencies serve thousands of clients simultaneously with rotating teams and template code. dot and sphere intentionally works with only a select few clients at a time so senior engineers can focus deeply on architecture, edge cases, security, and UI detailing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why not build everything purely with AI code generators?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI code generators produce isolated snippets quickly, but frequently overlook tenant data isolation, duplicate webhook protection, and unified long-term architecture. We use AI selectively as an accelerator while real engineers design, review, and own the production system."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the source code and intellectual property built by dot and sphere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The client owns 100% of custom source code, cloud configuration, and documentation upon milestone settlement, with clean repository handover and zero vendor lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI agents and developer tools inspect dot and sphere services programmatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can fetch /llms.txt, /openapi.json, GET /api/services, or request any main page with Accept: text/markdown."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/shared/site.css" />
+  <style>
+    :root {
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background-color: var(--c-50);
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--c-900);
+      outline-offset: 2px;
+    }
+
+    /* Full-Page Fixed 3D DNA Helix Canvas Background */
+    #dna-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ensure all page content sits cleanly above the DNA background */
+    #site-navbar,
+    main,
+    #site-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Floating Always-On-Top Glass Dock Navbar */
+    #site-navbar {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    #site-navbar .navbar {
+      position: static;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 247, 247, 0.56) 100%);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      box-shadow:
+        0 14px 34px rgba(38, 38, 38, 0.09),
+        0 1px 2px rgba(38, 38, 38, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      pointer-events: auto;
+      transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    #site-navbar.is-scrolled .navbar {
+      background: linear-gradient(135deg, rgba(247, 247, 247, 0.86) 0%, rgba(235, 235, 235, 0.78) 100%);
+      box-shadow:
+        0 18px 42px rgba(38, 38, 38, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    #site-navbar .nav-inner {
+      height: 64px;
+      padding: 0 14px 0 18px;
+    }
+
+    #site-navbar .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+
+    #site-navbar .nav-pill-group {
+      background-color: rgba(222, 222, 222, 0.72);
+      border: 1px solid rgba(179, 179, 179, 0.65);
+      padding: 4px;
+    }
+
+    #site-navbar .nav-pill-group a {
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+
+    #site-navbar .nav-pill-group a.active {
+      background-color: var(--c-900);
+      color: var(--c-50);
+      box-shadow: 0 3px 10px rgba(38, 38, 38, 0.22);
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #808080, #262626);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    /* Clean Architectural Sections (DNA Helix visible in background & margins) */
+    .section {
+      padding: 80px 0;
+      background-color: rgba(247, 247, 247, 0.88);
+    }
+
+    .section-cement {
+      background-color: rgba(222, 222, 222, 0.88);
+      border-top: 1px solid var(--c-400);
+      border-bottom: 1px solid var(--c-400);
+    }
+
+    /* Signature Glassmorphism Surface (Used selectively in 2 focal areas) */
+    .glass-surface-light {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(247, 247, 247, 0.44) 100%);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 20px 44px rgba(38, 38, 38, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-surface-dark {
+      background: linear-gradient(145deg, rgba(38, 38, 38, 0.72) 0%, rgba(24, 24, 24, 0.62) 100%);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 28px 64px rgba(38, 38, 38, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Mouse-Tracking Spotlight + 3D Tilt Surface */
+    .spotlight {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+      transform-style: preserve-3d;
+    }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(460px circle at var(--mx) var(--my), rgba(38, 38, 38, 0.08), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight:hover::before { opacity: 1; }
+    .spotlight-dark::before {
+      background: radial-gradient(460px circle at var(--mx) var(--my), rgba(247, 247, 247, 0.11), transparent 62%);
+    }
+    .spotlight > * { position: relative; z-index: 2; }
+
+    /* Animated Shimmer Border for Flagship Dark Cards */
+    .glow-frame {
+      position: relative;
+      background-color: rgba(38, 38, 38, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(179, 179, 179, 0.28);
+      box-shadow: 0 28px 64px rgba(38, 38, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Ultra-Modern Hero (Transparent enough for DNA + Glassmorphism Focal Area #1) */
+    .svc-hero {
+      position: relative;
+      padding: 124px 0 84px;
+      background: linear-gradient(120deg, rgba(247, 247, 247, 0.76) 0%, rgba(247, 247, 247, 0.56) 55%, rgba(222, 222, 222, 0.42) 100%);
+      border-bottom: 1px solid var(--c-400);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .svc-hero h1 {
+      font-size: clamp(38px, 4.7vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.03;
+      color: var(--c-900);
+      margin-bottom: 20px;
+    }
+
+    .svc-hero p.lead {
+      font-size: 17.5px;
+      color: #454545;
+      max-width: 600px;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    .section-desc {
+      color: #525252;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .hero-pillar {
+      padding: 16px;
+      border-radius: 14px;
+      background-color: rgba(247, 247, 247, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(179, 179, 179, 0.85);
+      box-shadow: 0 8px 20px rgba(38, 38, 38, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.3s var(--ease-expo), border-color 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-pillar:hover {
+      transform: translateY(-3px);
+      border-color: var(--c-900);
+      box-shadow: 0 14px 28px rgba(38, 38, 38, 0.08);
+    }
+
+    .hero-pillar strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--c-900);
+      margin-bottom: 4px;
+    }
+
+    .hero-pillar span {
+      display: block;
+      font-size: 12px;
+      color: var(--c-600);
+      line-height: 1.45;
+    }
+
+    /* Hero Quick-Navigator Card */
+    .hero-nav-card {
+      border-radius: 22px;
+      padding: 24px;
+      color: var(--c-50);
+    }
+
+    .hero-nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--c-50);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-expo), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-nav-item:hover {
+      transform: translateX(5px);
+      background-color: rgba(255, 255, 255, 0.11);
+      border-color: var(--c-400);
+    }
+
+    .hero-nav-item span.sub {
+      font-size: 11px;
+      color: var(--c-400);
+      font-weight: 500;
+      display: block;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    /* Filter Bar + Service Cards */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background-color: rgba(222, 222, 222, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--c-400);
+      margin-bottom: 30px;
+    }
+
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--c-600);
+      transition: all 0.22s ease;
+    }
+
+    .filter-tab:hover { color: var(--c-900); }
+    .filter-tab.active {
+      background-color: var(--c-900);
+      color: var(--c-50);
+      box-shadow: 0 4px 12px rgba(38, 38, 38, 0.22);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background-color: rgba(247, 247, 247, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(179, 179, 179, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(38, 38, 38, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo), border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--c-900);
+      box-shadow: 0 26px 52px rgba(38, 38, 38, 0.13);
+    }
+
+    .service-card.hidden { display: none; }
+
+    .service-visual {
+      position: relative;
+      height: 186px;
+      background-color: var(--c-200);
+      border-bottom: 1px solid var(--c-400);
+      overflow: hidden;
+    }
+
+    .service-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.45s ease, transform 0.65s var(--ease-expo);
+    }
+
+    .service-card:hover .service-visual img {
+      filter: grayscale(10%) contrast(1.04);
+      transform: scale(1.05);
+    }
+
+    .service-index {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background-color: rgba(38, 38, 38, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--c-50);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .service-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--c-600);
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--c-900);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .service-text {
+      font-size: 14px;
+      color: var(--c-600);
+      margin-bottom: 16px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(179, 179, 179, 0.45);
+      font-size: 13px;
+      color: var(--c-900);
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-list li svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--c-900);
+    }
+
+    .service-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(179, 179, 179, 0.45);
+    }
+
+    .stack-chips {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--c-600);
+    }
+
+    .card-action {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background-color: rgba(222, 222, 222, 0.9);
+      border: 1px solid var(--c-400);
+      color: var(--c-900);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .card-action:hover {
+      background-color: var(--c-900);
+      color: var(--c-50);
+      border-color: var(--c-900);
+    }
+
+    /* Granular Parity Comparison Matrices */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .compare-col {
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+    }
+
+    .compare-col.other {
+      background-color: rgba(247, 247, 247, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(179, 179, 179, 0.9);
+      color: var(--c-900);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .compare-col.we {
+      color: var(--c-50);
+    }
+
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .compare-col.other .compare-badge {
+      background-color: var(--c-200);
+      border: 1px solid var(--c-400);
+      color: var(--c-600);
+    }
+
+    .compare-col.we .compare-badge {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--c-50);
+    }
+
+    .compare-col h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .compare-lead { font-size: 14px; line-height: 1.6; }
+    .compare-col.other .compare-lead { color: var(--c-600); }
+    .compare-col.we .compare-lead { color: var(--c-400); }
+
+    .compare-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .compare-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: transform 0.22s ease;
+    }
+
+    .compare-item:hover {
+      transform: translateX(3px);
+    }
+
+    .compare-col.other .compare-item {
+      background-color: rgba(222, 222, 222, 0.72);
+      border: 1px solid rgba(179, 179, 179, 0.85);
+    }
+
+    .compare-col.we .compare-item {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cmp-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .compare-col.other .cmp-icon {
+      background-color: #d0d0d0;
+      color: var(--c-600);
+    }
+
+    .compare-col.we .cmp-icon {
+      background-color: var(--c-50);
+      color: var(--c-900);
+    }
+
+    .compare-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .compare-item span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .compare-col.other .compare-item span { color: var(--c-600); }
+    .compare-col.we .compare-item span { color: var(--c-400); }
+
+    /* 3D-Game Split-Screen VS Workflow Arena (AI vs. dot and sphere) */
+    .vs-arena-wrap {
+      background-color: var(--c-50);
+      border: 1px solid var(--c-400);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 44px rgba(38, 38, 38, 0.07);
+    }
+
+    .vs-arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--c-200);
+    }
+
+    .vs-stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vs-stage-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--c-400);
+      background-color: var(--c-200);
+      color: var(--c-600);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vs-stage-btn:hover { color: var(--c-900); }
+    .vs-stage-btn.active {
+      background-color: var(--c-900);
+      color: var(--c-50);
+      border-color: var(--c-900);
+      box-shadow: 0 4px 12px rgba(38, 38, 38, 0.2);
+    }
+
+    .vs-replay-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--c-400);
+      background-color: var(--c-200);
+      color: var(--c-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vs-replay-btn:hover {
+      background-color: var(--c-900);
+      color: var(--c-50);
+      border-color: var(--c-900);
+    }
+
+    .vs-split {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .vs-side {
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--c-400);
+    }
+
+    .vs-side.ai {
+      background-color: var(--c-200);
+      color: var(--c-900);
+    }
+
+    .vs-side.we {
+      background-color: var(--c-900);
+      border-color: #3c3c3c;
+      color: var(--c-50);
+      box-shadow: 0 22px 44px rgba(38, 38, 38, 0.22);
+    }
+
+    .vs-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .vs-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .vs-side.ai .vs-tag {
+      background-color: var(--c-50);
+      color: var(--c-600);
+      border: 1px solid var(--c-400);
+    }
+
+    .vs-side.we .vs-tag {
+      background-color: var(--c-50);
+      color: var(--c-900);
+    }
+
+    .vs-canvas-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .vs-canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vs-foot {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .vs-side.ai .vs-foot { background-color: rgba(247, 247, 247, 0.72); color: var(--c-900); }
+    .vs-side.we .vs-foot { background-color: rgba(255, 255, 255, 0.05); color: var(--c-200); }
+
+    .vs-foot-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .vs-side.ai .vs-foot-badge { background-color: #d2d2d2; color: var(--c-900); }
+    .vs-side.we .vs-foot-badge { background-color: var(--c-50); color: var(--c-900); }
+
+    .vs-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+
+    .vs-medallion {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--c-900);
+      color: var(--c-50);
+      border: 2px solid var(--c-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 24px rgba(38, 38, 38, 0.24);
+    }
+
+    .vs-line {
+      flex: 1;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--c-400), transparent);
+      min-height: 40px;
+    }
+
+    @media (max-width: 980px) {
+      .vs-split { grid-template-columns: 1fr; }
+      .vs-center { flex-direction: row; padding: 4px 0; }
+      .vs-line { width: auto; height: 1px; flex: 1; min-height: 1px; }
+    }
+
+    /* Focus & Detailing Meter */
+    .focus-meter {
+      margin-top: 22px;
+      padding: 22px 26px;
+      border-radius: 16px;
+      background-color: rgba(247, 247, 247, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--c-400);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .meter-track {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--c-200);
+      border: 1px solid var(--c-400);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--c-900);
+      width: 0;
+      transition: width 1.1s var(--ease-expo);
+    }
+    .meter-fill.muted { background-color: var(--c-600); }
+
+    /* Engagement Models */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      position: relative;
+      background-color: rgba(222, 222, 222, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--c-400);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+    }
+
+    .tier-card:hover {
+      box-shadow: 0 22px 44px rgba(38, 38, 38, 0.1);
+    }
+
+    .tier-card.featured {
+      color: var(--c-50);
+    }
+
+    .tier-pill {
+      position: absolute;
+      top: -12px;
+      left: 28px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--c-50);
+      color: var(--c-900);
+      border: 1px solid var(--c-400);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tier-name { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+    .tier-desc { font-size: 14px; color: var(--c-600); margin-bottom: 20px; }
+    .tier-card.featured .tier-desc { color: var(--c-400); }
+
+    .tier-scope {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--c-400);
+    }
+
+    .tier-card.featured .tier-scope { border-color: rgba(255, 255, 255, 0.16); }
+
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .tier-features li::before { content: "✓ "; font-weight: 800; }
+
+    .tier-card.featured .btn-primary {
+      background-color: var(--c-50);
+      color: var(--c-900);
+    }
+
+    .tier-card.featured .btn-primary:hover { background-color: var(--c-200); }
+
+    /* Consultation Form (Glassmorphism Focal Area #2) */
+    .contact-box {
+      border-radius: 22px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12px; font-weight: 700; color: var(--c-900); }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--c-400);
+      background-color: rgba(255, 255, 255, 0.85);
+      color: var(--c-900);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--c-900);
+      box-shadow: 0 0 0 3px rgba(38, 38, 38, 0.12);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background-color: var(--c-200);
+      border: 1px solid var(--c-400);
+      font-size: 13px;
+      color: var(--c-900);
+      display: none;
+    }
+    .form-status.visible { display: block; }
+    .form-status.error {
+      background-color: #262626;
+      color: #f7f7f7;
+      border-color: #262626;
+    }
+
+    /* FAQ Accordion */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .faq-item {
+      background-color: var(--c-50);
+      border: 1px solid var(--c-400);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--c-900);
+      box-shadow: 0 12px 26px rgba(38, 38, 38, 0.06);
+    }
+
+    .faq-item summary {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--c-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--c-600);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--c-900);
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--c-200);
+      font-size: 14px;
+      color: #525252;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .hero-pillars,
+      .services-grid,
+      .compare-grid,
+      .focus-meter,
+      .tiers-grid,
+      .contact-box,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .tiers-grid { gap: 30px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .filter-bar { border-radius: 14px; }
+    }
+
+    @media (max-width: 640px) {
+      #site-navbar { padding: 0 12px; top: 10px; }
+      #site-navbar .nav-inner { height: 58px; padding: 0 12px; }
+      #site-navbar .brand-sub,
+      #site-navbar .nav-actions .btn-secondary { display: none; }
+      .svc-hero { padding: 104px 0 60px; }
+      .contact-box { padding: 24px 20px; }
+      .vs-arena-wrap { padding: 16px; }
+      .vs-canvas-box { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed 3D DNA Double-Helix Canvas Background -->
+  <canvas id="dna-bg" aria-hidden="true"></canvas>
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="site-navbar"></div>
+
+  <main>
+    <!-- Flagship Hero -->
+    <section class="svc-hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-chip reveal is-visible">
+            <span class="pulse-dot"></span>
+            <span class="mono">DOT AND SPHERE • INDIA TO GLOBAL</span>
+          </div>
+          <h1 class="reveal is-visible reveal-delay-1">Software Engineered With Precision, Not Volume.</h1>
+          <p class="lead reveal is-visible reveal-delay-2">
+            <strong>dot and sphere</strong> designs and builds cloud platforms, applied AI workflows, secure data systems, and web, mobile, and 3D interfaces—crafted in India for select clients worldwide.
+          </p>
+          <div class="hero-cta-row reveal is-visible reveal-delay-3">
+            <a href="#services" class="btn btn-primary">Explore Our Services ↓</a>
+            <a href="#why-we" class="btn btn-secondary">Why dot and sphere</a>
+          </div>
+
+          <div class="hero-pillars reveal is-visible reveal-delay-3">
+            <div class="hero-pillar">
+              <strong>Select Client Roster</strong>
+              <span>We intentionally work with a few clients at a time for deep focus.</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Principal-Led Delivery</strong>
+              <span>Direct collaboration with the engineers building your system.</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Full Code Ownership</strong>
+              <span>Clean, documented repositories with zero vendor lock-in.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-nav-card glass-surface-dark spotlight spotlight-dark tilt-card reveal is-visible reveal-delay-2">
+          <div class="hero-nav-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="brand-mark">
+                <img src="/images/logo.png" alt="dot and sphere logo" />
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:700;">dot and sphere</div>
+                <div class="mono" style="font-size:11px;color:var(--c-400);">SOLUTION DIRECTORY</div>
+              </div>
+            </div>
+            <span class="mono" style="font-size:10px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);color:var(--c-200);">DNA CORE</span>
+          </div>
+          <div class="hero-nav-list">
+            <a href="#services" class="hero-nav-item">
+              <div>01. Core Software Services <span class="sub">Cloud, AI, Security, Data, Web/3D, APIs</span></div>
+              <span>→</span>
+            </a>
+            <a href="#why-we" class="hero-nav-item">
+              <div>02. AI Tools vs. dot and sphere <span class="sub">System architecture &amp; human accountability</span></div>
+              <span>→</span>
+            </a>
+            <a href="#vs-inhouse" class="hero-nav-item">
+              <div>03. Your In-House Team vs. We <span class="sub">Speed without months of recruiting</span></div>
+              <span>→</span>
+            </a>
+            <a href="#vs-it-companies" class="hero-nav-item">
+              <div>04. Mass IT Companies vs. We <span class="sub">Few clients, obsessive detailing</span></div>
+              <span>→</span>
+            </a>
+            <a href="#contact" class="hero-nav-item">
+              <div>05. Start a Scope Discussion <span class="sub">Direct delivery to our engineering leads</span></div>
+              <span>→</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6 Core Services Showcase -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">Software Solutions</div>
+            <h2 class="section-title">Services Built for Real-World Scale</h2>
+          </div>
+          <p class="section-desc">
+            Filter by domain to explore how dot and sphere partners with your team from architecture through production launch.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Service categories">
+          <button class="filter-tab active" data-filter="all">All Services (6)</button>
+          <button class="filter-tab" data-filter="cloud-ai">Cloud &amp; AI</button>
+          <button class="filter-tab" data-filter="security-data">Security &amp; Data</button>
+          <button class="filter-tab" data-filter="product-mesh">Product &amp; Global Mesh</button>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card spotlight tilt-card reveal" data-category="cloud-ai">
+            <div class="service-visual">
+              <img src="/images/cloud.jpg" alt="Cloud Infrastructure and Multi-Tenant SaaS" />
+              <span class="service-index mono">01 // CLOUD</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Infrastructure</div>
+              <h3 class="service-title">Cloud Platforms &amp; Multi-Tenant SaaS</h3>
+              <p class="service-text">Resilient cloud-native backends engineered for clean tenant isolation, elastic scaling, and predictable operations.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Multi-tenant architecture &amp; isolation</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Infrastructure as Code &amp; CI/CD</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Automated provisioning &amp; rollbacks</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">Cloud • SaaS</span>
+                <button class="card-action" data-select-service="Cloud Platforms &amp; Multi-Tenant SaaS">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card spotlight tilt-card reveal reveal-delay-1" data-category="cloud-ai">
+            <div class="service-visual">
+              <img src="/images/ai.jpg" alt="Applied AI and Autonomous Workflows" />
+              <span class="service-index mono">02 // AI</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Intelligence</div>
+              <h3 class="service-title">Applied AI &amp; Autonomous Workflows</h3>
+              <p class="service-text">Practical AI integration, private knowledge retrieval, and guardrailed workflow automation embedded inside your product.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Private retrieval &amp; semantic search</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Guardrailed tool-calling workflows</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Evaluation &amp; cost-control pipelines</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">Applied AI • RAG</span>
+                <button class="card-action" data-select-service="Applied AI &amp; Autonomous Workflows">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card spotlight tilt-card reveal reveal-delay-2" data-category="security-data">
+            <div class="service-visual">
+              <img src="/images/security.jpg" alt="Zero-Trust Security and Compliance" />
+              <span class="service-index mono">03 // SECURITY</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Security</div>
+              <h3 class="service-title">Zero-Trust Security &amp; Compliance</h3>
+              <p class="service-text">Defense-in-depth engineering covering identity federation, role-based access control, and encrypted data boundaries.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>SSO, OAuth, SAML &amp; granular RBAC</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Key management &amp; audit logging</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Automated security scanning in CI</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">IAM • Encryption</span>
+                <button class="card-action" data-select-service="Zero-Trust Security &amp; Compliance">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card spotlight tilt-card reveal" data-category="security-data">
+            <div class="service-visual">
+              <img src="/images/analytics.jpg" alt="Real-Time Data Lakes and Telemetry" />
+              <span class="service-index mono">04 // DATA</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Data Engineering</div>
+              <h3 class="service-title">Real-Time Data Lakes &amp; Telemetry</h3>
+              <p class="service-text">Event-driven data pipelines and executive reporting systems designed for accurate metering and clear operational visibility.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Streaming ingestion &amp; data modeling</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Usage metering &amp; billing pipelines</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Operational dashboards &amp; alerts</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">Streaming • BI</span>
+                <button class="card-action" data-select-service="Real-Time Data Lakes &amp; Telemetry">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card spotlight tilt-card reveal reveal-delay-1" data-category="product-mesh">
+            <div class="service-visual">
+              <img src="/images/mobile.jpg" alt="Web, Mobile and 3D Spatial Apps" />
+              <span class="service-index mono">05 // PRODUCT UI</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Product UI/UX</div>
+              <h3 class="service-title">Web, Mobile &amp; 3D Spatial Apps</h3>
+              <p class="service-text">Responsive enterprise web applications, cross-platform mobile experiences, and interactive 3D WebGL product showcases.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Component design systems &amp; web apps</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>iOS &amp; Android mobile engineering</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Interactive 3D &amp; visual storytelling</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">Web • Mobile • 3D</span>
+                <button class="card-action" data-select-service="Web, Mobile &amp; 3D Spatial Apps">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card spotlight tilt-card reveal reveal-delay-2" data-category="product-mesh">
+            <div class="service-visual">
+              <img src="/images/global.jpg" alt="Global API Mesh and Enterprise Sync" />
+              <span class="service-index mono">06 // INTEGRATIONS</span>
+            </div>
+            <div class="service-body">
+              <div class="service-tag">Connectivity</div>
+              <h3 class="service-title">Global API Mesh &amp; Enterprise Sync</h3>
+              <p class="service-text">Reliable API gateways, idempotent webhook delivery, and clean bi-directional integrations with third-party platforms.</p>
+              <ul class="service-list">
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Typed REST, GraphQL &amp; RPC APIs</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Resilient webhook &amp; queue workers</li>
+                <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>ERP, CRM &amp; payment integrations</li>
+              </ul>
+              <div class="service-footer">
+                <span class="stack-chips mono">APIs • Webhooks</span>
+                <button class="card-action" data-select-service="Global API Mesh &amp; Enterprise Sync">Discuss Scope →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Why We: AI vs. dot and sphere -->
+    <section id="why-we" class="section section-cement">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">01 // Why We</div>
+            <h2 class="section-title">AI Code Generators vs. dot and sphere</h2>
+          </div>
+          <p class="section-desc">
+            AI generates isolated snippets in seconds, but production software requires architectural judgement, security boundaries, and long-term accountability.
+          </p>
+        </div>
+
+        <div class="vs-arena-wrap reveal" id="ai-vs-we-arena">
+          <div class="vs-arena-topbar">
+            <div class="vs-stage-tabs" role="tablist" aria-label="Interactive 3D Comparison Levels">
+              <button type="button" class="vs-stage-btn active" data-stage="0">Level 1: Customer Lockers (Privacy)</button>
+              <button type="button" class="vs-stage-btn" data-stage="1">Level 2: Double-Click Payment</button>
+              <button type="button" class="vs-stage-btn" data-stage="2">Level 3: Growing Your Tower</button>
+            </div>
+            <button type="button" id="vs-replay" class="vs-replay-btn mono">↻ Replay Round</button>
+          </div>
+
+          <div class="vs-split">
+            <!-- LEFT: AI CODE GENERATOR 3D ARENA -->
+            <div class="vs-side ai">
+              <div class="vs-hud">
+                <span>AI CODE GENERATOR</span>
+                <span id="hud-ai-status" class="vs-tag mono">NO GUARD</span>
+              </div>
+              <div class="vs-canvas-box">
+                <canvas id="canvas-vs-ai"></canvas>
+              </div>
+              <div class="vs-foot">
+                <span class="vs-foot-badge">✕</span>
+                <span id="hud-ai-foot">No security lock: cubes spill across open drawers and mix up customer bills.</span>
+              </div>
+            </div>
+
+            <!-- CENTER: VS MEDALLION -->
+            <div class="vs-center" aria-hidden="true">
+              <div class="vs-line"></div>
+              <div class="vs-medallion mono">VS</div>
+              <div class="vs-line"></div>
+            </div>
+
+            <!-- RIGHT: DOT AND SPHERE 3D ARENA -->
+            <div class="vs-side we">
+              <div class="vs-hud">
+                <span>DOT AND SPHERE</span>
+                <span id="hud-we-status" class="vs-tag mono">SHIELD ACTIVE</span>
+              </div>
+              <div class="vs-canvas-box">
+                <canvas id="canvas-vs-we"></canvas>
+              </div>
+              <div class="vs-foot">
+                <span class="vs-foot-badge">✓</span>
+                <span id="hud-we-foot">Smart 3D guard checks every key and guides each cube safely into its own locked vault.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col other spotlight reveal">
+            <span class="compare-badge mono">Generic AI Tools</span>
+            <h3>Fast Guesswork, Not a Complete System</h3>
+            <p class="compare-lead">AI can write small pieces of code quickly, like a student copying answers—but it doesn't understand your full business.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Pieces Don't Fit Together</strong>
+                  <span>Each page is generated separately, so features often break or clash when your app grows.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Hidden Safety Mistakes</strong>
+                  <span>It looks fine on the surface, but tiny gaps can expose customer data or fail during busy traffic.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Nobody to Call When It Breaks</strong>
+                  <span>An AI tool cannot talk to your team, understand your customers, or take responsibility for a live problem.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-col we glow-frame spotlight spotlight-dark reveal reveal-delay-1">
+            <span class="compare-badge mono">dot and sphere</span>
+            <h3>Built Like One Complete, Reliable Machine</h3>
+            <p class="compare-lead">We use AI to move faster on routine tasks—while experienced engineers design, check, and stand behind every part.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Everything Works Together Smoothly</strong>
+                  <span>Design, login, payments, and data are planned as one clean system from day one.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Checked by Real Experts</strong>
+                  <span>Every safety lock, edge case, and user screen is tested by engineers before your customers see it.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>A Real Team Accountable to You</strong>
+                  <span>From day one through launch and future updates, you have real architects who know your product inside out.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Why Not Your In-House Team: Your Team vs. dot and sphere -->
+    <section id="vs-inhouse" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">02 // We vs. Your In-House Team</div>
+            <h2 class="section-title">Why Partner With Us Instead of Stretching Your Team</h2>
+          </div>
+          <p class="section-desc">
+            Your internal team knows your business best. We handle complex platform engineering so they don’t burn months hiring or fighting infrastructure.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col other spotlight reveal">
+            <span class="compare-badge mono">Building Purely In-House</span>
+            <h3>Your In-House Team</h3>
+            <p class="compare-lead">Valuable for long-term domain ownership, but slow and costly when spinning up specialized capabilities from scratch.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Months of Hiring &amp; Onboarding</strong>
+                  <span>Recruiting senior cloud, AI, security, and 3D/UI specialists delays product launches before a single line ships.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Context Switching &amp; Burnout</strong>
+                  <span>Pulling core product engineers onto infrastructure, auth, and migration work stalls customer-facing features.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Fixed Payroll Overhead</strong>
+                  <span>Specialized skills needed during build or scale phases remain on permanent payroll long after architecture stabilizes.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-col we glow-frame spotlight spotlight-dark reveal reveal-delay-1">
+            <span class="compare-badge mono">dot and sphere</span>
+            <h3>Specialized Engineering On Demand</h3>
+            <p class="compare-lead">We plug in alongside your leadership or internal developers, deliver the heavy architecture cleanly, and hand over full control.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Immediate Multi-Disciplinary Unit</strong>
+                  <span>Cloud, backend, AI, and UI/UX expertise aligned from day one—no recruiting lag.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Your Team Stays Focused on Core Business</strong>
+                  <span>Your internal staff concentrates on customers and domain strategy while we build the technical foundation.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Clean Handover &amp; Zero Lock-In</strong>
+                  <span>Well-structured repositories, clear documentation, and walkthroughs so your team can take over anytime.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why Not Other IT Companies: Mass-Market IT Companies vs. dot and sphere -->
+    <section id="vs-it-companies" class="section section-cement">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">03 // IT Companies vs. dot and sphere</div>
+            <h2 class="section-title">Thousands of Clients vs. Deep Focus on a Few</h2>
+          </div>
+          <p class="section-desc">
+            Large IT agencies scale by signing thousands of clients and recycling generic templates. We stay intentionally selective so every build receives obsessive detailing.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col other spotlight reveal">
+            <span class="compare-badge mono">Mass-Market IT Companies</span>
+            <h3>Volume-First Agency Model</h3>
+            <p class="compare-lead">Built to maximize billable headcount across thousands of simultaneous client accounts.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Thousands of Clients, Divided Attention</strong>
+                  <span>Your project competes with hundreds of other tickets in a crowded delivery queue.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Template &amp; Junior-Heavy Execution</strong>
+                  <span>Senior leads pitch the deal, then hand implementation off to rotating junior teams using cookie-cutter code.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✕</span>
+                <div>
+                  <strong>Surface-Level Detailing</strong>
+                  <span>Rushed handoffs leave behind rough UX, rigid schemas, and technical debt you pay for later.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-col we glow-frame spotlight spotlight-dark reveal reveal-delay-1">
+            <span class="compare-badge mono">dot and sphere</span>
+            <h3>Boutique Precision, Select Clients</h3>
+            <p class="compare-lead">We deliberately limit active client engagements so our principal engineers can craft every detail properly.</p>
+            <ul class="compare-items">
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Few Clients, Deep Commitment</strong>
+                  <span>Because we work with only a few clients at a time, your product receives dedicated architectural focus.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Obsessive Engineering &amp; UI Detailing</strong>
+                  <span>We refine micro-interactions, error states, database indexes, and security rules instead of cutting corners.</span>
+                </div>
+              </li>
+              <li class="compare-item">
+                <span class="cmp-icon">✓</span>
+                <div>
+                  <strong>Direct Architect Access</strong>
+                  <span>No layers of account managers—you speak directly with the engineers building your software.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="focus-meter reveal" id="focus-meter">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Mass IT Company (Thousands of Clients)</span>
+              <span class="mono" style="color:var(--c-600);">Diluted Focus</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill muted" data-width="22%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>dot and sphere (Select Few Clients)</span>
+              <span class="mono">Deep Detailing</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" data-width="96%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engagement Models -->
+    <section id="models" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">Engagement Models</div>
+            <h2 class="section-title">Structured Ways to Work Together</h2>
+          </div>
+          <p class="section-desc">
+            Choose the engagement format that matches your current product stage and internal engineering capacity.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-card spotlight tilt-card reveal">
+            <div class="tier-name">Dedicated Product Pod</div>
+            <p class="tier-desc">Senior full-stack, AI, and UI/UX engineers working directly inside your product roadmap.</p>
+            <div class="tier-scope">Sprint-Ready</div>
+            <ul class="tier-features">
+              <li>Direct engineer-to-founder communication</li>
+              <li>Weekly demos &amp; transparent releases</li>
+              <li>Clean GitHub / GitLab workflow</li>
+              <li>Full IP &amp; repository ownership</li>
+            </ul>
+            <button class="btn btn-primary" data-select-service="Dedicated Product Pod">Choose Product Pod</button>
+          </div>
+
+          <div class="tier-card featured glow-frame spotlight spotlight-dark tilt-card reveal reveal-delay-1">
+            <span class="tier-pill mono">Full Build</span>
+            <div class="tier-name">End-to-End SaaS Platform</div>
+            <p class="tier-desc">Turnkey architecture, UI/UX design, AI workflows, and production deployment from zero to launch.</p>
+            <div class="tier-scope">Full Lifecycle</div>
+            <ul class="tier-features">
+              <li>Complete Cloud, Web &amp; Mobile build</li>
+              <li>Authentication, RBAC &amp; tenant isolation</li>
+              <li>Applied AI &amp; data pipeline integration</li>
+              <li>Production launch &amp; documentation handover</li>
+            </ul>
+            <button class="btn btn-primary" data-select-service="End-to-End SaaS Platform">Launch SaaS Platform</button>
+          </div>
+
+          <div class="tier-card spotlight tilt-card reveal reveal-delay-2">
+            <div class="tier-name">Global Cloud &amp; SRE</div>
+            <p class="tier-desc">Ongoing reliability engineering, performance tuning, and security hardening for live platforms.</p>
+            <div class="tier-scope">Ongoing Support</div>
+            <ul class="tier-features">
+              <li>Infrastructure &amp; cost optimization</li>
+              <li>Database &amp; API latency tuning</li>
+              <li>Dependency &amp; security posture reviews</li>
+              <li>Structured incident response runbooks</li>
+            </ul>
+            <button class="btn btn-primary" data-select-service="Global Cloud &amp; SRE">Explore Cloud &amp; SRE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Standards & Buyer FAQ -->
+    <section id="faq" class="section" style="border-top: 1px solid rgba(179, 179, 179, 0.5);">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">Clarity &amp; Answers</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+          <p class="section-desc">
+            Direct answers for founders, technical leaders, and business owners evaluating how dot and sphere works.
+          </p>
+        </div>
+
+        <div class="faq-grid reveal">
+          <details class="faq-item" open>
+            <summary>How is dot and sphere different from large IT companies?</summary>
+            <p>Large IT agencies take on thousands of concurrent clients and rotate junior developers across templates. We cap active client projects intentionally so our principal engineers focus deeply on every architecture, database query, and UI interaction.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Why not build our software solely with AI code tools?</summary>
+            <p>AI tools generate fast snippets, but often miss customer data locks, duplicate-payment protections, and unified long-term architecture. We use AI to accelerate routine boilerplate while senior engineers design, verify, and stand behind the entire system.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Who owns the code, cloud architecture, and documentation?</summary>
+            <p>You retain 100% ownership of all custom source code, repository history, cloud deployment manifests, and handover documentation—with zero proprietary vendor lock-in.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can developers and AI agents inspect your services cleanly?</summary>
+            <p>Yes. Visit our <a href="/docs" style="text-decoration:underline;color:var(--c-900);">Documentation Portal</a>, inspect <a href="/llms.txt" style="text-decoration:underline;color:var(--c-900);">/llms.txt</a> and <a href="/openapi.json" style="text-decoration:underline;color:var(--c-900);">/openapi.json</a>, or query <span class="mono">GET /api/services</span> directly.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation Form (Glassmorphism Focal Area #2, Connected to Resend API) -->
+    <section id="contact" class="section section-cement" style="background-color: rgba(222, 222, 222, 0.62);">
+      <div class="container">
+        <div class="contact-box glass-surface-light reveal">
+          <div>
+            <div class="section-kicker">Start a Conversation</div>
+            <h2 class="section-title" style="margin-bottom: 14px;">Build With dot and sphere</h2>
+            <p class="section-desc" style="margin-bottom: 24px;">
+              Share your software goals, timeline, and architecture requirements. Your inquiry is delivered directly to our engineering leads via Resend.
+            </p>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(222,222,222,0.85); border: 1px solid var(--c-400);">
+              <div class="brand-mark">
+                <img src="/images/logo.png" alt="dot and sphere logo" />
+              </div>
+              <div>
+                <strong style="display: block; font-size: 14px; color: var(--c-900);">dot and sphere</strong>
+                <span style="font-size: 12px; color: var(--c-600);">Headquartered in India • Select Global Clients</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="inquiry-form" class="form-grid">
+            <div class="form-field">
+              <label for="f-name">Your Name *</label>
+              <input id="f-name" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="f-email">Work Email *</label>
+              <input id="f-email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-field">
+              <label for="f-company">Company</label>
+              <input id="f-company" type="text" placeholder="Company name" />
+            </div>
+            <div class="form-field">
+              <label for="f-phone">Phone / WhatsApp</label>
+              <input id="f-phone" type="tel" placeholder="+91 / +1 ..." />
+            </div>
+            <div class="form-field full">
+              <label for="f-service">Primary Solution Area</label>
+              <select id="f-service">
+                <option>Cloud Platforms &amp; Multi-Tenant SaaS</option>
+                <option>Applied AI &amp; Autonomous Workflows</option>
+                <option>Zero-Trust Security &amp; Compliance</option>
+                <option>Real-Time Data Lakes &amp; Telemetry</option>
+                <option>Web, Mobile &amp; 3D Spatial Apps</option>
+                <option>Global API Mesh &amp; Enterprise Sync</option>
+                <option>Dedicated Product Pod</option>
+                <option>End-to-End SaaS Platform</option>
+                <option>Global Cloud &amp; SRE</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="f-notes">Project Overview *</label>
+              <textarea id="f-notes" rows="4" placeholder="Tell us about your platform goals, users, or architecture needs..." required></textarea>
+            </div>
+            <div class="form-field full">
+              <button id="submit-btn" type="submit" class="btn btn-primary" style="width: 100%;">Send Scope Request</button>
+              <div id="form-status" class="form-status" role="status"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/shared/site.js"></script>
+  <script>
+    // 0. 3D-Projected DNA Double-Helix Background Animation
+    (function initDNA() {
+      const canvas = document.getElementById('dna-bg');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+      let mouseX = 0, mouseY = 0;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      window.addEventListener('pointermove', (e) => {
+        mouseX = (e.clientX / Math.max(1, w) - 0.5) * 28;
+        mouseY = (e.clientY / Math.max(1, h) - 0.5) * 18;
+      }, { passive: true });
+
+      const PAIR_COUNT = 38;
+      function drawHelix(cx, cyBase, amplitude, verticalSpan, phaseOffset, time) {
+        const nodes = [];
+        for (let i = 0; i < PAIR_COUNT; i++) {
+          const t = i / (PAIR_COUNT - 1);
+          const y = cyBase + (t - 0.5) * verticalSpan;
+          const angle = t * Math.PI * 4.4 + time + phaseOffset;
+
+          const x1 = cx + Math.cos(angle) * amplitude;
+          const z1 = Math.sin(angle);
+          const x2 = cx + Math.cos(angle + Math.PI) * amplitude;
+          const z2 = Math.sin(angle + Math.PI);
+
+          nodes.push({ x1, z1, x2, z2, y });
+        }
+
+        // Draw base-pair rungs behind/between strands
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const depthAvg = (n.z1 + n.z2) * 0.5;
+          const alpha = 0.14 + (depthAvg + 1) * 0.08;
+          ctx.beginPath();
+          ctx.moveTo(n.x1, n.y);
+          ctx.lineTo(n.x2, n.y);
+          ctx.strokeStyle = `rgba(38, 38, 38, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+
+          // Center midpoint dot on each nucleotide rung
+          const mx = (n.x1 + n.x2) * 0.5;
+          ctx.beginPath();
+          ctx.arc(mx, n.y, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(128, 128, 128, 0.38)';
+          ctx.fill();
+        }
+
+        // Draw continuous backbone curves for both strands
+        for (let strand = 0; strand < 2; strand++) {
+          ctx.beginPath();
+          for (let i = 0; i < nodes.length; i++) {
+            const x = strand === 0 ? nodes[i].x1 : nodes[i].x2;
+            const y = nodes[i].y;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = strand === 0 ? 'rgba(38, 38, 38, 0.26)' : 'rgba(128, 128, 128, 0.28)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Depth-sorted nucleotide spheres
+        const spheres = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          spheres.push({ x: n.x1, y: n.y, z: n.z1, primary: true });
+          spheres.push({ x: n.x2, y: n.y, z: n.z2, primary: false });
+        }
+        spheres.sort((a, b) => a.z - b.z);
+
+        for (const s of spheres) {
+          const scale = 0.65 + (s.z + 1) * 0.45; // 0.65 .. 1.55
+          const radius = (s.primary ? 4.4 : 3.6) * scale;
+          const alpha = 0.2 + (s.z + 1) * 0.24;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = s.primary
+            ? `rgba(38, 38, 38, ${alpha.toFixed(3)})`
+            : `rgba(128, 128, 128, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function frame(now) {
+        ctx.clearRect(0, 0, w, h);
+        const scrollShift = (window.scrollY || 0) * 0.0028;
+        const t = now * 0.0011 + scrollShift;
+
+        // Primary diagonal-offset DNA strand on right & subtle secondary strand on left
+        drawHelix(w * 0.78 + mouseX, h * 0.52 + mouseY, Math.min(125, w * 0.12), h * 1.18, 0, t);
+        if (w > 860) {
+          drawHelix(w * 0.14 - mouseX * 0.6, h * 0.48 - mouseY * 0.6, Math.min(82, w * 0.08), h * 1.12, Math.PI * 0.75, -t * 0.75);
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    // 1. Top Scroll Progress Bar + Floating Navbar Scroll State
+    const progressEl = document.getElementById('scroll-progress');
+    const navWrap = document.getElementById('site-navbar');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progressEl.style.transform = `scaleX(${pct})`;
+      navWrap.classList.toggle('is-scrolled', y > 24);
+    }, { passive: true });
+
+    // 2. Scroll-triggered IntersectionObserver animations & Focus Meter fill (with scroll failsafe)
+    const revealEls = document.querySelectorAll('.reveal');
+    function markVisible(el) {
+      el.classList.add('is-visible');
+      if (el.id === 'focus-meter') {
+        el.querySelectorAll('.meter-fill[data-width]').forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    }
+    function checkVisibleFallback() {
+      const vh = window.innerHeight || 800;
+      revealEls.forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.96 && r.bottom > -40) {
+            markVisible(el);
+          }
+        }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            markVisible(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+      revealEls.forEach((el) => io.observe(el));
+      window.addEventListener('scroll', checkVisibleFallback, { passive: true });
+      checkVisibleFallback();
+    } else {
+      revealEls.forEach(markVisible);
+    }
+
+    /* 3. Mouse-Tracking Spotlight Sheen + Smooth 3D Perspective Tilt */
+    document.querySelectorAll('.spotlight').forEach((card) => {
+      card.addEventListener('pointerenter', () => {
+        if (card.classList.contains('tilt-card')) {
+          card.style.transition = 'transform 0.1s ease-out, box-shadow 0.25s ease, border-color 0.2s ease';
+        }
+      });
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        if (card.classList.contains('tilt-card')) {
+          const rx = ((y / r.height) - 0.5) * -4.2;
+          const ry = ((x / r.width) - 0.5) * 4.2;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        if (card.classList.contains('tilt-card')) {
+          card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.25s ease';
+          card.style.transform = '';
+        }
+      });
+    });
+
+    // 4. 3D Isometric Game VS Simulation (One Side AI vs One Side dot and sphere)
+    (function initVS3DGame() {
+      const cAI = document.getElementById('canvas-vs-ai');
+      const cWE = document.getElementById('canvas-vs-we');
+      const ctxAI = cAI.getContext('2d');
+      const ctxWE = cWE.getContext('2d');
+
+      const stagesMeta = [
+        {
+          aiStatus: 'NO LOCK GUARD',
+          aiFoot: 'No security gate: customer blocks spill over the edge and mix into the wrong lockers.',
+          weStatus: 'SHIELD GATE ON',
+          weFoot: '3D shield checks every block’s key and routes each customer safely into their own vault.',
+        },
+        {
+          aiStatus: 'CHARGED 2X!',
+          aiFoot: 'Customer double-clicks during slow Wi-Fi—both coins smash through and charge twice.',
+          weStatus: 'EXACT 1X COUNT',
+          weFoot: 'Duplicate coin bounces off the smart shield while the real coin is counted cleanly once.',
+        },
+        {
+          aiStatus: 'TOWER COLLAPSES',
+          aiFoot: 'Unplanned AI blocks wobble sideways and topple over as soon as you add new floors.',
+          weStatus: 'SOLID ARCHITECTURE',
+          weFoot: 'Precision-fit blocks lock smoothly onto a strong base—growing taller with zero wobble.',
+        },
+      ];
+
+      let activeStage = 0;
+      let cycleStart = performance.now();
+
+      function syncCanvas(canvas, ctx) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(240, Math.floor(rect.height));
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      // Responsive 3D Isometric projection helper (prevents canvas clipping on any screen)
+      let projScale = 1;
+      function iso(x, y, z, ox, oy) {
+        return {
+          x: ox + (x - y) * 0.86 * projScale,
+          y: oy + ((x + y) * 0.46 - z) * projScale,
+        };
+      }
+
+      // Draw a shaded 3D isometric box
+      function drawIsoBox(ctx, cx, cy, z, rx, ry, h, ox, oy, topCol, leftCol, rightCol, strokeCol) {
+        const p1 = iso(cx - rx, cy - ry, z + h, ox, oy);
+        const p2 = iso(cx + rx, cy - ry, z + h, ox, oy);
+        const p3 = iso(cx + rx, cy + ry, z + h, ox, oy);
+        const p4 = iso(cx - rx, cy + ry, z + h, ox, oy);
+
+        const b2 = iso(cx + rx, cy - ry, z, ox, oy);
+        const b3 = iso(cx + rx, cy + ry, z, ox, oy);
+        const b4 = iso(cx - rx, cy + ry, z, ox, oy);
+
+        // Left face
+        ctx.beginPath();
+        ctx.moveTo(p4.x, p4.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(b3.x, b3.y); ctx.lineTo(b4.x, b4.y);
+        ctx.closePath();
+        ctx.fillStyle = leftCol;
+        ctx.fill();
+        if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 1; ctx.stroke(); }
+
+        // Right face
+        ctx.beginPath();
+        ctx.moveTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(b2.x, b2.y); ctx.lineTo(b3.x, b3.y);
+        ctx.closePath();
+        ctx.fillStyle = rightCol;
+        ctx.fill();
+        if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 1; ctx.stroke(); }
+
+        // Top face
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath();
+        ctx.fillStyle = topCol;
+        ctx.fill();
+        if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+
+      // Draw subtle 3D game floor grid
+      function drawFloorGrid(ctx, ox, oy, isDark) {
+        ctx.strokeStyle = isDark ? 'rgba(247,247,247,0.08)' : 'rgba(38,38,38,0.09)';
+        ctx.lineWidth = 1;
+        for (let g = -140; g <= 140; g += 28) {
+          const a = iso(g, -110, 0, ox, oy), b = iso(g, 110, 0, ox, oy);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const c = iso(-140, g * 0.78, 0, ox, oy), d = iso(140, g * 0.78, 0, ox, oy);
+          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+        }
+      }
+
+      function drawLabel(ctx, text, x, y, bg, fg) {
+        ctx.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const m = ctx.measureText(text);
+        const padX = 8, bw = m.width + padX * 2, bh = 20, rx = x - bw / 2, ry = y - bh / 2, r = 6;
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(rx + r, ry);
+        ctx.arcTo(rx + bw, ry, rx + bw, ry + bh, r);
+        ctx.arcTo(rx + bw, ry + bh, rx, ry + bh, r);
+        ctx.arcTo(rx, ry + bh, rx, ry, r);
+        ctx.arcTo(rx, ry, rx + bw, ry, r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+      }
+
+      function renderSide(ctx, canvas, isWe, tCycle, now) {
+        const { w, h } = syncCanvas(canvas, ctx);
+        ctx.clearRect(0, 0, w, h);
+        projScale = Math.min(1.05, Math.max(0.68, Math.min((w - 24) / 310, (h - 24) / 245)));
+        const ox = w * 0.5;
+        const oy = activeStage === 2 ? h * 0.72 : h * 0.62;
+        drawFloorGrid(ctx, ox, oy, isWe);
+
+        const pal = isWe
+          ? {
+              baseT: '#3b3b3b', baseL: '#2b2b2b', baseR: '#1e1e1e', stroke: '#606060',
+              cubeT: '#f7f7f7', cubeL: '#cccccc', cubeR: '#999999',
+              vaultT: '#525252', vaultL: '#3a3a3a', vaultR: '#262626',
+              tagBg: 'rgba(247,247,247,0.92)', tagFg: '#262626',
+            }
+          : {
+              baseT: '#f0f0f0', baseL: '#d4d4d4', baseR: '#bcbcbc', stroke: '#999999',
+              cubeT: '#555555', cubeL: '#3d3d3d', cubeR: '#262626',
+              vaultT: '#e6e6e6', vaultL: '#cccccc', vaultR: '#b3b3b3',
+              tagBg: '#262626', tagFg: '#f7f7f7',
+            };
+
+        if (activeStage === 0) {
+          // LEVEL 1: 3D Conveyor Track + Shield Gate + 2 Customer Vaults
+          drawIsoBox(ctx, 0, 0, 0, 125, 34, 12, ox, oy, pal.baseT, pal.baseL, pal.baseR, pal.stroke);
+          // Two target vault lockers at end (+x)
+          drawIsoBox(ctx, 108, -28, 12, 18, 16, 26, ox, oy, pal.vaultT, pal.vaultL, pal.vaultR, pal.stroke);
+          drawIsoBox(ctx, 108, 28, 12, 18, 16, 26, ox, oy, pal.vaultT, pal.vaultL, pal.vaultR, pal.stroke);
+
+          if (isWe) {
+            // 3D Protective Shield Gate in the middle
+            const gateGlow = 42 + Math.sin(now * 0.005) * 4;
+            drawIsoBox(ctx, 0, 0, 12, 6, 38, gateGlow, ox, oy, '#f7f7f7', '#b3b3b3', '#808080', '#262626');
+            const gp = iso(0, 0, 74, ox, oy);
+            drawLabel(ctx, 'KEY CHECK ✓', gp.x, gp.y, pal.tagBg, pal.tagFg);
+
+            // Two customer cubes gliding cleanly into separate vaults
+            const pA = -105 + Math.min(1, tCycle * 1.15) * 195;
+            const yA = pA > 15 ? -26 * Math.min(1, (pA - 15) / 60) : -8;
+            drawIsoBox(ctx, pA, yA, 14, 12, 12, 18, ox, oy, pal.cubeT, pal.cubeL, pal.cubeR, '#262626');
+
+            const tB = (tCycle + 0.45) % 1;
+            const pB = -105 + Math.min(1, tB * 1.15) * 195;
+            const yB = pB > 15 ? 26 * Math.min(1, (pB - 15) / 60) : 8;
+            drawIsoBox(ctx, pB, yB, 14, 12, 12, 18, ox, oy, '#dedede', '#a8a8a8', '#787878', '#262626');
+          } else {
+            // Broken gap + colliding spilling cubes
+            const gp = iso(0, 0, 56, ox, oy);
+            drawLabel(ctx, 'NO LOCK ✕', gp.x, gp.y, pal.tagBg, pal.tagFg);
+
+            const pA = -105 + tCycle * 205;
+            const spill = pA > 15 ? Math.sin((pA - 15) * 0.08) * 32 : 0;
+            const fallZ = pA > 85 ? -(pA - 85) * 0.6 : 14;
+            drawIsoBox(ctx, pA, spill, fallZ, 12, 12, 18, ox, oy, pal.cubeT, pal.cubeL, pal.cubeR, '#111');
+
+            const tB = (tCycle + 0.5) % 1;
+            const pB = -105 + tB * 190;
+            const wrongY = pB > 15 ? -24 : 12;
+            drawIsoBox(ctx, pB, wrongY, 14, 12, 12, 18, ox, oy, '#808080', '#666', '#444', '#222');
+          }
+        } else if (activeStage === 1) {
+          // LEVEL 2: Double-Click Payment Race (2 coins arrive!)
+          drawIsoBox(ctx, 0, 0, 0, 125, 36, 12, ox, oy, pal.baseT, pal.baseL, pal.baseR, pal.stroke);
+          // Final Bank Vault Counter
+          drawIsoBox(ctx, 96, 0, 12, 24, 24, 34, ox, oy, pal.vaultT, pal.vaultL, pal.vaultR, pal.stroke);
+
+          if (isWe) {
+            drawIsoBox(ctx, 0, 0, 12, 6, 38, 44, ox, oy, '#f7f7f7', '#b3b3b3', '#808080', '#262626');
+            // Real coin goes through
+            const x1 = -110 + Math.min(1, tCycle * 1.35) * 190;
+            drawIsoBox(ctx, x1, -10, 15, 11, 11, 14, ox, oy, '#f7f7f7', '#cccccc', '#999999', '#262626');
+
+            // Duplicate coin bounces cleanly off shield!
+            const t2 = Math.max(0, tCycle - 0.14);
+            let x2 = -110 + t2 * 165;
+            let z2 = 15, y2 = 12;
+            if (x2 > -14) {
+              const b = (x2 + 14) * 0.8;
+              x2 = -14 - b * 0.7;
+              y2 = 12 + b * 0.9;
+              z2 = 15 + Math.sin(Math.min(1, b / 60) * Math.PI) * 28;
+            }
+            if (x2 > -120) {
+              drawIsoBox(ctx, x2, y2, z2, 10, 10, 12, ox, oy, '#808080', '#666', '#444', '#262626');
+            }
+            const vp = iso(96, 0, 62, ox, oy);
+            drawLabel(ctx, tCycle > 0.7 ? 'COUNT: 1X ✓' : 'CHECKING...', vp.x, vp.y, pal.tagBg, pal.tagFg);
+          } else {
+            // Both coins slam into vault -> Vault shakes & shows 2X ERROR!
+            const shake = tCycle > 0.68 ? Math.sin(now * 0.06) * 5 : 0;
+            const x1 = -110 + Math.min(1, tCycle * 1.35) * 190;
+            const x2 = -110 + Math.min(1, Math.max(0, tCycle - 0.14) * 1.45) * 190;
+            if (tCycle < 0.75) {
+              drawIsoBox(ctx, x1, -10, 15, 11, 11, 14, ox, oy, pal.cubeT, pal.cubeL, pal.cubeR, '#111');
+              drawIsoBox(ctx, x2, 12, 15, 11, 11, 14, ox, oy, pal.cubeT, pal.cubeL, pal.cubeR, '#111');
+            }
+            const vp = iso(96 + shake, 0, 62, ox, oy);
+            drawLabel(ctx, tCycle > 0.65 ? 'CHARGED 2X! ✕' : 'NO LOCK', vp.x, vp.y, pal.tagBg, pal.tagFg);
+          }
+        } else {
+          // LEVEL 3: Growing Your 3D Tower Over Time
+          drawIsoBox(ctx, 0, 0, 0, 88, 88, 12, ox, oy, pal.baseT, pal.baseL, pal.baseR, pal.stroke);
+          const blocks = 5;
+          for (let i = 0; i < blocks; i++) {
+            const appear = Math.min(1, Math.max(0, (tCycle - i * 0.14) / 0.18));
+            if (appear <= 0) continue;
+            const dropZ = (1 - appear) * 38;
+            const z = 12 + i * 21 + dropZ;
+            if (isWe) {
+              // Precision aligned, stable growing tower
+              drawIsoBox(ctx, 0, 0, z, 36 - i * 3, 36 - i * 3, 20, ox, oy, '#f7f7f7', '#cccccc', '#8c8c8c', '#262626');
+            } else {
+              // Misaligned blocks wobble & topple on top blocks
+              const tilt = tCycle > 0.7 ? (tCycle - 0.7) * 90 * (i * 0.48) : Math.sin(now * 0.012 + i) * (i * 2.4);
+              const offX = (i % 2 === 0 ? 1 : -1) * (i * 5) + tilt;
+              const offY = (i % 2 === 0 ? -4 : 6) + tilt * 0.4;
+              const fall = tCycle > 0.72 && i >= 2 ? -(tCycle - 0.72) * 140 : 0;
+              drawIsoBox(ctx, offX, offY, Math.max(4, z + fall), 32 - i * 2, 26, 18, ox, oy, pal.cubeT, pal.cubeL, pal.cubeR, '#111');
+            }
+          }
+          const tp = iso(0, 0, isWe ? 136 : 122, ox, oy);
+          drawLabel(ctx, isWe ? 'SOLID & SCALABLE ✓' : (tCycle > 0.72 ? 'COLLAPSED ✕' : 'WOBBLING...'), tp.x, tp.y, pal.tagBg, pal.tagFg);
+        }
+      }
+
+      function tick(now) {
+        const elapsed = ((now - cycleStart) % 4400) / 4400; // 4.4s smooth loop
+        renderSide(ctxAI, cAI, false, elapsed, now);
+        renderSide(ctxWE, cWE, true, elapsed, now);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function updateStageHUD() {
+        const m = stagesMeta[activeStage];
+        document.getElementById('hud-ai-status').textContent = m.aiStatus;
+        document.getElementById('hud-ai-foot').textContent = m.aiFoot;
+        document.getElementById('hud-we-status').textContent = m.weStatus;
+        document.getElementById('hud-we-foot').textContent = m.weFoot;
+      }
+
+      document.querySelectorAll('.vs-stage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStage = Number(btn.dataset.stage);
+          document.querySelectorAll('.vs-stage-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          cycleStart = performance.now();
+          updateStageHUD();
+        });
+      });
+
+      document.getElementById('vs-replay').addEventListener('click', () => {
+        cycleStart = performance.now();
+      });
+
+      updateStageHUD();
+    })();
+
+    // 5. Service Filter Tabs
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.service-card');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        cards.forEach((card) => {
+          const hide = filter !== 'all' && card.dataset.category !== filter;
+          card.classList.toggle('hidden', hide);
+          if (!hide) card.classList.add('is-visible');
+        });
+      });
+    });
+
+    // 5. Pre-select & Smooth Scroll to Contact
+    function selectServiceAndScroll(serviceName) {
+      const select = document.getElementById('f-service');
+      const target = (serviceName || '').trim();
+      for (const opt of select.options) {
+        if (opt.text.trim() === target) {
+          select.value = opt.value;
+          break;
+        }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('f-name').focus();
+    }
+
+    document.querySelectorAll('[data-select-service]').forEach((btn) => {
+      btn.addEventListener('click', () => selectServiceAndScroll(btn.dataset.selectService));
+    });
+
+    // 6. Resend API Integration via /api/contact proxy
+    const form = document.getElementById('inquiry-form');
+    const statusBox = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('f-name').value.trim(),
+        email: document.getElementById('f-email').value.trim(),
+        company: document.getElementById('f-company').value.trim(),
+        phone: document.getElementById('f-phone').value.trim(),
+        service: document.getElementById('f-service').value,
+        engagement: 'Services Page Inquiry',
+        timeline: 'To be discussed',
+        notes: document.getElementById('f-notes').value.trim(),
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending via Resend...';
+      statusBox.classList.remove('visible', 'error');
+
+      try {
+        const resp = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.ok) {
+          statusBox.textContent = `Thank you, ${payload.name}. Your inquiry for "${payload.service}" was delivered via Resend (ID: ${data.id || 'queued'}).`;
+          statusBox.classList.add('visible');
+          form.reset();
+        } else {
+          throw new Error(data.error || 'Resend delivery returned an error.');
+        }
+      } catch (err) {
+        statusBox.textContent = `Could not complete delivery (${err.message}). Please verify your email or try again shortly.`;
+        statusBox.classList.add('visible', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Scope Request';
+      }
+    });
+  </script>
+</body>
+</html>

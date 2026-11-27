@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://dot-and-sphere.vercel.app/",
+      "service-desc": [
+        {
+          "href": "https://dot-and-sphere.vercel.app/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://dot-and-sphere.vercel.app/docs",
+          "type": "text/html"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://dot-and-sphere.vercel.app/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
