@@ -91,6 +91,8 @@
     ]
   }
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
   <style>
     :root {
@@ -1193,6 +1195,7 @@
       #site-navbar .nav-inner { height: 58px; padding: 0 12px; }
       #site-navbar .brand-sub,
       #site-navbar .nav-actions .btn-secondary { display: none; }
+      #site-navbar .mobile-nav-drawer { border-radius: 0 0 18px 18px; }
       .svc-hero { padding: 104px 0 60px; }
       .contact-box { padding: 24px 20px; }
       .vs-arena-wrap { padding: 16px; }
@@ -1245,7 +1248,7 @@
           <div class="hero-nav-head">
             <div style="display:flex;align-items:center;gap:12px;">
               <div class="brand-mark">
-                <img src="/images/logo.png" alt="dot and sphere logo" />
+                <img src="/images/logo-icon.png" width="38" height="38" alt="dot and sphere logo" />
               </div>
               <div>
                 <div style="font-size:15px;font-weight:700;">dot and sphere</div>
@@ -1303,7 +1306,7 @@
         <div class="services-grid">
           <article class="service-card spotlight tilt-card reveal" data-category="cloud-ai">
             <div class="service-visual">
-              <img src="/images/cloud.jpg" alt="Cloud Infrastructure and Multi-Tenant SaaS" />
+              <img src="/images/cloud.jpg" width="960" height="717" loading="lazy" decoding="async" alt="Cloud Infrastructure and Multi-Tenant SaaS" />
               <span class="service-index mono">01 // CLOUD</span>
             </div>
             <div class="service-body">
@@ -1324,7 +1327,7 @@
 
           <article class="service-card spotlight tilt-card reveal reveal-delay-1" data-category="cloud-ai">
             <div class="service-visual">
-              <img src="/images/ai.jpg" alt="Applied AI and Autonomous Workflows" />
+              <img src="/images/ai.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Applied AI and Autonomous Workflows" />
               <span class="service-index mono">02 // AI</span>
             </div>
             <div class="service-body">
@@ -1345,7 +1348,7 @@
 
           <article class="service-card spotlight tilt-card reveal reveal-delay-2" data-category="security-data">
             <div class="service-visual">
-              <img src="/images/security.jpg" alt="Zero-Trust Security and Compliance" />
+              <img src="/images/security.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Zero-Trust Security and Compliance" />
               <span class="service-index mono">03 // SECURITY</span>
             </div>
             <div class="service-body">
@@ -1366,7 +1369,7 @@
 
           <article class="service-card spotlight tilt-card reveal" data-category="security-data">
             <div class="service-visual">
-              <img src="/images/analytics.jpg" alt="Real-Time Data Lakes and Telemetry" />
+              <img src="/images/analytics.jpg" width="960" height="536" loading="lazy" decoding="async" alt="Real-Time Data Lakes and Telemetry" />
               <span class="service-index mono">04 // DATA</span>
             </div>
             <div class="service-body">
@@ -1387,7 +1390,7 @@
 
           <article class="service-card spotlight tilt-card reveal reveal-delay-1" data-category="product-mesh">
             <div class="service-visual">
-              <img src="/images/mobile.jpg" alt="Web, Mobile and 3D Spatial Apps" />
+              <img src="/images/mobile.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Web, Mobile and 3D Spatial Apps" />
               <span class="service-index mono">05 // PRODUCT UI</span>
             </div>
             <div class="service-body">
@@ -1408,7 +1411,7 @@
 
           <article class="service-card spotlight tilt-card reveal reveal-delay-2" data-category="product-mesh">
             <div class="service-visual">
-              <img src="/images/global.jpg" alt="Global API Mesh and Enterprise Sync" />
+              <img src="/images/global.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Global API Mesh and Enterprise Sync" />
               <span class="service-index mono">06 // INTEGRATIONS</span>
             </div>
             <div class="service-body">
@@ -1828,7 +1831,7 @@
             </p>
             <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(222,222,222,0.85); border: 1px solid var(--c-400);">
               <div class="brand-mark">
-                <img src="/images/logo.png" alt="dot and sphere logo" />
+                <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
               </div>
               <div>
                 <strong style="display: block; font-size: 14px; color: var(--c-900);">dot and sphere</strong>
@@ -1838,6 +1841,7 @@
           </div>
 
           <form id="inquiry-form" class="form-grid">
+            <input id="f-gotcha" name="_gotcha" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px;" />
             <div class="form-field">
               <label for="f-name">Your Name *</label>
               <input id="f-name" type="text" placeholder="Your full name" required />
@@ -2023,7 +2027,7 @@
       revealEls.forEach((el) => {
         if (!el.classList.contains('is-visible')) {
           const r = el.getBoundingClientRect();
-          if (r.top < vh * 0.96 && r.bottom > -40) {
+          if (r.top < vh * 0.98) {
             markVisible(el);
           }
         }
@@ -2037,9 +2041,10 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+      }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
       revealEls.forEach((el) => io.observe(el));
       window.addEventListener('scroll', checkVisibleFallback, { passive: true });
+      window.addEventListener('hashchange', checkVisibleFallback);
       checkVisibleFallback();
     } else {
       revealEls.forEach(markVisible);
@@ -2390,6 +2395,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = {
+        _gotcha: document.getElementById('f-gotcha')?.value.trim() || '',
         name: document.getElementById('f-name').value.trim(),
         email: document.getElementById('f-email').value.trim(),
         company: document.getElementById('f-company').value.trim(),
@@ -2417,7 +2423,7 @@
           statusBox.classList.add('visible');
           form.reset();
         } else {
-          throw new Error(data.error || 'Resend delivery returned an error.');
+          throw new Error(data?.error?.message || data?.error || 'Resend delivery returned an error.');
         }
       } catch (err) {
         statusBox.textContent = `Could not complete delivery (${err.message}). Please verify your email or try again shortly.`;

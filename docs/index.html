@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/docs" />
   <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
   <style>
     .docs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start; }
@@ -70,6 +72,7 @@
 <body>
   <div id="site-navbar"></div>
 
+  <main>
   <section class="page-hero">
     <div class="container page-hero-inner">
       <div class="status-chip">
@@ -128,20 +131,18 @@
           <pre class="code-block mono">// Standard API Response Envelope
 {
   "ok": true,
-  "requestId": "req_01J...",
-  "data": {
-    "tenantId": "tn_...",
-    "status": "active"
-  }
+  "requestId": "req_01j8x4a2c9ef",
+  "id": "email_..."
 }
 
-// Standard Error Envelope
+// Standard Error Envelope (/openapi.json ErrorResponse)
 {
   "ok": false,
-  "requestId": "req_01J...",
+  "requestId": "req_01j8x4a2c9ef",
   "error": {
-    "code": "FORBIDDEN_TENANT_SCOPE",
-    "message": "Caller lacks permission for requested workspace."
+    "code": "VALIDATION_ERROR",
+    "message": "Missing or invalid required fields.",
+    "hint": "Include non-empty name, valid work email, and project overview notes."
   }
 }</pre>
         </article>
@@ -170,6 +171,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <div id="site-footer"></div>
   <script src="/shared/site.js"></script>

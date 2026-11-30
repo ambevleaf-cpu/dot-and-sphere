@@ -1,16 +1,30 @@
-/** Shared navigation, footer, and Cookie Consent Pop-Up for dot and sphere standard pages. */
+/** Shared navigation, mobile drawer, footer, and Cookie Consent Pop-Up for dot and sphere pages. */
 (function () {
   const path = window.location.pathname;
   const isActive = (target) => {
     if (target === '/service') return path === '/service' || path === '/services' || path === '/services.html';
     if (target === '/about') return path === '/about' || path === '/about.html';
-    if (target === '/work') return path === '/work' || path === '/work.html' || path === '/solutions';
+    if (target === '/work') return path === '/work' || path === '/work.html' || path === '/solutions' || path === '/case-study' || path === '/case-studies';
     if (target === '/docs') return path === '/docs' || path === '/docs.html' || path === '/documentation';
     if (target === '/contact') return path === '/contact' || path === '/contact.html';
     return false;
   };
 
-  // Inject shared Navbar if placeholder exists
+  const navItems = [
+    { href: '/', label: '3D Home', key: '/' },
+    { href: '/services', label: 'Services', key: '/service' },
+    { href: '/about', label: 'About', key: '/about' },
+    { href: '/work', label: 'Case Studies', key: '/work' },
+    { href: '/docs', label: 'Docs', key: '/docs' },
+    { href: '/contact', label: 'Contact', key: '/contact' },
+  ];
+
+  const renderLinks = () =>
+    navItems
+      .map((item) => `<a href="${item.href}" class="${isActive(item.key) ? 'active' : ''}">${item.label}</a>`)
+      .join('');
+
+  // Inject shared Navbar + accessible Mobile Drawer if placeholder exists
   const navHost = document.getElementById('site-navbar');
   if (navHost) {
     navHost.innerHTML = `
@@ -18,7 +32,7 @@
         <div class="container nav-inner">
           <a href="/" class="brand">
             <div class="brand-mark">
-              <img src="/images/logo.png" alt="dot and sphere logo" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
             </div>
             <div>
               <div class="brand-name">dot and sphere</div>
@@ -27,21 +41,65 @@
           </a>
 
           <nav class="nav-pill-group" aria-label="Primary">
-            <a href="/">3D Home</a>
-            <a href="/services" class="${isActive('/service') ? 'active' : ''}">Services</a>
-            <a href="/about" class="${isActive('/about') ? 'active' : ''}">About</a>
-            <a href="/work" class="${isActive('/work') ? 'active' : ''}">Case Studies</a>
-            <a href="/docs" class="${isActive('/docs') ? 'active' : ''}">Docs</a>
-            <a href="/contact" class="${isActive('/contact') ? 'active' : ''}">Contact</a>
+            ${renderLinks()}
           </nav>
 
           <div class="nav-actions">
             <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
             <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
           </div>
         </div>
+        <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+          ${renderLinks()}
+          <div class="mobile-nav-cta">
+            <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+            <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          </div>
+        </nav>
       </header>
     `;
+
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    if (navToggle && mobileDrawer) {
+      const closeDrawer = () => {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+      };
+
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = mobileDrawer.hidden;
+        mobileDrawer.hidden = !nextOpen;
+        mobileDrawer.classList.toggle('open', nextOpen);
+        navToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileDrawer.hidden && !navHost.contains(e.target)) {
+          closeDrawer();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileDrawer.hidden) {
+          closeDrawer();
+          navToggle.focus();
+        }
+      });
+    }
   }
 
   // Inject shared Footer if placeholder exists
@@ -54,7 +112,7 @@
             <div>
               <a href="/" class="brand" style="margin-bottom: 14px;">
                 <div class="brand-mark">
-                  <img src="/images/logo.png" alt="dot and sphere logo" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
                 </div>
                 <div>
                   <div class="brand-name">dot and sphere</div>
@@ -95,6 +153,7 @@
                 <li><a href="/legal">Legal Contract (MSA)</a></li>
                 <li><a href="/cookies">Cookie Policy</a></li>
                 <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+                <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
               </ul>
             </div>
           </div>
@@ -119,7 +178,7 @@
     <div class="cookie-card">
       <div class="cookie-head">
         <div class="brand-mark">
-          <img src="/images/logo.png" alt="dot and sphere logo" />
+          <img src="/images/logo-icon.png" width="34" height="34" alt="dot and sphere logo" />
         </div>
         <div>
           <div class="cookie-title">Cookies &amp; Privacy Controls</div>
@@ -128,7 +187,7 @@
       </div>
 
       <p class="cookie-copy">
-        We use essential cookies to keep our SaaS platform secure and optional telemetry cookies to improve global routing latency. Read our <a href="/legal#cookies">Cookie Policy</a>.
+        We use essential cookies to keep our SaaS platform secure and optional telemetry cookies to improve global routing latency. Read our <a href="/cookies">Cookie Policy</a>.
       </p>
 
       <div id="cookie-prefs" class="cookie-prefs">

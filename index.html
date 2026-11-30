@@ -8,6 +8,8 @@
   <meta name="keywords" content="custom SaaS development India, multi-tenant cloud architecture, applied AI workflows, zero-trust security, interactive 3D web apps, dot and sphere" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="canonical" href="https://dot-and-sphere.vercel.app/" />
   <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
 
@@ -76,8 +78,8 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       background: #f4f6fa;
-      user-select: none;
-      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: #262626;
     }
     html::-webkit-scrollbar,
     body::-webkit-scrollbar {
@@ -87,8 +89,8 @@
       position: fixed;
       inset: 0;
       display: block;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100dvh;
     }
     #transition-curtain {
       position: fixed;
@@ -103,6 +105,138 @@
       opacity: 1;
       pointer-events: all;
     }
+
+    /* Subtle translucent HUD for keyboard, screen-reader, and mobile navigation */
+    .home-hud-top {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .home-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(38, 38, 38, 0.14);
+      box-shadow: 0 8px 24px rgba(38, 38, 38, 0.08);
+      text-decoration: none;
+      color: #262626;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-pill img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .home-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(38, 38, 38, 0.14);
+      box-shadow: 0 8px 24px rgba(38, 38, 38, 0.08);
+    }
+    .home-nav a {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4b5563;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .home-nav a:hover,
+    .home-nav a:focus-visible {
+      background: rgba(38, 38, 38, 0.08);
+      color: #111827;
+      outline: 2px solid #262626;
+      outline-offset: 1px;
+    }
+    .home-explore-btn {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 40;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(38, 38, 38, 0.18);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #262626;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(38, 38, 38, 0.1);
+      white-space: nowrap;
+    }
+    .home-explore-btn:hover,
+    .home-explore-btn:focus-visible {
+      background: #262626;
+      color: #f7f7f7;
+      outline: 2px solid #262626;
+      outline-offset: 2px;
+    }
+    .webgl-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #f4f6fa;
+    }
+    .webgl-fallback[hidden] {
+      display: none;
+    }
+    .webgl-card {
+      max-width: 600px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 18px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(38, 38, 38, 0.08);
+    }
+    .webgl-card h1 { font-size: 26px; margin-bottom: 10px; }
+    .webgl-card p { font-size: 14.5px; color: #525252; line-height: 1.6; margin-bottom: 20px; }
+    .webgl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .webgl-links a {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: #262626;
+      color: #f7f7f7;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .home-nav a.hide-sm { display: none; }
+      .home-hud-top { top: 12px; left: 12px; right: 12px; }
+    }
   </style>
   <script type="importmap">
     {
@@ -114,6 +248,38 @@
 </head>
 <body>
   <div id="transition-curtain" aria-hidden="true"></div>
+
+  <header class="home-hud-top">
+    <a href="/services" class="home-pill">
+      <img src="/images/logo-icon.png" width="24" height="24" alt="dot and sphere logo" />
+      <span>dot and sphere</span>
+    </a>
+    <nav class="home-nav" aria-label="Primary">
+      <a href="/services">Services</a>
+      <a href="/docs" class="hide-sm">Docs</a>
+      <a href="/about" class="hide-sm">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="webgl-card">
+        <h1>dot and sphere — Global SaaS &amp; AI Studio</h1>
+        <p>Architecting multi-tenant cloud SaaS platforms, applied AI workflows, zero-trust security, real-time data pipelines, and interactive 3D web experiences.</p>
+        <div class="webgl-links">
+          <a href="/services">Explore Services →</a>
+          <a href="/docs">Documentation</a>
+          <a href="/contact">Contact Team</a>
+        </div>
+      </div>
+    </div>
+
+    <button id="explore-services-btn" type="button" class="home-explore-btn" aria-label="Explore dot and sphere services">
+      Explore Services ↓
+    </button>
+  </main>
+
   <noscript>
     <main style="font-family:sans-serif;max-width:780px;margin:48px auto;padding:24px;color:#262626;line-height:1.6;">
       <h1>dot and sphere — Global SaaS, Cloud &amp; Applied AI Software Solutions</h1>

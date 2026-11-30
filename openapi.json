@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "dot and sphere Public Capabilities & Scoping API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "summary": "Discover dot and sphere software engineering services, engagement models, and submit project scoping inquiries.",
     "description": "Programmatic interface for AI agents, developer tools, and client integrations interacting with dot and sphere (https://dot-and-sphere.vercel.app).",
     "contact": {
@@ -44,6 +44,7 @@
                   "type": "object",
                   "properties": {
                     "ok": { "type": "boolean" },
+                    "requestId": { "type": "string" },
                     "company": { "type": "string" },
                     "url": { "type": "string", "format": "uri" },
                     "services": {
@@ -91,14 +92,14 @@
                 "type": "object",
                 "required": ["name", "email", "notes"],
                 "properties": {
-                  "name": { "type": "string", "description": "Full name of the requester" },
-                  "email": { "type": "string", "format": "email", "description": "Work email address" },
-                  "company": { "type": "string", "description": "Optional company or organization name" },
-                  "phone": { "type": "string", "description": "Optional phone or WhatsApp number" },
-                  "service": { "type": "string", "description": "Primary service area requested" },
-                  "engagement": { "type": "string", "description": "Preferred engagement model" },
-                  "timeline": { "type": "string", "description": "Target launch window" },
-                  "notes": { "type": "string", "description": "Detailed scope, goals, and architecture needs" }
+                  "name": { "type": "string", "minLength": 2, "maxLength": 120, "description": "Full name of the requester" },
+                  "email": { "type": "string", "format": "email", "maxLength": 180, "description": "Work email address" },
+                  "company": { "type": "string", "maxLength": 140, "description": "Optional company or organization name" },
+                  "phone": { "type": "string", "maxLength": 40, "description": "Optional phone or WhatsApp number" },
+                  "service": { "type": "string", "maxLength": 120, "description": "Primary service area requested" },
+                  "engagement": { "type": "string", "maxLength": 100, "description": "Preferred engagement model" },
+                  "timeline": { "type": "string", "maxLength": 100, "description": "Target launch window" },
+                  "notes": { "type": "string", "minLength": 10, "maxLength": 4000, "description": "Detailed scope, goals, and architecture needs" }
                 }
               }
             }
@@ -113,6 +114,7 @@
                   "type": "object",
                   "properties": {
                     "ok": { "type": "boolean" },
+                    "requestId": { "type": "string" },
                     "id": { "type": "string" }
                   }
                 }
@@ -120,7 +122,7 @@
             }
           },
           "400": {
-            "description": "Validation failed for missing or malformed fields",
+            "description": "Validation failed for missing, malformed, or invalid email fields",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/ErrorResponse" }
@@ -129,6 +131,22 @@
           },
           "405": {
             "description": "HTTP method not allowed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type (expected application/json)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/ErrorResponse" }
@@ -151,9 +169,10 @@
     "schemas": {
       "ErrorResponse": {
         "type": "object",
-        "required": ["ok", "error"],
+        "required": ["ok", "requestId", "error"],
         "properties": {
           "ok": { "type": "boolean", "example": false },
+          "requestId": { "type": "string", "example": "req_01j8x4a2c9ef" },
           "error": {
             "type": "object",
             "required": ["code", "message", "hint"],

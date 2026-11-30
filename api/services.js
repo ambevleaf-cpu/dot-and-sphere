@@ -1,3 +1,6 @@
+import { metric } from '@vercel/functions';
+import { jsonError, makeRequestId } from './_shared.js';
+
 const SERVICES_CATALOG = [
   {
     id: 'cloud-saas',
@@ -85,25 +88,47 @@ const ENGAGEMENT_MODELS = [
   },
 ];
 
+const VALID_CATEGORIES = new Set(['cloud-ai', 'security-data', 'product-mesh']);
+
+/** Supports HEAD health probes cleanly without returning 405. */
+export async function HEAD(request) {
+  const url = new URL(request.url);
+  const category = url.searchParams.get('category');
+  if (category && !VALID_CATEGORIES.has(category)) {
+    return new Response(null, { status: 400 });
+  }
+  return new Response(null, {
+    status: 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+}
+
 /**
  * Serves machine-readable service capabilities JSON for developers and AI agents.
  */
 export async function GET(request) {
+  const startedAt = performance.now();
+  const requestId = makeRequestId();
+  let outcome = 'success';
+  let categoryTag = 'all';
+
   try {
     const url = new URL(request.url);
     const category = url.searchParams.get('category');
 
-    if (category && !['cloud-ai', 'security-data', 'product-mesh'].includes(category)) {
-      return Response.json(
-        {
-          ok: false,
-          code: 'INVALID_CATEGORY',
-          error: `Unsupported category "${category}".`,
-          message: `Unsupported category "${category}".`,
-          hint: 'Pass category=cloud-ai, category=security-data, category=product-mesh, or omit category.',
-        },
-        { status: 400 }
-      );
+    if (category) {
+      if (!VALID_CATEGORIES.has(category)) {
+        outcome = 'validation_error';
+        categoryTag = 'invalid';
+        return jsonError(
+          400,
+          'INVALID_CATEGORY',
+          `Unsupported category "${category}".`,
+          'Pass category=cloud-ai, category=security-data, category=product-mesh, or omit category.',
+          requestId
+        );
+      }
+      categoryTag = category;
     }
 
     const services = category
@@ -112,6 +137,7 @@ export async function GET(request) {
 
     return Response.json({
       ok: true,
+      requestId,
       company: 'dot and sphere',
       headquarters: 'India',
       url: 'https://dot-and-sphere.vercel.app',
@@ -128,16 +154,17 @@ export async function GET(request) {
       },
     });
   } catch (err) {
-    console.error('[api/services] Unexpected error:', err);
-    return Response.json(
-      {
-        ok: false,
-        code: 'INTERNAL_ERROR',
-        error: 'Unable to load services catalog.',
-        message: 'Unable to load services catalog.',
-        hint: 'Retry the GET /api/services request.',
-      },
-      { status: 500 }
+    outcome = 'error';
+    console.error('[api/services] Unexpected error:', requestId, err);
+    return jsonError(
+      500,
+      'INTERNAL_ERROR',
+      'Unable to load services catalog.',
+      'Retry the GET /api/services request.',
+      requestId
     );
+  } finally {
+    metric('services.requests', 1, { outcome, category: categoryTag });
+    metric('services.duration_ms', performance.now() - startedAt, { outcome });
   }
 }

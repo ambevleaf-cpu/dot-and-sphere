@@ -11,13 +11,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Cookie Policy — dot and sphere" />
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/cookies" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
   <style>
     .legal-wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
     .legal-card { background: var(--c-50); border: 1px solid var(--c-400); border-radius: 16px; padding: 28px; }
     .legal-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
     .legal-card p { font-size: 14.5px; color: var(--c-600); line-height: 1.7; }
-    table.ck-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+    table.ck-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; display: block; overflow-x: auto; }
     table.ck-table th, table.ck-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--c-200); }
     table.ck-table th { background: var(--c-200); color: var(--c-900); font-weight: 700; }
     table.ck-table td { color: var(--c-600); }
@@ -26,6 +28,7 @@
 <body>
   <div id="site-navbar"></div>
 
+  <main>
   <section class="page-hero">
     <div class="container page-hero-inner">
       <div class="status-chip"><span class="pulse-dot"></span><span class="mono">LEGAL • COOKIE POLICY</span></div>
@@ -78,6 +81,7 @@
       </article>
     </div>
   </section>
+  </main>
 
   <div id="site-footer"></div>
   <script src="/shared/site.js"></script>

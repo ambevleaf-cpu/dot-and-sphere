@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/contact" />
   <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
   <style>
     .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
@@ -69,6 +71,7 @@
 <body>
   <div id="site-navbar"></div>
 
+  <main>
   <section class="page-hero">
     <div class="container page-hero-inner">
       <div class="status-chip">
@@ -118,6 +121,7 @@
         <p style="font-size: 13.5px; color: var(--c-600); margin-bottom: 22px;">Provide complete details so our architects can prepare meaningfully.</p>
 
         <form id="contact-form" class="form-grid">
+          <input id="c-gotcha" name="_gotcha" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px;" />
           <div class="form-field">
             <label for="c-name">Full Name *</label>
             <input id="c-name" type="text" placeholder="Your full name" required />
@@ -174,6 +178,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <div id="site-footer"></div>
   <script src="/shared/site.js"></script>
@@ -189,6 +194,7 @@
       statusBox.classList.remove('visible', 'error');
 
       const payload = {
+        _gotcha: document.getElementById('c-gotcha')?.value.trim() || '',
         name: document.getElementById('c-name').value.trim(),
         email: document.getElementById('c-email').value.trim(),
         company: document.getElementById('c-company').value.trim(),
@@ -211,7 +217,7 @@
           statusBox.classList.add('visible');
           form.reset();
         } else {
-          throw new Error(data.error || 'Resend delivery failed.');
+          throw new Error(data?.error?.message || data?.error || 'Resend delivery failed.');
         }
       } catch (err) {
         statusBox.textContent = `Delivery error: ${err.message}`;

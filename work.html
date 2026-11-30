@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/work" />
   <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/logo.png" />
   <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
   <style>
     .coming-wrap {
@@ -45,8 +47,8 @@
     }
 
     .coming-emblem img {
-      width: 138%;
-      height: 138%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
 
@@ -77,6 +79,7 @@
 <body>
   <div id="site-navbar"></div>
 
+  <main>
   <section class="page-hero">
     <div class="container page-hero-inner">
       <div class="status-chip">
@@ -96,7 +99,7 @@
     <div class="container coming-wrap">
       <div class="coming-card">
         <div class="coming-emblem">
-          <img src="/images/logo.png" alt="dot and sphere logo" />
+          <img src="/images/logo-icon.png" width="68" height="68" alt="dot and sphere logo" />
         </div>
         <div class="status-chip" style="margin-bottom: 16px;">
           <span class="pulse-dot"></span>
@@ -107,12 +110,13 @@
           We do not publish fabricated stories or placeholder testimonials. Real, client-approved project breakdowns from <strong>dot and sphere</strong> will appear here soon. In the meantime, you can explore our services or reach out directly to discuss your project requirements.
         </p>
         <div class="coming-actions">
-          <a href="/service" class="btn btn-primary">Explore Our Services →</a>
+          <a href="/services" class="btn btn-primary">Explore Our Services →</a>
           <a href="/contact" class="btn btn-secondary">Contact Engineering Team</a>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <div id="site-footer"></div>
   <script src="/shared/site.js"></script>

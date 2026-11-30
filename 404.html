@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Page Not Found — dot and sphere</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <style>
+    .nf-wrap { max-width: 720px; margin: 0 auto; text-align: center; }
+    .nf-card {
+      background: var(--c-50);
+      border: 1px solid var(--c-400);
+      border-radius: 20px;
+      padding: 48px 32px;
+      box-shadow: 0 20px 44px rgba(38, 38, 38, 0.06);
+    }
+    .nf-code { font-size: clamp(44px, 7vw, 72px); font-weight: 800; letter-spacing: -0.04em; color: var(--c-900); line-height: 1; margin-bottom: 12px; }
+    .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <section class="section">
+      <div class="container nf-wrap">
+        <div class="nf-card">
+          <div class="status-chip" style="margin-bottom: 18px;"><span class="pulse-dot"></span><span class="mono">404 • ROUTE NOT FOUND</span></div>
+          <div class="nf-code mono">404</div>
+          <h1 style="font-size: clamp(24px, 3vw, 34px); font-weight: 800; margin-bottom: 12px;">We couldn't find that page.</h1>
+          <p class="section-desc" style="margin: 0 auto;">
+            The link may be outdated or mistyped. Explore our engineering services, documentation portal, interactive 3D showcase, or contact team below.
+          </p>
+          <div class="nf-actions">
+            <a href="/services" class="btn btn-primary">Explore Services →</a>
+            <a href="/" class="btn btn-secondary">3D Home</a>
+            <a href="/docs" class="btn btn-secondary">Documentation</a>
+            <a href="/contact" class="btn btn-secondary">Contact Engineers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>
