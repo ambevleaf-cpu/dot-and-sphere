@@ -1,18 +1,54 @@
 /** Shared navigation, mobile drawer, footer, and Cookie Consent Pop-Up for dot and sphere pages. */
 (function () {
-  const path = window.location.pathname;
+  const rawPath = window.location.pathname || '/';
+  const path = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+
   const isActive = (target) => {
-    if (target === '/service') return path === '/service' || path === '/services' || path === '/services.html';
+    if (target === '/') return path === '/' || path === '/index.html';
+    if (target === '/service' || target === '/services') {
+      return (
+        path === '/service' ||
+        path === '/services' ||
+        path === '/services.html' ||
+        path.startsWith('/services/') ||
+        path === '/industries' ||
+        path === '/industries.html' ||
+        path.startsWith('/industries/') ||
+        path === '/technologies' ||
+        path === '/technologies.html'
+      );
+    }
     if (target === '/about') return path === '/about' || path === '/about.html';
-    if (target === '/work') return path === '/work' || path === '/work.html' || path === '/solutions' || path === '/case-study' || path === '/case-studies';
-    if (target === '/docs') return path === '/docs' || path === '/docs.html' || path === '/documentation';
+    if (target === '/work') {
+      return (
+        path === '/work' ||
+        path === '/work.html' ||
+        path === '/solutions' ||
+        path === '/solutions.html' ||
+        path === '/case-study' ||
+        path === '/case-studies' ||
+        path === '/case-studies.html' ||
+        path === '/portfolio' ||
+        path === '/portfolio.html'
+      );
+    }
+    if (target === '/docs') {
+      return (
+        path === '/docs' ||
+        path === '/docs.html' ||
+        path === '/documentation' ||
+        path.startsWith('/docs/') ||
+        path === '/security' ||
+        path === '/security.html'
+      );
+    }
     if (target === '/contact') return path === '/contact' || path === '/contact.html';
-    return false;
+    return path === target;
   };
 
   const navItems = [
     { href: '/', label: '3D Home', key: '/' },
-    { href: '/services', label: 'Services', key: '/service' },
+    { href: '/services', label: 'Services', key: '/services' },
     { href: '/about', label: 'About', key: '/about' },
     { href: '/work', label: 'Case Studies', key: '/work' },
     { href: '/docs', label: 'Docs', key: '/docs' },
@@ -24,15 +60,19 @@
       .map((item) => `<a href="${item.href}" class="${isActive(item.key) ? 'active' : ''}">${item.label}</a>`)
       .join('');
 
-  // Inject shared Navbar + accessible Mobile Drawer if placeholder exists
+  // Inject shared Navbar + accessible Mobile Drawer only if not already pre-rendered
   const navHost = document.getElementById('site-navbar');
   if (navHost) {
-    navHost.innerHTML = `
+    if (!navHost.querySelector('header.navbar')) {
+      navHost.innerHTML = `
       <header class="navbar">
         <div class="container nav-inner">
           <a href="/" class="brand">
             <div class="brand-mark">
-              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+              <picture>
+                <source srcset="/images/logo-icon.webp" type="image/webp" />
+                <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+              </picture>
             </div>
             <div>
               <div class="brand-name">dot and sphere</div>
@@ -65,6 +105,13 @@
         </nav>
       </header>
     `;
+    } else {
+      // Ensure active link highlight stays accurate on pre-rendered headers
+      navHost.querySelectorAll('.nav-pill-group a, .mobile-nav-drawer > a').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('active', isActive(href));
+      });
+    }
 
     const navToggle = document.getElementById('nav-toggle');
     const mobileDrawer = document.getElementById('mobile-nav-drawer');
@@ -102,9 +149,9 @@
     }
   }
 
-  // Inject shared Footer if placeholder exists
+  // Inject shared Footer only if not already pre-rendered
   const footerHost = document.getElementById('site-footer');
-  if (footerHost) {
+  if (footerHost && !footerHost.querySelector('footer.footer')) {
     footerHost.innerHTML = `
       <footer class="footer">
         <div class="container">
@@ -112,7 +159,10 @@
             <div>
               <a href="/" class="brand" style="margin-bottom: 14px;">
                 <div class="brand-mark">
-                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                  <picture>
+                    <source srcset="/images/logo-icon.webp" type="image/webp" />
+                    <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                  </picture>
                 </div>
                 <div>
                   <div class="brand-name">dot and sphere</div>
@@ -125,20 +175,26 @@
             </div>
 
             <div class="footer-col">
-              <h4>Company</h4>
+              <p class="footer-heading">Company</p>
               <ul>
                 <li><a href="/">3D Home Showcase</a></li>
                 <li><a href="/about">About Us &amp; Culture</a></li>
-                <li><a href="/work">Case Studies</a></li>
+                <li><a href="/work">Work &amp; Proof Policy</a></li>
+                <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+                <li><a href="/portfolio">Engineering Portfolio</a></li>
                 <li><a href="/contact">Global Contact</a></li>
               </ul>
             </div>
 
             <div class="footer-col">
-              <h4>Platform &amp; Docs</h4>
+              <p class="footer-heading">Platform &amp; Docs</p>
               <ul>
                 <li><a href="/services">SaaS Services</a></li>
+                <li><a href="/solutions">Architecture Solutions</a></li>
+                <li><a href="/industries">Industries We Serve</a></li>
+                <li><a href="/technologies">Technology Stack</a></li>
                 <li><a href="/docs">Documentation Portal</a></li>
+                <li><a href="/blog">Engineering Blog</a></li>
                 <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
                 <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
                 <li><a href="/sitemap.xml">XML Sitemap</a></li>
@@ -146,8 +202,9 @@
             </div>
 
             <div class="footer-col">
-              <h4>Legal &amp; Trust</h4>
+              <p class="footer-heading">Legal &amp; Trust</p>
               <ul>
+                <li><a href="/security">Zero-Trust Security</a></li>
                 <li><a href="/privacy">Privacy Policy</a></li>
                 <li><a href="/terms">Terms &amp; Conditions</a></li>
                 <li><a href="/legal">Legal Contract (MSA)</a></li>
@@ -178,7 +235,10 @@
     <div class="cookie-card">
       <div class="cookie-head">
         <div class="brand-mark">
-          <img src="/images/logo-icon.png" width="34" height="34" alt="dot and sphere logo" />
+          <picture>
+            <source srcset="/images/logo-icon.webp" type="image/webp" />
+            <img src="/images/logo-icon.png" width="34" height="34" alt="dot and sphere logo" />
+          </picture>
         </div>
         <div>
           <div class="cookie-title">Cookies &amp; Privacy Controls</div>
@@ -259,12 +319,15 @@
     });
   }
 
-  // Show popup automatically on first visit if no consent saved
+  // Show popup automatically on first visit if no consent saved (skip auto-open on /cookie-preferences)
+  const isCookiePrefsRoute = path === '/cookie-preferences' || path === '/cookie-preferences.html';
   try {
-    if (!localStorage.getItem(STORAGE_KEY)) {
+    if (!isCookiePrefsRoute && !localStorage.getItem(STORAGE_KEY)) {
       setTimeout(() => popup.classList.add('open'), 450);
     }
   } catch (_) {
-    popup.classList.add('open');
+    if (!isCookiePrefsRoute) {
+      popup.classList.add('open');
+    }
   }
 })();

@@ -3,132 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dot and sphere API &amp; Engineering Documentation | Architecture &amp; Delivery Docs</title>
-  <meta name="description" content="Official dot and sphere API, onboarding, architecture, zero-trust security, and IP handover documentation for clients and AI developer agents." />
+  <title>API &amp; Engineering Documentation | dot and sphere Docs</title>
+  <meta name="description" content="Official dot and sphere API reference, client onboarding workflow, modular architecture standards, zero-trust security baseline, and IP handover docs." />
   <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
   <link rel="canonical" href="https://dot-and-sphere.vercel.app/docs" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
   <meta property="og:site_name" content="dot and sphere" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="dot and sphere API &amp; Engineering Documentation" />
-  <meta property="og:description" content="Client onboarding, modular SaaS standards, REST API response/error envelopes, and zero-trust security guidelines." />
+  <meta property="og:title" content="API &amp; Engineering Documentation | dot and sphere Docs" />
+  <meta property="og:description" content="Official dot and sphere API reference, client onboarding workflow, modular architecture standards, zero-trust security baseline, and IP handover docs." />
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/docs" />
-  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API &amp; Engineering Documentation | dot and sphere Docs" />
+  <meta name="twitter:description" content="Official dot and sphere API reference, client onboarding workflow, modular architecture standards, zero-trust security baseline, and IP handover docs." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
   <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="stylesheet" href="/shared/site.css" />
-  <style>
-    .docs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start; }
-    .docs-sidebar {
-      position: sticky;
-      top: 96px;
-      background: var(--c-200);
-      border: 1px solid var(--c-400);
-      border-radius: 16px;
-      padding: 20px;
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "name": "API & Engineering Documentation | dot and sphere Docs",
+      "description": "Official dot and sphere API reference, client onboarding workflow, modular architecture standards, zero-trust security baseline, and IP handover docs.",
+      "url": "https://dot-and-sphere.vercel.app/docs",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://dot-and-sphere.vercel.app/docs"
+        }
+      ]
     }
-    .docs-sidebar h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-600); margin-bottom: 12px; }
-    .docs-nav { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .docs-nav a {
-      display: block;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--c-600);
-      transition: all 0.15s ease;
-    }
-    .docs-nav a:hover, .docs-nav a.active {
-      background: var(--c-50);
-      color: var(--c-900);
-    }
-    .docs-content { display: flex; flex-direction: column; gap: 28px; }
-    .doc-section {
-      background: var(--c-50);
-      border: 1px solid var(--c-400);
-      border-radius: 16px;
-      padding: 30px;
-    }
-    .doc-section h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .doc-section h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
-    .doc-section p, .doc-section li { font-size: 14.5px; color: var(--c-600); line-height: 1.65; }
-    .doc-section ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .code-block {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 10px;
-      background: var(--c-900);
-      color: var(--c-50);
-      font-size: 12.5px;
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-    @media (max-width: 960px) {
-      .docs-layout { grid-template-columns: 1fr; }
-      .docs-sidebar { position: static; }
-    }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
-  <div id="site-navbar"></div>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="active">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="active">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
 
   <main>
-  <section class="page-hero">
-    <div class="container page-hero-inner">
-      <div class="status-chip">
-        <span class="pulse-dot"></span>
-        <span class="mono">DOCUMENTATION PORTAL</span>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Documentation</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">DOCUMENTATION PORTAL</span>
+        </div>
+        <h1>Engineering Standards, Architecture &amp; Delivery Playbook.</h1>
+        <p class="section-desc">How dot and sphere structures repositories, REST APIs, authentication, security controls, AI agent discovery manifests, and 100% client IP handover.</p>
+        <div class="hero-actions"><a href="/openapi.json" class="btn btn-primary">View OpenAPI 3.1 Spec →</a>
+        <a href="/contact" class="btn btn-secondary">Contact Engineering</a></div>
       </div>
-      <h1 style="font-size: clamp(34px, 4.4vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; max-width: 780px; margin-bottom: 16px;">
-        Engineering Standards, Architecture &amp; Delivery Playbook.
-      </h1>
-      <p class="section-desc" style="max-width: 650px; font-size: 17px;">
-        How dot and sphere structures repositories, authentication, API contracts, security controls, and client handover.
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container docs-layout">
-      <aside class="docs-sidebar">
-        <h4>Documentation Index</h4>
-        <ul class="docs-nav">
-          <li><a href="#onboarding" class="active">1. Client Onboarding</a></li>
-          <li><a href="#architecture">2. Architecture Blueprints</a></li>
-          <li><a href="#api-auth">3. API &amp; Auth Standards</a></li>
-          <li><a href="#security-compliance">4. Security &amp; Zero-Trust</a></li>
-          <li><a href="#delivery-handover">5. Delivery &amp; IP Handover</a></li>
-        </ul>
-      </aside>
-
-      <div class="docs-content">
-        <article id="onboarding" class="doc-section">
-          <div class="section-kicker">01 // Getting Started</div>
-          <h2>Client Onboarding &amp; Discovery</h2>
-          <p>Every engagement begins with a structured technical discovery phase so expectations, boundaries, and deliverables are crystal clear before implementation starts.</p>
-          <ul>
-            <li><strong>Repository &amp; Access Setup:</strong> Dedicated GitHub/GitLab organization or client-owned repo with branch protection and CI checks enabled from day one.</li>
-            <li><strong>Architecture RFC:</strong> Written specification covering domain entities, tenant isolation strategy, third-party integrations, and deployment topology.</li>
-            <li><strong>Milestone Cadence:</strong> Weekly async updates paired with live staging demos so stakeholders inspect real working software continuously.</li>
+    <section class="section">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar">
+          <p class="docs-index-label">Documentation Index</p>
+          <ul class="docs-nav">
+            <li><a href="#onboarding" class="active">1. Client Onboarding</a></li>
+            <li><a href="#architecture">2. Architecture Blueprints</a></li>
+            <li><a href="#api-auth">3. API &amp; Agent Reference</a></li>
+            <li><a href="#security-compliance">4. Security &amp; Zero-Trust</a></li>
+            <li><a href="#delivery-handover">5. Delivery &amp; IP Handover</a></li>
           </ul>
-        </article>
+        </aside>
 
-        <article id="architecture" class="doc-section">
-          <div class="section-kicker">02 // System Design</div>
-          <h2>Modular Architecture Standards</h2>
-          <p>We avoid tangled monoliths and premature microservice sprawl by organizing systems around clear domain boundaries and typed interfaces.</p>
-          <ul>
-            <li><strong>Clear Layer Separation:</strong> Transport/API validation, domain services, and persistence adapters remain cleanly decoupled.</li>
-            <li><strong>Reproducible Environments:</strong> Infrastructure as Code (Terraform / container manifests) ensures staging and production match reliably.</li>
-            <li><strong>Graceful Failure Handling:</strong> Idempotency keys, dead-letter queues, and explicit timeouts prevent cascading failures.</li>
-          </ul>
-        </article>
+        <div class="docs-content">
+          <article id="onboarding" class="doc-section">
+            <div class="section-kicker">01 // Getting Started</div>
+            <h2>Client Onboarding &amp; Discovery</h2>
+            <p>Every engagement begins with a structured technical discovery phase so expectations, boundaries, and deliverables are crystal clear before implementation starts.</p>
+            <ul>
+              <li><strong>Repository &amp; Access Setup:</strong> Dedicated GitHub/GitLab organization or client-owned repo with branch protection and CI checks enabled from day one.</li>
+              <li><strong>Architecture RFC:</strong> Written specification covering domain entities, tenant isolation strategy, third-party integrations, and deployment topology.</li>
+              <li><strong>Milestone Cadence:</strong> Weekly async updates paired with live staging demos so stakeholders inspect real working software continuously.</li>
+            </ul>
+          </article>
 
-        <article id="api-auth" class="doc-section">
-          <div class="section-kicker">03 // Connectivity</div>
-          <h2>API &amp; Authentication Reference</h2>
-          <p>All APIs built by dot and sphere follow consistent versioning, strict input validation, and structured error envelopes.</p>
-          <pre class="code-block mono">// Standard API Response Envelope
+          <article id="architecture" class="doc-section">
+            <div class="section-kicker">02 // System Design</div>
+            <h2>Modular Architecture Standards</h2>
+            <p>We avoid tangled monoliths and premature microservice sprawl by organizing systems around clear domain boundaries and typed interfaces.</p>
+            <ul>
+              <li><strong>Clear Layer Separation:</strong> Transport/API validation, domain services, and persistence adapters remain cleanly decoupled.</li>
+              <li><strong>Reproducible Environments:</strong> Infrastructure as Code (Terraform / container manifests) ensures staging and production match reliably.</li>
+              <li><strong>Graceful Failure Handling:</strong> Idempotency keys, dead-letter queues, and explicit timeouts prevent cascading failures.</li>
+            </ul>
+            <p style="margin-top: 12px;">Explore our <a href="/technologies" style="text-decoration:underline;font-weight:600;color:var(--c-900);">Technology Stack</a> and <a href="/case-studies" style="text-decoration:underline;font-weight:600;color:var(--c-900);">Reference Architecture Blueprints</a> for applied examples.</p>
+          </article>
+
+          <article id="api-auth" class="doc-section">
+            <div class="section-kicker">03 // Connectivity &amp; Discovery</div>
+            <h2>API &amp; Agent Integration Reference</h2>
+            <p>All APIs built by dot and sphere follow consistent versioning, strict input validation, and structured error envelopes. Below is the exact specification for our live public endpoints and machine-readable discovery files.</p>
+
+            <h3>Live Public Endpoints</h3>
+            <div class="table-wrap" style="margin-top: 10px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Method &amp; Path</th>
+                    <th>Parameters / Request Body</th>
+                    <th>Behavior &amp; Response Fields</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><strong>GET</strong> /api/services<br/><strong>HEAD</strong> /api/services</td>
+                    <td>Optional query <span class="mono">?category=cloud-ai | security-data | product-mesh</span></td>
+                    <td>Returns <span class="mono">ok</span>, <span class="mono">requestId</span>, <span class="mono">company</span>, <span class="mono">headquarters</span>, <span class="mono">url</span>, <span class="mono">contactEmail</span>, <span class="mono">differentiator</span>, <span class="mono">services</span>, <span class="mono">engagementModels</span>, and <span class="mono">links</span>. Invalid category returns <span class="mono">400 INVALID_CATEGORY</span>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>POST</strong> /api/contact</td>
+                    <td>JSON (<span class="mono">Content-Type: application/json</span>): required <span class="mono">name</span> (2–120 chars), <span class="mono">email</span>, <span class="mono">notes</span> (10–4000 chars); optional <span class="mono">company</span>, <span class="mono">phone</span>, <span class="mono">service</span>, <span class="mono">engagement</span>, <span class="mono">timeline</span>; keep <span class="mono">_gotcha</span> honeypot empty.</td>
+                    <td>Rate limited to <strong>5 requests / 60s</strong> per IP. Status codes: <span class="mono">200</span>, <span class="mono">400</span> (<span class="mono">VALIDATION_ERROR</span>, <span class="mono">INVALID_EMAIL</span>, <span class="mono">INVALID_JSON</span>), <span class="mono">405</span> (<span class="mono">METHOD_NOT_ALLOWED</span>), <span class="mono">415</span> (<span class="mono">UNSUPPORTED_MEDIA_TYPE</span>), <span class="mono">429</span> (<span class="mono">RATE_LIMITED</span>), <span class="mono">502</span> (<span class="mono">UPSTREAM_EMAIL_FAILED</span>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Machine-Readable Discovery &amp; Markdown Negotiation</h3>
+            <ul>
+              <li><strong>OpenAPI 3.1 Contract:</strong> <a href="/openapi.json" style="text-decoration:underline;color:var(--c-900);">/openapi.json</a> defines full request/response schemas and <span class="mono">ErrorResponse</span> envelopes.</li>
+              <li><strong>RFC 9727 API Catalog:</strong> <a href="/.well-known/api-catalog" style="text-decoration:underline;color:var(--c-900);">/.well-known/api-catalog</a> exposes standard linkset metadata.</li>
+              <li><strong>AI Agent Briefings:</strong> <a href="/llms.txt" style="text-decoration:underline;color:var(--c-900);">/llms.txt</a> and <a href="/llms-full.txt" style="text-decoration:underline;color:var(--c-900);">/llms-full.txt</a> summarize capabilities for LLM tools.</li>
+              <li><strong>HTTP Content Negotiation:</strong> Send <span class="mono">Accept: text/markdown</span> to canonical routes to receive clean Markdown summaries with <span class="mono">Vary: Accept</span>.</li>
+            </ul>
+
+            <pre class="code-block mono">// Standard Success Envelope (POST /api/contact)
 {
   "ok": true,
   "requestId": "req_01j8x4a2c9ef",
@@ -141,39 +222,111 @@
   "requestId": "req_01j8x4a2c9ef",
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Missing or invalid required fields.",
+    "message": "Missing or invalid required fields: name (2+ chars), email, and notes (10+ chars).",
     "hint": "Include non-empty name, valid work email, and project overview notes."
   }
-}</pre>
-        </article>
+}
 
-        <article id="security-compliance" class="doc-section">
-          <div class="section-kicker">04 // Security</div>
-          <h2>Security &amp; Zero-Trust Baseline</h2>
-          <p>Security controls are verified in code review and CI rather than treated as a pre-launch checklist.</p>
-          <ul>
-            <li><strong>Authentication &amp; RBAC:</strong> OIDC/SAML enterprise SSO support, short-lived signed tokens, and server-side permission checks on every route.</li>
-            <li><strong>Data Protection:</strong> TLS in transit, encrypted secrets management (never hardcoded in client bundles), and strict tenant query scoping.</li>
-            <li><strong>Auditability:</strong> Structured immutable logs for administrative actions, role changes, and sensitive data access.</li>
-          </ul>
-        </article>
+# Request Markdown representation via Edge Proxy
+curl -H "Accept: text/markdown" https://dot-and-sphere.vercel.app/services</pre>
+          </article>
 
-        <article id="delivery-handover" class="doc-section">
-          <div class="section-kicker">05 // Ownership</div>
-          <h2>Delivery, Documentation &amp; IP Handover</h2>
-          <p>Upon milestone completion or final transition, your internal team receives complete operational control:</p>
-          <ul>
-            <li>100% source code and commit history under your organization's ownership.</li>
-            <li>Environment variable reference, deployment runbooks, and local setup guides.</li>
-            <li>Recorded or live architectural walkthroughs for your engineering staff.</li>
-          </ul>
-        </article>
+          <article id="security-compliance" class="doc-section">
+            <div class="section-kicker">04 // Security</div>
+            <h2>Security &amp; Zero-Trust Baseline</h2>
+            <p>Security controls are verified in code review and CI rather than treated as a pre-launch checklist. See our dedicated <a href="/security" style="text-decoration:underline;font-weight:600;color:var(--c-900);">Security Practices</a> page for full procurement details.</p>
+            <ul>
+              <li><strong>Authentication &amp; RBAC:</strong> OIDC/SAML enterprise SSO support, short-lived signed tokens, and server-side permission checks on every route.</li>
+              <li><strong>Data Protection:</strong> TLS in transit, encrypted secrets management (never hardcoded in client bundles), and strict tenant query scoping.</li>
+              <li><strong>Auditability:</strong> Structured immutable logs for administrative actions, role changes, and sensitive data access.</li>
+            </ul>
+          </article>
+
+          <article id="delivery-handover" class="doc-section">
+            <div class="section-kicker">05 // Ownership</div>
+            <h2>Delivery, Documentation &amp; IP Handover</h2>
+            <p>Upon milestone completion or final transition, your internal team receives complete operational control:</p>
+            <ul>
+              <li>100% source code and commit history under your organization's ownership (governed by our <a href="/legal" style="text-decoration:underline;color:var(--c-900);">MSA &amp; IP Assignment terms</a>).</li>
+              <li>Environment variable reference, deployment runbooks, and local setup guides.</li>
+              <li>Recorded or live architectural walkthroughs for your engineering staff.</li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
-  <div id="site-footer"></div>
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
   <script src="/shared/site.js"></script>
 </body>
 </html>

@@ -1,2 +1,5 @@
 server.ps1
 node_modules
+src
+scripts
+tests

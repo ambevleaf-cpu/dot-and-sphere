@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Architecture Blueprints &amp; Case Studies | dot and sphere</title>
+  <meta name="description" content="Review dot and sphere reference architecture blueprints for multi-tenant SaaS, guardrailed AI pipelines, and idempotent APIs built without fake claims." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/case-studies" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SaaS Architecture Blueprints &amp; Case Studies | dot and sphere" />
+  <meta property="og:description" content="Review dot and sphere reference architecture blueprints for multi-tenant SaaS, guardrailed AI pipelines, and idempotent APIs built without fake claims." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/case-studies" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SaaS Architecture Blueprints &amp; Case Studies | dot and sphere" />
+  <meta name="twitter:description" content="Review dot and sphere reference architecture blueprints for multi-tenant SaaS, guardrailed AI pipelines, and idempotent APIs built without fake claims." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "SaaS Architecture Blueprints & Case Studies | dot and sphere",
+      "description": "Review dot and sphere reference architecture blueprints for multi-tenant SaaS, guardrailed AI pipelines, and idempotent APIs built without fake claims.",
+      "url": "https://dot-and-sphere.vercel.app/case-studies",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case Studies",
+          "item": "https://dot-and-sphere.vercel.app/case-studies"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="active">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="active">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Case Studies</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">REFERENCE ARCHITECTURE BLUEPRINTS • ZERO FABRICATION</span>
+        </div>
+        <h1>Reference Architecture Blueprints & Case Study Policy.</h1>
+        <p class="section-desc">We never invent client logos, revenue percentages, or synthetic testimonials. While named client engagements remain confidential unless explicitly approved in writing, these three non-client Reference Architecture Blueprints document the exact systems engineering patterns we deploy.</p>
+        <div class="hero-actions"><a href="/work" class="btn btn-primary">Read Proof Policy →</a>
+        <a href="/portfolio" class="btn btn-secondary">View First-Party Craft</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Technical Blueprints (Non-Client)</div>
+            <h2 class="section-title">How We Design Production Systems</h2>
+          </div>
+          <p class="section-desc">
+            Each blueprint outlines the problem domain, isolation boundaries, failure recovery mechanics, and verification checks.
+          </p>
+        </div>
+
+        <div class="legal-wrap" style="max-width: 100%;">
+          <article class="card">
+            <div class="status-chip" style="margin-bottom: 12px;"><span class="mono">BLUEPRINT A • REFERENCE ARCHITECTURE (NON-CLIENT)</span></div>
+            <h3>Multi-Tenant B2B SaaS Isolation &amp; Idempotent Billing</h3>
+            <p>
+              <strong>Engineering Problem:</strong> Early B2B SaaS products frequently mix tenant records through missing query filters and suffer duplicate plan upgrades or double-invoicing when payment provider webhooks retry under network jitter.
+            </p>
+            <div class="grid-2" style="margin-top: 16px;">
+              <div>
+                <h3 style="font-size: 16px;">Architecture &amp; Isolation Pattern</h3>
+                <ul class="check-list">
+                  <li>PostgreSQL Row-Level Security (RLS) bound to verified session tenant context</li>
+                  <li>Webhook deduplication ledger keyed by provider event ID inside ACID transactions</li>
+                  <li>Entitlement state machine separating trial, active, grace, and suspended states</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size: 16px;">Verification Checks</h3>
+                <ul class="check-list">
+                  <li>Automated cross-tenant read/write denial tests in CI</li>
+                  <li>Replay tests delivering identical webhook payloads out of order</li>
+                  <li>Database migration rollback checks against staging snapshots</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tag-row" style="margin-top: 16px;">
+              <a href="/services/saas-development" class="tag-pill">SaaS Development →</a>
+              <a href="/industries/fintech" class="tag-pill">Fintech Ledger Patterns →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="status-chip" style="margin-bottom: 12px;"><span class="mono">BLUEPRINT B • REFERENCE ARCHITECTURE (NON-CLIENT)</span></div>
+            <h3>Permission-Aware Enterprise RAG &amp; Guardrailed Tools</h3>
+            <p>
+              <strong>Engineering Problem:</strong> Naive Retrieval-Augmented Generation embeds an entire company knowledge base into one shared vector index, risking cross-department data leakage, prompt injection, and unbounded LLM API spend.
+            </p>
+            <div class="grid-2" style="margin-top: 16px;">
+              <div>
+                <h3 style="font-size: 16px;">Architecture &amp; Guardrail Pattern</h3>
+                <ul class="check-list">
+                  <li>Document-level ACL metadata enforced before vector similarity scoring</li>
+                  <li>Typed JSON schema validation and allowlisted read/write tool execution</li>
+                  <li>Per-workspace token quotas, semantic caching, and citation grounding</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size: 16px;">Verification Checks</h3>
+                <ul class="check-list">
+                  <li>Unauthorized-role retrieval probes verifying zero cross-ACL leaks</li>
+                  <li>Golden question-answer regression suite on every prompt/model update</li>
+                  <li>Structured audit logs recording retrieved source IDs and tool calls</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tag-row" style="margin-top: 16px;">
+              <a href="/services/ai-saas-development" class="tag-pill">AI SaaS Development →</a>
+              <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="status-chip" style="margin-bottom: 12px;"><span class="mono">BLUEPRINT C • REFERENCE ARCHITECTURE (NON-CLIENT)</span></div>
+            <h3>High-Throughput Telemetry &amp; Zero-Trust API Gateway</h3>
+            <p>
+              <strong>Engineering Problem:</strong> Operational platforms ingesting partner webhooks, fleet telemetry, or third-party ERP updates fail silently when synchronous endpoints block on downstream APIs or lack backpressure.
+            </p>
+            <div class="grid-2" style="margin-top: 16px;">
+              <div>
+                <h3 style="font-size: 16px;">Architecture &amp; Gateway Pattern</h3>
+                <ul class="check-list">
+                  <li>Edge schema validation, OAuth 2.1 / scoped API keys, and per-tenant rate limits</li>
+                  <li>Fast-ack ingestion writing to durable queues with exponential backoff workers</li>
+                  <li>Dead-letter queues, correlation request IDs, and OpenTelemetry span propagation</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size: 16px;">Verification Checks</h3>
+                <ul class="check-list">
+                  <li>Malformed payload and media-type contract tests (400 / 415 / 429 envelopes)</li>
+                  <li>Downstream timeout simulation confirming clean retry without data loss</li>
+                  <li>Latency and error-rate telemetry assertions via OpenTelemetry</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tag-row" style="margin-top: 16px;">
+              <a href="/services/api-development" class="tag-pill">API Development →</a>
+              <a href="/industries/logistics" class="tag-pill">Logistics Telemetry →</a>
+              <a href="/docs" class="tag-pill">Inspect Our Live API Docs →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="callout-dark">
+          <div class="section-kicker">Client Confidentiality Policy</div>
+          <h2>Named Case Studies Require Written Client Sign-Off</h2>
+          <p>
+            Most of our engagements are protected by mutual NDA (<a href="/legal" style="text-decoration:underline;color:var(--c-50);">MSA &amp; NDA Framework</a>). Named client case studies are published only after explicit written client authorization. During technical scoping, we walk prospective partners through live architectural walkthroughs and verifiable first-party systems.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Request an Architecture Walkthrough →</a>
+            <a href="/portfolio" class="btn btn-secondary">Inspect Live First-Party Systems</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

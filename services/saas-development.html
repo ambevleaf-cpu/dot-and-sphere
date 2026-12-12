@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Development Services | Multi-Tenant — dot and sphere</title>
+  <meta name="description" content="End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/services/saas-development" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SaaS Development Services | Multi-Tenant — dot and sphere" />
+  <meta property="og:description" content="End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/services/saas-development" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SaaS Development Services | Multi-Tenant — dot and sphere" />
+  <meta name="twitter:description" content="End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Multi-Tenant SaaS Development Services",
+      "description": "End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere.",
+      "url": "https://dot-and-sphere.vercel.app/services/saas-development",
+      "serviceType": "SaaS Development",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "SaaS Development Services | Multi-Tenant — dot and sphere",
+      "description": "End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere.",
+      "url": "https://dot-and-sphere.vercel.app/services/saas-development",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://dot-and-sphere.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SaaS Development",
+          "item": "https://dot-and-sphere.vercel.app/services/saas-development"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does dot and sphere prevent cross-tenant data leaks in SaaS platforms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We combine server-side workspace authorization middleware with PostgreSQL Row-Level Security policies bound to the authenticated tenant context, supported by automated cross-tenant integration tests in CI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we own 100 percent of the SaaS source code and cloud infrastructure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Under our Master Services Agreement, all custom source code, database schemas, Infrastructure as Code templates, and architecture documentation belong exclusively to the client upon milestone settlement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you refactor an existing prototype or vibe-coded SaaS app into a production platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly audit fragile prototypes, replace unsafe query patterns with strict tenant isolation and typed contracts, harden authentication, and migrate users cleanly onto a maintainable codebase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What determines whether a SaaS build takes 10 weeks or 18 weeks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Planning ranges depend on workflow depth, enterprise SSO requirements, usage-based billing rules, third-party API integrations, and data migration scope—all finalized during written Architecture RFC scoping."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/services">Services</a><span aria-hidden="true">/</span>
+          <span aria-current="page">SaaS Development</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">SERVICE • MULTI-TENANT SAAS DEVELOPMENT</span>
+        </div>
+        <h1>Multi-Tenant SaaS Development Engineered for Scale.</h1>
+        <p class="section-desc">dot and sphere architects and builds production B2B SaaS platforms from India for global product teams—combining database-enforced tenant isolation, enterprise SSO, usage billing, and full client IP ownership.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Discuss Your SaaS Scope →</a>
+          <a href="/docs" class="btn btn-secondary">Inspect Engineering Standards</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Service Overview</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Production B2B SaaS Architecture Without Template Shortcuts</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Building a multi-tenant SaaS platform requires far more than wiring a frontend framework to an ORM. When enterprise buyers evaluate your software, they immediately probe how tenant data is isolated, whether permissions can be scoped cleanly across workspaces, how subscription entitlements stay consistent across webhook retries, and whether observability reveals latency per customer.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            At dot and sphere, principal engineers lead your SaaS development from written Architecture RFC through production release. Instead of spinning up brittle single-tenant clones or relying solely on developer discipline for WHERE tenant_id filters, we design PostgreSQL Row-Level Security policies, explicit RBAC permission matrices, idempotent billing state machines, and automated CI quality gates directly inside your repositories.
+          </p>
+        </div>
+        <div>
+          <div class="media-frame">
+            <picture>
+              <source srcset="/images/cloud.avif" type="image/avif" />
+              <source srcset="/images/cloud.webp" type="image/webp" />
+              <img src="/images/cloud.jpg" width="800" height="598" alt="Multi-tenant cloud SaaS architecture visualization representing isolated workspace infrastructure" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="callout-dark" style="margin-top: 20px;">
+            <div class="section-kicker">Target Customers</div>
+            <h3>Who This Service Is Built For</h3>
+            <ul class="check-list">
+              <li>B2B SaaS founders graduating from an initial prototype to enterprise-ready multi-tenancy.</li>
+              <li>CTOs and VPs of Engineering replacing brittle agency codebases or fragmented micro-services.</li>
+              <li>Software companies adding usage-based billing, SAML/OIDC SSO, and audit logs for upmarket deals.</li>
+              <li>Product teams seeking a dedicated principal-led India engineering studio with 100% IP handover.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Failure Modes We Prevent</div>
+            <h2 class="section-title">Structural SaaS Bottlenecks We Eliminate Early</h2>
+          </div>
+          <p class="section-desc">Most expensive SaaS rewrites trace back to schema, tenant-boundary, and billing assumptions made in the first month.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Cross-Tenant Data Leakage &amp; Missing Row-Level Boundaries</strong>
+              <p>Application-level query filters inevitably miss an edge-case report or background job. We enforce tenant boundaries at both the API authorization layer and the PostgreSQL Row-Level Security (RLS) layer.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Noisy-Neighbor Contention on Queues &amp; Exports</strong>
+              <p>One large customer running heavy CSV exports or webhook bursts should never degrade response times for every other workspace. We isolate background queues, apply per-tenant rate budgets, and index composite tenant keys.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Billing Drift &amp; Broken Entitlement Synchronization</strong>
+              <p>Out-of-order payment webhooks and manual plan overrides frequently leave accounts stuck in wrong tiers. Our billing pipelines persist immutable webhook logs with idempotency keys and deterministic entitlement checks.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Engineering Deliverables</div>
+            <h2 class="section-title">Core SaaS Development Capabilities</h2>
+          </div>
+          <p class="section-desc">Six foundational subsystems engineered cleanly into every multi-tenant SaaS platform we ship.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Isolation</div>
+            <h3>Multi-Tenant Data &amp; Compute Partitioning</h3>
+            <p>PostgreSQL Row-Level Security policies, scoped connection context, tenant-aware caching keys, and clean migration paths from pooled schemas to dedicated high-volume tiers.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Identity</div>
+            <h3>Enterprise SSO, OIDC, SAML &amp; RBAC</h3>
+            <p>Workspace invitations, organization switching, SAML 2.0 / OIDC single sign-on, short-lived signed sessions, and granular role-based permissions enforced server-side.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Monetization</div>
+            <h3>Subscription &amp; Usage-Metered Billing</h3>
+            <p>Seat-based plans, metered usage ingestion, trial expiration flows, proration webhooks, and self-serve billing portals synchronized reliably with payment processors.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Governance</div>
+            <h3>Immutable Audit Logs &amp; Admin Consoles</h3>
+            <p>Tamper-evident activity trails recording role changes, API key creation, SSO logins, and sensitive data exports for customer security reviews.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // Observability</div>
+            <h3>Tenant-Tagged Telemetry &amp; Tracing</h3>
+            <p>Structured logs, correlation request IDs, OpenTelemetry spans, and queue-depth health checks that pinpoint slow queries or failing integrations without guesswork.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Delivery</div>
+            <h3>Automated CI/CD &amp; IaC Environments</h3>
+            <p>Reproducible staging and production environments via Terraform, zero-downtime schema migrations, automated test suites, and complete runbook documentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Delivery Discipline</div>
+            <h2 class="section-title">Development Methodology &amp; Quality Gates</h2>
+          </div>
+          <p class="section-desc">
+            Every engagement runs directly with principal engineers at dot and sphere—backed by written Architecture RFCs, staging pull requests, and clean repository handover.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="section-kicker">Phase 01</div>
+            <h3>Architecture RFC &amp; Tenant Threat Model</h3>
+            <p>We document workspace boundaries, identity flows, billing state transitions, and failure modes in a written Architecture RFC before writing feature code.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 02</div>
+            <h3>Schema, RLS &amp; OpenAPI Contract Design</h3>
+            <p>Relational schemas, Row-Level Security policies, and typed OpenAPI 3.1 endpoints are reviewed together so frontend and backend tracks stay strictly aligned.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 03</div>
+            <h3>Iterative Staging PRs &amp; Security Gates</h3>
+            <p>Every feature milestone lands in your Git repository via reviewed pull requests with automated tenant-isolation tests, secret scanning, and staging walkthroughs.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 04</div>
+            <h3>Production Readiness &amp; 100% IP Handover</h3>
+            <p>You receive full source code, IaC manifests, deployment runbooks, and operational dashboards upon milestone completion with zero vendor lock-in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Technology Stack</div>
+            <h2 class="section-title">Production Tooling &amp; Architecture Choices</h2>
+          </div>
+          <p class="section-desc">
+            We choose boring, battle-tested technologies with zero proprietary lock-in so your internal team can maintain and extend every service cleanly. <a href="/technologies" style="text-decoration:underline;font-weight:600;">Explore full stack rationale →</a>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technologies</th>
+                <th>Engineering Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frontend &amp; Workspace UI</strong></td>
+                <td class="mono">TypeScript, React, Next.js, Accessible CSS Tokens</td>
+                <td>Fast route transitions, server-rendered initial views, keyboard-accessible admin tables, and clean client state boundaries.</td>
+              </tr>
+              <tr>
+                <td><strong>Backend &amp; Domain APIs</strong></td>
+                <td class="mono">Node.js ESM, TypeScript, REST, GraphQL, OpenAPI 3.1</td>
+                <td>Strict schema validation at every boundary, predictable error envelopes, and maintainable modular services.</td>
+              </tr>
+              <tr>
+                <td><strong>Persistence &amp; Queues</strong></td>
+                <td class="mono">PostgreSQL (RLS), Redis, Idempotent Job Workers</td>
+                <td>ACID integrity paired with database-enforced workspace isolation and resilient asynchronous webhook processing.</td>
+              </tr>
+              <tr>
+                <td><strong>Cloud &amp; Telemetry</strong></td>
+                <td class="mono">Terraform, AWS / Vercel / GCP, OpenTelemetry</td>
+                <td>Declarative cloud infrastructure, reproducible staging previews, and end-to-end request tracing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="card">
+          <div class="section-kicker">Planning &amp; Engagement Ranges</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 10 to 18 weeks for a core production multi-tenant B2B SaaS platform.
+          </p>
+          <p style="margin-bottom: 12px;">
+            <strong>Engagement structures:</strong> Scoped Milestone Build or Dedicated Principal Product Pod.
+          </p>
+          <p style="margin-bottom: 14px;">
+            These figures are general engineering planning ranges rather than fixed quotes or guaranteed delivery commitments. Exact milestones, team allocation, and fee schedules are confirmed only after a written Architecture RFC scoping review.
+          </p>
+          <h3 style="margin-top: 14px;">Primary Factors That Shift Scope</h3>
+          <ul class="check-list">
+              <li>Number of tenant roles, approval workflows, and enterprise SAML/OIDC identity integrations.</li>
+              <li>Billing complexity (flat tiers vs. real-time metered usage and invoicing workflows).</li>
+              <li>Legacy data migration volume and third-party ERP, CRM, or payment API sync requirements.</li>
+              <li>Domain compliance-ready controls (such as healthcare audit trails or financial ledger precision).</li>
+          </ul>
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request a Project Estimate →</a>
+            <a href="/legal" class="btn btn-secondary btn-sm">Review MSA &amp; IP Terms</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="section-kicker">Honest Proof Policy</div>
+          <h2>Architecture Blueprints &amp; Technical Verification</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>dot and sphere Engineering</strong> does not publish fabricated client logos, synthetic metrics, or placeholder testimonials. Instead, prospective buyers verify our architectural depth through inspectable technical artifacts before signing an SOW.
+          </p>
+          <ul class="check-list">
+            <li><a href="/case-studies" style="text-decoration:underline;">Reference Architecture Blueprints</a> — non-client system designs for multi-tenant isolation, AI guardrails, and webhook reliability.</li>
+            <li><a href="/portfolio" style="text-decoration:underline;">First-Party Interactive Systems</a> — live WebGL spatial UI, OpenAPI 3.1 contracts, and SSG runtime engineering on this site.</li>
+            <li><a href="/work" style="text-decoration:underline;">Work &amp; Honest Proof Policy</a> — how live staging pull requests and RFC reviews replace vanity claims.</li>
+            <li><a href="/security" style="text-decoration:underline;">Zero-Trust Security Practices</a> — SDLC threat modeling, RBAC, secrets hygiene, and compliance-ready patterns.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Frequently Asked Questions</div>
+            <h2 class="section-title">Multi-Tenant SaaS Development FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Direct technical answers covering ownership, architecture boundaries, and engagement mechanics.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How does dot and sphere prevent cross-tenant data leaks in SaaS platforms?</summary>
+            <p>We combine server-side workspace authorization middleware with PostgreSQL Row-Level Security policies bound to the authenticated tenant context, supported by automated cross-tenant integration tests in CI.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do we own 100 percent of the SaaS source code and cloud infrastructure?</summary>
+            <p>Yes. Under our Master Services Agreement, all custom source code, database schemas, Infrastructure as Code templates, and architecture documentation belong exclusively to the client upon milestone settlement.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you refactor an existing prototype or vibe-coded SaaS app into a production platform?</summary>
+            <p>Yes. We regularly audit fragile prototypes, replace unsafe query patterns with strict tenant isolation and typed contracts, harden authentication, and migrate users cleanly onto a maintainable codebase.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What determines whether a SaaS build takes 10 weeks or 18 weeks?</summary>
+            <p>Planning ranges depend on workflow depth, enterprise SSO requirements, usage-based billing rules, third-party API integrations, and data migration scope—all finalized during written Architecture RFC scoping.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="section-kicker">Complementary Capabilities</div>
+          <h2>Related Engineering Services</h2>
+          <p style="margin-bottom: 14px;">Combine this engagement with specialized architecture, interface design, or API integration tracks from our studio catalog.</p>
+          <div class="tag-row">
+            <a href="/services" class="tag-pill">All Services Hub →</a>
+            <a href="/services/saas-mvp-development" class="tag-pill">SaaS MVP Development →</a>
+            <a href="/services/ai-saas-development" class="tag-pill">AI SaaS Development →</a>
+            <a href="/services/api-development" class="tag-pill">API Development →</a>
+            <a href="/services/saas-ui-ux-design" class="tag-pill">SaaS UI/UX Design →</a>
+            <a href="/solutions" class="tag-pill">Architecture Solutions →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Vertical Domain Fit</div>
+          <h2>Relevant Industry Architectures</h2>
+          <p style="margin-bottom: 14px;">Inspect domain-specific isolation, workflow, and compliance-ready engineering patterns for regulated and high-throughput sectors.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech SaaS →</a>
+            <a href="/industries/healthcare" class="tag-pill">Healthcare SaaS →</a>
+            <a href="/industries/education" class="tag-pill">EdTech &amp; LMS →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to Architect Your Multi-Tenant SaaS Platform?</h2>
+            <p>Share your product requirements directly with dot and sphere principal engineers for a technical scoping response within one business day.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Discuss Your SaaS Scope →</a>
+            <a href="/case-studies" class="btn btn-secondary">Inspect Reference Blueprints</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

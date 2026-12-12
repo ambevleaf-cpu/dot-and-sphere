@@ -11,11 +11,17 @@ import { createPhotoPanels } from './components/PhotoPanels.js';
 import { createGlobalConstellation } from './components/GlobalConstellation.js';
 import { createAutoCameraRig } from './components/AutoCameraRig.js';
 
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+let prefersReducedMotion = motionQuery.matches;
 let navigatingToService = false;
 
 function goToServicePage() {
   if (navigatingToService) return;
   navigatingToService = true;
+  if (prefersReducedMotion) {
+    window.location.assign('/services');
+    return;
+  }
   const curtain = document.getElementById('transition-curtain');
   if (curtain) curtain.classList.add('active');
   setTimeout(() => {
@@ -51,6 +57,15 @@ try {
 
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 220);
 
+  let cameraRig = null;
+  let modules = [];
+
+  function renderFrameAt(t) {
+    if (cameraRig) cameraRig.update(t);
+    modules.forEach((mod) => mod.update(t));
+    renderer.render(scene, camera);
+  }
+
   function syncViewport() {
     const w = window.innerWidth;
     const h = Math.max(1, window.innerHeight);
@@ -60,8 +75,10 @@ try {
     camera.fov = aspect < 0.85 ? 58 : 45;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    if (prefersReducedMotion || document.hidden) {
+      renderFrameAt(0);
+    }
   }
-  syncViewport();
 
   // --- Studio Lighting ---
   scene.add(new THREE.AmbientLight(0xffffff, 1.35));
@@ -95,9 +112,9 @@ try {
   ]);
   const photoPanels = createPhotoPanels(mats);
   const globalConstellation = createGlobalConstellation(mats);
-  const cameraRig = createAutoCameraRig(camera);
+  cameraRig = createAutoCameraRig(camera);
 
-  const modules = [
+  modules = [
     dotNetwork,
     coreSphere,
     cloudCluster,
@@ -110,21 +127,62 @@ try {
   ];
 
   modules.forEach((mod) => scene.add(mod.group));
+  syncViewport();
 
-  // --- Auto-Controlled Animation Loop ---
+  // --- Auto-Controlled Animation Loop (honors prefers-reduced-motion & document.hidden) ---
   const clock = new THREE.Clock();
+  let rafId = null;
 
   function animate() {
-    requestAnimationFrame(animate);
+    if (prefersReducedMotion || document.hidden) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
-
-    cameraRig.update(t);
-    modules.forEach((mod) => mod.update(t));
-
-    renderer.render(scene, camera);
+    renderFrameAt(t);
   }
 
-  animate();
+  function startLoop() {
+    if (prefersReducedMotion || document.hidden || rafId !== null) return;
+    clock.start();
+    animate();
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    clock.stop();
+  }
+
+  if (prefersReducedMotion) {
+    renderFrameAt(0);
+  } else {
+    startLoop();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else if (!prefersReducedMotion) {
+      startLoop();
+    }
+  });
+
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', (e) => {
+      prefersReducedMotion = e.matches;
+      if (prefersReducedMotion) {
+        stopLoop();
+        renderFrameAt(0);
+      } else {
+        startLoop();
+      }
+    });
+  }
+
   window.addEventListener('resize', syncViewport);
 } catch (err) {
   console.error('[3d-home] WebGL initialization failed:', err);
@@ -135,6 +193,10 @@ try {
 let wheelAccum = 0;
 let wheelResetTimer = null;
 let touchStartY = null;
+
+function isHudTarget(target) {
+  return Boolean(target && typeof target.closest === 'function' && target.closest('a, button, .home-seo-hud, .home-hud-top'));
+}
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > 24) {
@@ -154,11 +216,15 @@ window.addEventListener('wheel', (e) => {
 }, { passive: true });
 
 window.addEventListener('touchstart', (e) => {
+  if (isHudTarget(e.target)) {
+    touchStartY = null;
+    return;
+  }
   touchStartY = e.touches[0]?.clientY ?? null;
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
-  if (touchStartY === null) return;
+  if (touchStartY === null || isHudTarget(e.target)) return;
   const currentY = e.touches[0]?.clientY ?? touchStartY;
   if (touchStartY - currentY >= 45) {
     goToServicePage();

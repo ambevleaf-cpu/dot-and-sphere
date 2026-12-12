@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce &amp; B2B Commerce Software | dot and sphere</title>
+  <meta name="description" content="Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/industries/ecommerce" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="E-Commerce &amp; B2B Commerce Software | dot and sphere" />
+  <meta property="og:description" content="Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/industries/ecommerce" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="E-Commerce &amp; B2B Commerce Software | dot and sphere" />
+  <meta name="twitter:description" content="Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "E-Commerce and B2B Commerce Software Engineering",
+      "description": "Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry.",
+      "url": "https://dot-and-sphere.vercel.app/industries/ecommerce",
+      "serviceType": "E-Commerce Software Development",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "E-Commerce & B2B Commerce Software | dot and sphere",
+      "description": "Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry.",
+      "url": "https://dot-and-sphere.vercel.app/industries/ecommerce",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Industries",
+          "item": "https://dot-and-sphere.vercel.app/industries"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "E-Commerce",
+          "item": "https://dot-and-sphere.vercel.app/industries/ecommerce"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you prevent overselling when multiple buyers check out simultaneously?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We allocate inventory inside atomic PostgreSQL transactions with explicit row locking and short-lived checkout reservation records before confirming order capture."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate a custom storefront or B2B portal with our existing ERP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We build queue-backed ERP connectors with idempotent retries, payload validation, and reconciliation alerts so catalog, stock, and order states stay synchronized."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why build custom commerce software instead of relying purely on storefront plugins?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Custom architecture eliminates plugin conflicts, enforces complex B2B contract pricing or multi-warehouse rules cleanly, and keeps Core Web Vitals fast on mobile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is payment security handled during checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We keep sensitive card entry inside tokenized payment gateway components to minimize PCI-DSS scope while verifying webhook signatures and order totals strictly on the server."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/industries">Industries</a><span aria-hidden="true">/</span>
+          <span aria-current="page">E-Commerce</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">INDUSTRY • E-COMMERCE &amp; B2B COMMERCE</span>
+        </div>
+        <h1>E-Commerce &amp; B2B Commerce Platform Engineering.</h1>
+        <p class="section-desc">dot and sphere engineers custom e-commerce applications, B2B wholesale ordering portals, and multi-warehouse inventory synchronization engines built for fast checkout and clean ERP integration.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Discuss Commerce Engineering →</a>
+          <a href="/security" class="btn btn-secondary">Review Security Architecture</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Domain Engineering Context</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Commerce Infrastructure Beyond Cookie-Cutter Storefront Templates</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Growing B2B wholesalers and specialized ecommerce brands quickly outgrow generic storefront plugins. Contract-specific customer pricing, multi-warehouse stock reservations, split shipments, high-SKU catalog filtering, and real-time ERP order sync turn fragile plugin chains into constant maintenance fires.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            We build custom headless e-commerce systems and commercial SaaS tools where catalog indexing, atomic inventory reservations, idempotent checkout APIs, and fulfillment telemetry work as one coherent architecture. Shoppers experience sub-second catalog browsing and Core Web Vitals speed, while operations teams gain exact order traceability.
+          </p>
+        </div>
+        <div class="media-frame">
+            <picture>
+              <source srcset="/images/cloud.avif" type="image/avif" />
+              <source srcset="/images/cloud.webp" type="image/webp" />
+              <img src="/images/cloud.jpg" width="800" height="598" alt="Headless e-commerce order management and multi-warehouse inventory cloud architecture" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Domain Constraints &amp; Failure Modes</div>
+            <h2 class="section-title">E-Commerce Engineering Problems We Eliminate</h2>
+          </div>
+          <p class="section-desc">Preventing overselling, checkout drop-offs, and ERP sync drift keeps revenue flowing cleanly.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Overselling &amp; Stale Multi-Warehouse Inventory</strong>
+              <p>Caching stock counts naively or syncing via slow nightly CSVs leads to canceled orders. We implement atomic inventory reservation transactions and event-driven warehouse updates.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Slow Plugin-Heavy Catalogs &amp; High Checkout Latency</strong>
+              <p>Dozens of third-party scripts cripple mobile conversion and Core Web Vitals. We build lean edge-cached storefronts and crisp checkout flows with minimal JS overhead.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Broken Order State Across Payment, ERP &amp; Fulfillment</strong>
+              <p>Partial captures, returns, and split warehouse shipments frequently desync accounting tools. Our idempotent order state machines reconcile every transition cleanly.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Core Workflow Modules</div>
+            <h2 class="section-title">Core E-Commerce &amp; OMS Workflow Modules</h2>
+          </div>
+          <p class="section-desc">Composable commerce capabilities engineered for B2B wholesale, D2C scale, and multi-vendor SaaS.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Catalog &amp; Search</div>
+            <h3>High-SKU Catalog &amp; Faceted Discovery</h3>
+            <p>Fast attribute filtering, contract-specific B2B price books, tiered volume discounts, and clean canonical URL architecture.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Inventory</div>
+            <h3>Multi-Warehouse Stock &amp; Allocation</h3>
+            <p>Real-time stock visibility across fulfillment nodes with transactional cart holds, safety buffers, and backorder rules.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Checkout</div>
+            <h3>Idempotent Checkout &amp; Payment APIs</h3>
+            <p>Low-latency checkout endpoints, tokenized payment integrations, purchase-order approvals, and tax/shipping calculation hooks.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Fulfillment</div>
+            <h3>Order Management &amp; Split Shipments</h3>
+            <p>Deterministic order lifecycle tracking from capture through pick-pack-ship, partial refunds, and RMA returns workflows.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // Integrations</div>
+            <h3>ERP, WMS &amp; Accounting Connectors</h3>
+            <p>Reliable webhook and queue-backed synchronization with accounting ledgers, third-party logistics, and supplier feeds.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Portals</div>
+            <h3>B2B Buyer &amp; Account Self-Service</h3>
+            <p>Quick-reorder CSV/SKU pads, saved quote requests, net-terms credit tracking, and team buyer role permissions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="callout-dark">
+          <div class="section-kicker">Security &amp; Governance</div>
+          <h2>Checkout Security &amp; Reliability Controls</h2>
+          <p>Commerce platforms handle customer accounts, pricing integrity, and payment flows requiring disciplined protection:</p>
+          <ul class="check-list">
+              <li>PCI-DSS scope minimization via tokenized payment processor elements—never storing raw card data.</li>
+              <li>Server-side price, discount, and tax recalculation preventing client-side cart tampering.</li>
+              <li>Idempotent checkout and webhook workers eliminating duplicate order creation under retries.</li>
+              <li>Rate-limited authentication and checkout endpoints with strict CSP and secure cookies.</li>
+          </ul>
+          <p style="margin-top: 14px; font-size: 13.5px;">
+            We engineer compliance-ready technical controls aligned with industry frameworks while distinguishing clearly between software architecture readiness and formal organizational audit certifications.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Scoping &amp; Stack Pairing</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 8 to 14 weeks for a custom B2B commerce portal or headless storefront; 4 to 8 weeks for an OMS and inventory sync engine.
+          </p>
+          <p style="margin-bottom: 14px;">
+            Scope depends on ERP integration count, custom B2B pricing rules, and catalog migration complexity. All estimates are general engineering planning ranges subject to a written Architecture RFC scoping engagement.
+          </p>
+          <h3>Recommended Services &amp; Blueprints</h3>
+          <div class="tag-row" style="margin-top: 12px;">
+            <a href="/services/web-application-development" class="tag-pill">Web Applications →</a>
+            <a href="/services/api-development" class="tag-pill">OMS &amp; ERP APIs →</a>
+            <a href="/services/custom-software-development" class="tag-pill">Custom Commerce Systems →</a>
+            <a href="/technologies" class="tag-pill">Technology Stack →</a>
+            <a href="/solutions" class="tag-pill">Solutions →</a>
+            <a href="/case-studies" class="tag-pill">Reference Blueprints →</a>
+          </div>
+          <div style="margin-top: 20px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request Scoping Consultation →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Vertical Engineering FAQs</div>
+            <h2 class="section-title">E-Commerce Engineering FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Practical answers covering domain data models, integrations, and security boundaries.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do you prevent overselling when multiple buyers check out simultaneously?</summary>
+            <p>We allocate inventory inside atomic PostgreSQL transactions with explicit row locking and short-lived checkout reservation records before confirming order capture.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you integrate a custom storefront or B2B portal with our existing ERP?</summary>
+            <p>Yes. We build queue-backed ERP connectors with idempotent retries, payload validation, and reconciliation alerts so catalog, stock, and order states stay synchronized.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why build custom commerce software instead of relying purely on storefront plugins?</summary>
+            <p>Custom architecture eliminates plugin conflicts, enforces complex B2B contract pricing or multi-warehouse rules cleanly, and keeps Core Web Vitals fast on mobile.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is payment security handled during checkout?</summary>
+            <p>We keep sensitive card entry inside tokenized payment gateway components to minimize PCI-DSS scope while verifying webhook signatures and order totals strictly on the server.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="card">
+          <div class="section-kicker">Explore More Verticals</div>
+          <h2>Related Industries &amp; Engineering Documentation</h2>
+          <p style="margin-bottom: 14px;">Compare cross-industry patterns or inspect our engineering and API documentation directly.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries Hub →</a>
+            <a href="/industries/logistics" class="tag-pill">Logistics →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech →</a>
+            <a href="/industries/real-estate" class="tag-pill">Real Estate →</a>
+            <a href="/docs" class="tag-pill">Engineering Docs →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Scaling Beyond Generic E-Commerce Plugins?</h2>
+            <p>Share your catalog size, warehouse sync challenges, and B2B ordering requirements with dot and sphere engineers.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Discuss Commerce Engineering →</a>
+            <a href="/industries" class="btn btn-secondary">Browse All Industries</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

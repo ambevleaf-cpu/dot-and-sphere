@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dot and sphere — Global SaaS, Cloud &amp; AI Software Engineering Studio (India)</title>
-  <meta name="description" content="dot and sphere is an Indian software engineering studio architecting multi-tenant cloud SaaS platforms, applied AI workflows, zero-trust security, real-time data pipelines, and interactive 3D web experiences for global teams." />
-  <meta name="keywords" content="custom SaaS development India, multi-tenant cloud architecture, applied AI workflows, zero-trust security, interactive 3D web apps, dot and sphere" />
+  <title>dot and sphere — SaaS &amp; Custom Software Development Studio</title>
+  <meta name="description" content="dot and sphere is an Indian software engineering studio building multi-tenant cloud SaaS platforms, custom web apps, applied AI, and zero-trust systems." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
   <link rel="icon" type="image/png" href="/images/logo-icon.png" />
   <link rel="canonical" href="https://dot-and-sphere.vercel.app/" />
   <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
 
   <meta property="og:site_name" content="dot and sphere" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="dot and sphere — Global SaaS, Cloud &amp; AI Engineering Studio" />
-  <meta property="og:description" content="Multi-tenant cloud platforms, applied AI engines, zero-trust security, and 3D spatial web systems built in India for select clients worldwide." />
+  <meta property="og:title" content="dot and sphere — SaaS &amp; Custom Software Development Studio" />
+  <meta property="og:description" content="Multi-tenant cloud SaaS platforms, custom web applications, applied AI workflows, and zero-trust security engineered in India for global teams." />
   <meta property="og:url" content="https://dot-and-sphere.vercel.app/" />
-  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="dot and sphere — Global SaaS, Cloud &amp; AI Engineering Studio" />
-  <meta name="twitter:description" content="Precision-engineered cloud platforms, applied AI workflows, zero-trust security, and interactive 3D software." />
-  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/hero-bg.png" />
+  <meta name="twitter:title" content="dot and sphere — SaaS &amp; Custom Software Development Studio" />
+  <meta name="twitter:description" content="Precision-engineered cloud SaaS platforms, custom software, applied AI workflows, and zero-trust security." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
 
   <script type="application/ld+json">
   {
@@ -33,15 +36,15 @@
         "@type": "Organization",
         "name": "dot and sphere",
         "url": "https://dot-and-sphere.vercel.app",
-        "logo": "https://dot-and-sphere.vercel.app/images/logo.png",
+        "logo": "https://dot-and-sphere.vercel.app/images/logo.webp",
         "description": "Independent Indian software engineering and SaaS architecture studio specializing in multi-tenant cloud platforms, applied AI workflows, zero-trust security, real-time data lakes, and interactive 3D web and mobile systems.",
         "knowsAbout": [
           "Multi-Tenant SaaS Architecture",
+          "Custom Software Development",
           "Applied AI and RAG Pipelines",
           "Zero-Trust Security and RBAC",
           "Real-Time Data Lakes and Telemetry",
-          "Interactive 3D WebGL and Mobile Engineering",
-          "Global API Mesh and Enterprise Integrations"
+          "Interactive 3D WebGL and Mobile Engineering"
         ],
         "address": {
           "@type": "PostalAddress",
@@ -105,6 +108,9 @@
       opacity: 1;
       pointer-events: all;
     }
+    @media (prefers-reduced-motion: reduce) {
+      #transition-curtain { transition: none; }
+    }
 
     /* Subtle translucent HUD for keyboard, screen-reader, and mobile navigation */
     .home-hud-top {
@@ -126,7 +132,7 @@
       gap: 9px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(38, 38, 38, 0.14);
@@ -141,6 +147,7 @@
       height: 24px;
       border-radius: 6px;
       object-fit: cover;
+      display: block;
     }
     .home-nav {
       pointer-events: auto;
@@ -149,7 +156,7 @@
       gap: 4px;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(38, 38, 38, 0.14);
@@ -172,16 +179,84 @@
       outline: 2px solid #262626;
       outline-offset: 1px;
     }
-    .home-explore-btn {
+
+    /* Compact bottom HUD dock preserving unobstructed central 3D showcase */
+    .home-hud-bottom {
       position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
       z-index: 40;
-      padding: 9px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .home-seo-hud {
+      pointer-events: auto;
+      max-width: 440px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(38, 38, 38, 0.14);
+      box-shadow: 0 12px 32px rgba(38, 38, 38, 0.1);
+    }
+    .home-seo-hud h1 {
+      font-size: clamp(16px, 1.7vw, 20px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #171717;
+      margin-bottom: 6px;
+    }
+    .home-seo-hud p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #404040;
+      margin-bottom: 10px;
+    }
+    .home-hud-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .home-hud-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #262626;
+      background: rgba(222, 222, 222, 0.72);
+      border: 1px solid rgba(38, 38, 38, 0.14);
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .home-hud-links a.hud-cta {
+      background: #262626;
+      color: #f7f7f7;
+      border-color: #262626;
+    }
+    .home-hud-links a:hover,
+    .home-hud-links a:focus-visible {
+      background: #262626;
+      color: #f7f7f7;
+      outline: 2px solid #262626;
+      outline-offset: 1px;
+    }
+
+    .home-explore-btn {
+      pointer-events: auto;
+      flex-shrink: 0;
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid rgba(38, 38, 38, 0.18);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       color: #262626;
@@ -221,7 +296,7 @@
       text-align: center;
       box-shadow: 0 20px 48px rgba(38, 38, 38, 0.08);
     }
-    .webgl-card h1 { font-size: 26px; margin-bottom: 10px; }
+    .webgl-card h2 { font-size: 24px; margin-bottom: 10px; }
     .webgl-card p { font-size: 14.5px; color: #525252; line-height: 1.6; margin-bottom: 20px; }
     .webgl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .webgl-links a {
@@ -236,6 +311,22 @@
     @media (max-width: 640px) {
       .home-nav a.hide-sm { display: none; }
       .home-hud-top { top: 12px; left: 12px; right: 12px; }
+      .home-hud-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+        gap: 8px;
+      }
+      .home-seo-hud {
+        max-width: 100%;
+        padding: 11px 13px;
+      }
+      .home-seo-hud h1 { font-size: 15px; }
+      .home-seo-hud p { font-size: 11.5px; margin-bottom: 8px; }
+      .home-hud-links a { font-size: 11px; padding: 4px 8px; }
+      .home-explore-btn { align-self: center; padding: 8px 15px; }
     }
   </style>
   <script type="importmap">
@@ -251,7 +342,10 @@
 
   <header class="home-hud-top">
     <a href="/services" class="home-pill">
-      <img src="/images/logo-icon.png" width="24" height="24" alt="dot and sphere logo" />
+      <picture>
+        <source srcset="/images/logo-icon.webp" type="image/webp" />
+        <img src="/images/logo-icon.png" width="24" height="24" alt="dot and sphere logo" />
+      </picture>
       <span>dot and sphere</span>
     </a>
     <nav class="home-nav" aria-label="Primary">
@@ -263,9 +357,28 @@
   </header>
 
   <main>
+    <div class="home-hud-bottom">
+      <section class="home-seo-hud" aria-label="Studio Overview">
+        <h1>SaaS &amp; Custom Software Development Studio</h1>
+        <p>dot and sphere engineers multi-tenant cloud SaaS platforms, custom web apps, and applied AI systems from India for global teams.</p>
+        <nav class="home-hud-links" aria-label="Core Solutions">
+          <a href="/contact" class="hud-cta">Start a Project →</a>
+          <a href="/services">Services</a>
+          <a href="/services/saas-development">SaaS Development</a>
+          <a href="/services/custom-software-development">Custom Software</a>
+          <a href="/industries">Industries</a>
+          <a href="/blog">Blog</a>
+        </nav>
+      </section>
+
+      <button id="explore-services-btn" type="button" class="home-explore-btn" aria-label="Explore dot and sphere services">
+        Explore Services ↓
+      </button>
+    </div>
+
     <div id="webgl-fallback" class="webgl-fallback" hidden>
       <div class="webgl-card">
-        <h1>dot and sphere — Global SaaS &amp; AI Studio</h1>
+        <h2>dot and sphere — Global SaaS &amp; AI Studio</h2>
         <p>Architecting multi-tenant cloud SaaS platforms, applied AI workflows, zero-trust security, real-time data pipelines, and interactive 3D web experiences.</p>
         <div class="webgl-links">
           <a href="/services">Explore Services →</a>
@@ -274,15 +387,11 @@
         </div>
       </div>
     </div>
-
-    <button id="explore-services-btn" type="button" class="home-explore-btn" aria-label="Explore dot and sphere services">
-      Explore Services ↓
-    </button>
   </main>
 
   <noscript>
     <main style="font-family:sans-serif;max-width:780px;margin:48px auto;padding:24px;color:#262626;line-height:1.6;">
-      <h1>dot and sphere — Global SaaS, Cloud &amp; Applied AI Software Solutions</h1>
+      <h2>dot and sphere — Global SaaS, Cloud &amp; Applied AI Software Solutions</h2>
       <p><strong>dot and sphere</strong> is a software engineering and SaaS architecture studio headquartered in India, building resilient multi-tenant cloud platforms, applied AI workflows, zero-trust security systems, real-time data pipelines, and interactive web, mobile, and 3D applications for select clients worldwide.</p>
       <h2>Core Capabilities</h2>
       <ul>
@@ -295,11 +404,13 @@
       </ul>
       <nav aria-label="Primary site links">
         <a href="/services">Explore Services &amp; Comparisons</a> |
+        <a href="/services/saas-development">SaaS Development</a> |
+        <a href="/services/custom-software-development">Custom Software</a> |
+        <a href="/industries">Industries</a> |
+        <a href="/blog">Blog</a> |
         <a href="/docs">Engineering &amp; API Documentation</a> |
         <a href="/about">About dot and sphere</a> |
-        <a href="/contact">Contact &amp; Project Scoping</a> |
-        <a href="/llms.txt">AI Agent Instructions (llms.txt)</a> |
-        <a href="/openapi.json">OpenAPI Specification</a>
+        <a href="/contact">Contact &amp; Project Scoping</a>
       </nav>
     </main>
   </noscript>

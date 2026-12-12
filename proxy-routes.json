@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-11-30",
+  "baseUrl": "https://dot-and-sphere.vercel.app",
+  "knownPaths": [
+    "/",
+    "/services",
+    "/about",
+    "/solutions",
+    "/technologies",
+    "/case-studies",
+    "/portfolio",
+    "/work",
+    "/docs",
+    "/contact",
+    "/security",
+    "/legal",
+    "/privacy",
+    "/terms",
+    "/cookies",
+    "/cookie-preferences",
+    "/services/saas-development",
+    "/services/custom-software-development",
+    "/services/saas-mvp-development",
+    "/services/web-application-development",
+    "/services/ai-saas-development",
+    "/services/api-development",
+    "/services/saas-ui-ux-design",
+    "/industries",
+    "/industries/healthcare",
+    "/industries/fintech",
+    "/industries/education",
+    "/industries/ecommerce",
+    "/industries/real-estate",
+    "/industries/logistics",
+    "/blog",
+    "/blog/saas-development",
+    "/blog/startup-guide",
+    "/blog/saas-architecture",
+    "/blog/saas-business",
+    "/blog/saas-cost"
+  ],
+  "aliasMap": {
+    "/service": "/services",
+    "/case-study": "/work",
+    "/documentation": "/docs",
+    "/contract": "/legal",
+    "/legal-contract": "/legal",
+    "/privacy-policy": "/privacy",
+    "/terms-and-condition": "/terms",
+    "/cookie-policy": "/cookies",
+    "/cookie-preference": "/cookie-preferences"
+  },
+  "routes": {
+    "/": {
+      "title": "dot and sphere — SaaS & Custom Software Development Studio",
+      "description": "dot and sphere is an Indian software engineering studio building multi-tenant cloud SaaS platforms, custom web apps, applied AI, and zero-trust systems.",
+      "markdown": "# dot and sphere — Indian Software & SaaS Architecture Studio\n\n> Engineered in India for global teams: Multi-tenant cloud SaaS platforms, applied AI workflows, zero-trust security, real-time data pipelines, and web, mobile, and interactive 3D applications.\n\n## Navigation & Machine-Readable Endpoints\n- **Services & Comparisons:** [https://dot-and-sphere.vercel.app/services](https://dot-and-sphere.vercel.app/services)\n- **Architecture Solutions:** [https://dot-and-sphere.vercel.app/solutions](https://dot-and-sphere.vercel.app/solutions)\n- **Industries We Serve:** [https://dot-and-sphere.vercel.app/industries](https://dot-and-sphere.vercel.app/industries)\n- **Engineering Docs:** [https://dot-and-sphere.vercel.app/docs](https://dot-and-sphere.vercel.app/docs)\n- **About Us:** [https://dot-and-sphere.vercel.app/about](https://dot-and-sphere.vercel.app/about)\n- **Contact / Scope Inquiry:** [https://dot-and-sphere.vercel.app/contact](https://dot-and-sphere.vercel.app/contact)\n- **AI Agent Context:** [https://dot-and-sphere.vercel.app/llms.txt](https://dot-and-sphere.vercel.app/llms.txt)\n- **OpenAPI 3.1 Spec:** [https://dot-and-sphere.vercel.app/openapi.json](https://dot-and-sphere.vercel.app/openapi.json)\n- **Services JSON API:** `GET https://dot-and-sphere.vercel.app/api/services`"
+    },
+    "/services": {
+      "title": "Services — dot and sphere | Custom SaaS & AI Software",
+      "description": "Explore dot and sphere services: multi-tenant cloud SaaS, custom software, applied AI workflows, zero-trust security, telemetry, and web/mobile/3D apps.",
+      "markdown": "# dot and sphere — Software & SaaS Engineering Services\n\n> Precision-engineered cloud platforms, applied AI, zero-trust security, telemetry data lakes, web/mobile/3D UI, and global API integrations.\n\n## Dedicated Service Guides\n- [SaaS Development](https://dot-and-sphere.vercel.app/services/saas-development)\n- [Custom Software Development](https://dot-and-sphere.vercel.app/services/custom-software-development)\n- [SaaS MVP Development](https://dot-and-sphere.vercel.app/services/saas-mvp-development)\n- [Web Application Development](https://dot-and-sphere.vercel.app/services/web-application-development)\n- [AI SaaS Development](https://dot-and-sphere.vercel.app/services/ai-saas-development)\n- [API Development](https://dot-and-sphere.vercel.app/services/api-development)\n- [SaaS UI/UX Design](https://dot-and-sphere.vercel.app/services/saas-ui-ux-design)\n\n- Live JSON Catalog: `GET https://dot-and-sphere.vercel.app/api/services`\n- Start a Scope Request: [https://dot-and-sphere.vercel.app/contact](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/about": {
+      "title": "About dot and sphere | Indian SaaS Engineering Studio",
+      "description": "Learn how dot and sphere delivers principal-led SaaS architecture, zero-trust security, and 100% client IP ownership from India for global product teams.",
+      "markdown": "# About dot and sphere\n\n**dot and sphere** is an independent Indian software engineering and SaaS architecture studio serving select global product teams.\n\n- **Principal-Led Delivery:** Direct collaboration with senior architects without layers of account managers.\n- **Intentionally Capped Roster:** Active engagements are limited so database indexing, tenant isolation, security boundaries, and UI polish receive full attention.\n- **100% IP Ownership:** Clients own all custom source code, cloud manifests, and documentation upon milestone settlement.\n\nExplore [Services](/services), [Solutions](/solutions), [Security](/security), or [Contact Us](/contact)."
+    },
+    "/solutions": {
+      "title": "SaaS & Enterprise Software Solutions | dot and sphere",
+      "description": "Explore architecture-led software solutions from dot and sphere: multi-tenant B2B SaaS, legacy modernization, AI workflows, and zero-trust cloud platforms.",
+      "markdown": "# Software & SaaS Solutions — dot and sphere\n\nProblem-first engineering solutions for B2B founders, CTOs, and enterprise operations leaders:\n- Replacing fragile AI-generated prototypes with production multi-tenant SaaS\n- Scaling single-tenant apps into isolated multi-tenant B2B platforms\n- Modernizing legacy internal operations with clean APIs and custom workflows\n- Embedding permission-aware RAG and guardrailed AI automation\n- Implementing OIDC/SAML SSO, RBAC, and audit-ready security controls\n- Building usage metering, billing reconciliation, and real-time telemetry\n\nExplore [Services](/services), [Industries](/industries), [Technologies](/technologies), [Security](/security), [Reference Blueprints](/case-studies), or [Contact](/contact)."
+    },
+    "/technologies": {
+      "title": "SaaS Tech Stack & Architecture | dot and sphere Studio",
+      "description": "Inspect the cloud, backend, database, AI, API, and 3D WebGL technologies dot and sphere uses to build resilient, lock-in-free software platforms.",
+      "markdown": "# Technology Stack & Architecture Rationale — dot and sphere\n\ndot and sphere selects mature, lock-in-free technologies across five layers:\n1. **Frontend & Spatial 3D:** HTML5, TypeScript, React / Next.js, Three.js / WebGL, token-driven CSS, Core Web Vitals optimization.\n2. **Backend & API Contracts:** Node.js ESM, TypeScript, typed REST & GraphQL, OpenAPI 3.1, idempotent webhook workers.\n3. **Persistence & Tenant Isolation:** PostgreSQL with Row-Level Security (RLS), Redis caching/queues, analytical event stores.\n4. **Applied AI & Evaluation:** Hybrid lexical + vector retrieval, ACL-filtered RAG, structured tool calling, token cost budgets.\n5. **Cloud, IaC & Observability:** Terraform, Vercel / AWS / GCP, OpenTelemetry traces & metrics, automated CI security checks.\n\nExplore [Services](/services), [Security](/security), [Documentation](/docs), or [Contact](/contact)."
+    },
+    "/case-studies": {
+      "title": "SaaS Architecture Blueprints & Case Studies | dot and sphere",
+      "description": "Review dot and sphere reference architecture blueprints for multi-tenant SaaS, guardrailed AI pipelines, and idempotent APIs built without fake claims.",
+      "markdown": "# Reference Architecture Blueprints & Case Study Policy — dot and sphere\n\n**Transparency Notice:** dot and sphere never publishes fabricated client names, invented metrics, or synthetic testimonials. Named client case studies are published only after explicit written client sign-off. Below are three non-client **Reference Architecture Blueprints** demonstrating our production engineering patterns:\n\n1. **Blueprint A (Non-Client): Multi-Tenant B2B SaaS Workspace Isolation & Idempotent Billing**\n2. **Blueprint B (Non-Client): Permission-Aware Enterprise RAG & Guardrailed Tool Execution**\n3. **Blueprint C (Non-Client): High-Throughput Telemetry Ingestion & Zero-Trust API Gateway**\n\nSee also [Work & Proof Policy](/work), [First-Party Portfolio](/portfolio), [Solutions](/solutions), and [Contact](/contact)."
+    },
+    "/portfolio": {
+      "title": "Engineering & 3D WebGL Portfolio | dot and sphere Studio",
+      "description": "Explore live interactive 3D WebGL systems, machine-readable OpenAPI capabilities, and production engineering craft built by dot and sphere in India.",
+      "markdown": "# First-Party Engineering & 3D WebGL Portfolio — dot and sphere\n\nInspect real, verifiable systems running live on `https://dot-and-sphere.vercel.app` today:\n1. **Interactive 3D WebGL System Universe (/):** Three.js 0.170.0 orbital spatial showcase with compact SEO HUD and reduced-motion support.\n2. **3D Isometric Architecture Comparison Arena (/services):** Dual-canvas WebGL/2D comparison arena plus fixed DNA double-helix background with IntersectionObserver lifecycle control.\n3. **Agent-Ready OpenAPI 3.1, RFC 9727 Catalog & Markdown Edge Negotiation:** Live `/openapi.json`, `/.well-known/api-catalog`, `/llms.txt`, `GET /api/services`, `POST /api/contact`, and `Accept: text/markdown` middleware.\n4. **Zero-Framework SSG & Core Web Vitals Pipeline:** Deterministic HTML compilation, AVIF/WebP image optimization, and CSP-hardened runtime.\n\nExplore [Services](/services), [Reference Blueprints](/case-studies), [Docs](/docs), or [Contact](/contact)."
+    },
+    "/work": {
+      "title": "Work & Proof Policy — dot and sphere | Honest Engineering",
+      "description": "See how dot and sphere verifies engineering quality through live staging demos, architecture RFCs, and open documentation with zero fabricated stories.",
+      "markdown": "# Honest Engineering Proof & Client Accountability — dot and sphere\n\nWe do not publish fabricated stories or placeholder testimonials.\n\nInstead, prospective partners verify our engineering quality through four transparent mechanisms:\n1. **Written Architecture RFC Walkthroughs** — inspecting tenant isolation, schema design, and failure modes before coding begins.\n2. **Live Staging Pull Requests** — continuous access to working software in your own repositories.\n3. **Open Standards & Documentation** — inspect [/docs](/docs), [/case-studies](/case-studies), and [/security](/security).\n4. **First-Party Interactive Systems** — inspect live WebGL, SSG, and OpenAPI engineering in [/portfolio](/portfolio)."
+    },
+    "/docs": {
+      "title": "API & Engineering Documentation | dot and sphere Docs",
+      "description": "Official dot and sphere API reference, client onboarding workflow, modular architecture standards, zero-trust security baseline, and IP handover docs.",
+      "markdown": "# dot and sphere — API & Engineering Documentation\n\n- **Onboarding & Discovery:** Repo ownership, Architecture RFCs, weekly staging demos.\n- **Modular Architecture:** Decoupled transport/domain/persistence layers, Terraform IaC, idempotency keys.\n- **API Endpoints:**\n  - `GET /api/services` & `HEAD /api/services` (optional `?category=cloud-ai|security-data|product-mesh`)\n  - `POST /api/contact` (required JSON: `name`, `email`, `notes`; optional `company`, `phone`, `service`, `engagement`, `timeline`; `_gotcha` honeypot; 5 req/60s rate limit)\n  - Discovery manifests: `/openapi.json`, `/.well-known/api-catalog`, `/llms.txt`, `/llms-full.txt`, and `Accept: text/markdown` content negotiation.\n- **Security & Handover:** OIDC/SAML RBAC, KMS secrets, audit logs, 100% client IP ownership."
+    },
+    "/contact": {
+      "title": "Contact dot and sphere | Start Your Software Project",
+      "description": "Submit your custom SaaS, cloud platform, AI workflow, or API project scope directly to dot and sphere engineers for technical review in one business day.",
+      "markdown": "# Contact dot and sphere\n\nSubmit a software project inquiry directly to our engineering leads:\n- **Web Form:** [https://dot-and-sphere.vercel.app/contact](https://dot-and-sphere.vercel.app/contact)\n- **Programmatic Intake:** `POST https://dot-and-sphere.vercel.app/api/contact` with JSON `{ name, email, service, notes }`\n- **Primary Email:** `connect.btonot@gmail.com` (Copy: `ambevleaf@gmail.com`)"
+    },
+    "/security": {
+      "title": "Zero-Trust Security Practices | dot and sphere Engineering",
+      "description": "Review how dot and sphere engineers tenant isolation, OIDC/SAML RBAC, secrets management, audit logging, and compliance-ready cloud architectures.",
+      "markdown": "# Zero-Trust Security Practices — dot and sphere Engineering\n\ndot and sphere designs security controls into every software layer:\n- **SDLC Gates:** Threat modeling during Architecture RFC, peer code review, dependency & secret scanning in CI.\n- **Tenant Isolation:** PostgreSQL Row-Level Security (RLS) and server-side workspace authorization on every query.\n- **Identity & Access:** OIDC, SAML enterprise SSO, OAuth 2.1, short-lived tokens, granular RBAC.\n- **Encryption & Secrets:** TLS in transit, encryption at rest, KMS-managed credentials, zero client-bundle secrets.\n- **Compliance-Ready Architecture Patterns:** Engineering controls aligned with HIPAA, PCI-DSS scope minimization, India DPDP Act, and GDPR (without misrepresenting third-party certifications).\n- **Vulnerability Disclosure:** Report security concerns directly to `connect.btonot@gmail.com`."
+    },
+    "/legal": {
+      "title": "Legal Contract & MSA Framework | dot and sphere Studio",
+      "description": "Master Services Agreement framework, 100% client IP assignment, mutual NDA protections, and clean handover terms for dot and sphere engagements.",
+      "markdown": "# Legal Contract & Master Services Framework — dot and sphere\n\n- **MSA & SOW:** Written deliverables, milestone schedule, fee transparency, and designated technical contacts.\n- **100% IP Assignment:** Upon full milestone payment, all custom source code, schemas, UI components, and documentation belong exclusively to the Client.\n- **Mutual NDA:** Strict confidentiality covering business logic, credentials, architecture diagrams, and data.\n- **Clean Handover:** Staging pull requests, written change requests, and clean repository exit."
+    },
+    "/privacy": {
+      "title": "Privacy Policy — dot and sphere | DPDP & GDPR Data Rights",
+      "description": "Privacy Policy detailing how dot and sphere collects, processes, and protects project inquiry data under India DPDP Act and GDPR standards.",
+      "markdown": "# Privacy Policy — dot and sphere\n\nEffective Date: November 2026 • dot and sphere (India)\n\n- Collects only inquiry details voluntarily submitted via contact forms plus local cookie preference storage.\n- Never sells, rents, or trades personal data to third-party advertisers.\n- Inquiry routing delivers messages to `connect.btonot@gmail.com` and `ambevleaf@gmail.com`.\n- Supports access, correction, and deletion requests under the India DPDP Act and GDPR."
+    },
+    "/terms": {
+      "title": "Terms & Conditions — dot and sphere | Site & IP Rules",
+      "description": "Read the website Terms and Conditions, intellectual property rules, acceptable API usage, and governing law for dot and sphere software services.",
+      "markdown": "# Terms & Conditions — dot and sphere\n\nEffective Date: November 2026 • dot and sphere\n\n- Governs access to the dot and sphere website, docs portal, and inquiry endpoints.\n- Commercial engineering work is governed by an executed Master Services Agreement (/legal).\n- Governed by the laws of India."
+    },
+    "/cookies": {
+      "title": "Cookie Policy — dot and sphere | Minimal Browser Storage",
+      "description": "Transparent Cookie Policy detailing strictly necessary consent storage keys, optional telemetry controls, and zero ad-network tracking on dot and sphere.",
+      "markdown": "# Cookie Policy — dot and sphere\n\ndot and sphere minimizes browser storage and runs zero third-party ad-network trackers.\n- `dot_sphere_cookie_consent_v1`: Strictly necessary consent state.\n- Optional Flags: Performance Telemetry & Region Preferences configurable on [/cookie-preferences](/cookie-preferences)."
+    },
+    "/cookie-preferences": {
+      "title": "Cookie Preferences — dot and sphere | Privacy Controls",
+      "description": "Manage your strictly necessary, performance telemetry, and regional UI preference storage settings on the dot and sphere website at any time.",
+      "markdown": "# Cookie Preferences — dot and sphere\n\nManage strictly necessary, performance telemetry, and regional UI preference storage choices on dot and sphere."
+    },
+    "/services/saas-development": {
+      "title": "SaaS Development Services | Multi-Tenant — dot and sphere",
+      "description": "End-to-end SaaS development from India: multi-tenant isolation, RBAC, subscription billing, CI/CD, and full source-code ownership by dot and sphere.",
+      "markdown": "# Multi-Tenant SaaS Development Services — dot and sphere\n\nEnd-to-end B2B SaaS engineering from India: PostgreSQL Row-Level Security isolation, OIDC/SAML SSO, RBAC, subscription and usage-metered billing, CI/CD, and 100% client IP ownership.\n\n- **Indicative Planning Window:** 10-18 weeks (subject to written Architecture RFC scoping).\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/custom-software-development": {
+      "title": "Custom Software Development Studio | dot and sphere India",
+      "description": "Principal-led custom software development for operations platforms, internal tools, and legacy modernization with clean repositories and zero vendor lock-in.",
+      "markdown": "# Custom Software Development Studio — dot and sphere\n\nPrincipal-led custom software development from India for internal operational platforms, bespoke workflow engines, and incremental legacy modernization with full IP ownership.\n\n- **Indicative Planning Window:** 6-12 weeks (scoped modules) or 12-20+ weeks (full operational systems), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/saas-mvp-development": {
+      "title": "SaaS MVP Development Services | B2B MVPs — dot and sphere",
+      "description": "Build a production-ready SaaS MVP with real auth, tenant boundaries, and clean schemas—engineered in India without fragile throwaway prototypes.",
+      "markdown": "# SaaS MVP Development Services — dot and sphere\n\nLaunch a production-ready B2B SaaS MVP with real authentication, PostgreSQL workspace isolation, billing hooks, and clean source-code ownership—built in India without throwaway prototypes.\n\n- **Indicative Planning Window:** 6-10 weeks (subject to written Architecture RFC scoping).\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/web-application-development": {
+      "title": "Web Application Development Services | dot and sphere Studio",
+      "description": "High-performance web application development with accessible design systems, edge caching, interactive 3D WebGL, and Core Web Vitals optimization.",
+      "markdown": "# Web Application Development Services — dot and sphere\n\nHigh-performance web applications, real-time dashboards, and interactive 3D WebGL systems built with accessible design tokens and Core Web Vitals optimization.\n\n- **Indicative Planning Window:** 4-10 weeks (web applications) or 3-6 weeks (3D WebGL showcases), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/ai-saas-development": {
+      "title": "AI SaaS Development Services | RAG & Agents — dot and sphere",
+      "description": "Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance.",
+      "markdown": "# AI SaaS Development Services — dot and sphere\n\nApplied AI SaaS development featuring permission-aware hybrid RAG, schema-validated tool calling, automated evaluation harnesses, and per-tenant token governance.\n\n- **Indicative Planning Window:** 4-8 weeks (guardrailed RAG/workflow module) or 8-14 weeks (full AI-native SaaS), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/api-development": {
+      "title": "API Development & Integration Services | dot and sphere",
+      "description": "Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization.",
+      "markdown": "# API Development & Integration Services — dot and sphere\n\nContract-first REST and GraphQL APIs, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 specs, and resilient ERP/CRM/payment synchronization.\n\n- **Indicative Planning Window:** 3-7 weeks (gateway & webhooks) or 6-10 weeks (multi-system sync), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/services/saas-ui-ux-design": {
+      "title": "SaaS UI/UX Design & Design Systems | dot and sphere Studio",
+      "description": "Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping.",
+      "markdown": "# SaaS UI/UX Design & Design Systems — dot and sphere\n\nConversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and engineering-aligned prototypes.\n\n- **Indicative Planning Window:** 3-6 weeks (design system & core flows) or 6-10 weeks (full UX overhaul), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries": {
+      "title": "Industries We Serve | SaaS Engineering — dot and sphere",
+      "description": "Explore domain-specific SaaS and custom software architectures from dot and sphere for healthcare, fintech, education, commerce, real estate, and logistics.",
+      "markdown": "# Industries We Serve — dot and sphere\n\ndot and sphere engineers domain-specific multi-tenant SaaS platforms and custom operational software across six core verticals:\n- [Healthcare & Clinical Software](/industries/healthcare)\n- [Fintech & Ledger Engineering](/industries/fintech)\n- [EdTech & LMS SaaS](/industries/education)\n- [E-Commerce & B2B Commerce](/industries/ecommerce)\n- [Real Estate & PropTech](/industries/real-estate)\n- [Logistics & Supply Chain](/industries/logistics)\n\nExplore [Services](/services), [Solutions](/solutions), [Zero-Trust Security](/security), or [Contact Us](/contact)."
+    },
+    "/industries/healthcare": {
+      "title": "Healthcare SaaS & Clinical Software | dot and sphere",
+      "description": "HIPAA-aligned healthcare SaaS architecture with strict RBAC, encrypted patient records, immutable audit logs, and HL7 or FHIR API integration.",
+      "markdown": "# Healthcare SaaS & Clinical Software Engineering — dot and sphere\n\nHIPAA-aligned healthcare SaaS architecture with strict RBAC, encrypted patient records, immutable clinical audit logs, and HL7/FHIR API integration.\n\n- **Indicative Planning Window:** 6-10 weeks (portal/integration) or 10-18 weeks (core clinical SaaS), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries/fintech": {
+      "title": "Fintech SaaS & Ledger Engineering | dot and sphere Studio",
+      "description": "Idempotent fintech software development featuring double-entry ledgers, payment webhook reliability, reconciliation pipelines, and zero-trust security.",
+      "markdown": "# Fintech SaaS & Ledger Engineering — dot and sphere\n\nIdempotent fintech software featuring double-entry accounting ledgers, reliable payment webhooks, reconciliation pipelines, and zero-trust security controls.\n\n- **Indicative Planning Window:** 4-8 weeks (payment/reconciliation module) or 10-18 weeks (core fintech platform), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries/education": {
+      "title": "EdTech & LMS SaaS Development | dot and sphere Studio",
+      "description": "Multi-tenant EdTech and LMS software engineering with cohort management, interactive assessments, role-based portals, and low-bandwidth performance.",
+      "markdown": "# EdTech & LMS SaaS Development — dot and sphere\n\nMulti-tenant EdTech and LMS platforms with cohort management, interactive assessments, role-based portals, and low-bandwidth responsive performance.\n\n- **Indicative Planning Window:** 4-8 weeks (portal/assessment module) or 8-14 weeks (full multi-tenant LMS), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries/ecommerce": {
+      "title": "E-Commerce & B2B Commerce Software | dot and sphere",
+      "description": "Custom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, checkout APIs, and order telemetry.",
+      "markdown": "# E-Commerce & B2B Commerce Software — dot and sphere\n\nCustom e-commerce and headless B2B SaaS engineering for real-time inventory sync, multi-warehouse fulfillment, idempotent checkout APIs, and ERP order telemetry.\n\n- **Indicative Planning Window:** 4-8 weeks (OMS/inventory sync) or 8-14 weeks (custom commerce platform), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries/real-estate": {
+      "title": "Real Estate & PropTech SaaS Development | dot and sphere",
+      "description": "PropTech SaaS engineering for property portfolios, lease lifecycle automation, tenant portals, geospatial search, and interactive 3D visualizations.",
+      "markdown": "# Real Estate & PropTech SaaS Development — dot and sphere\n\nPropTech SaaS engineering for property portfolios, lease lifecycle automation, tenant and owner portals, geospatial search, and interactive 3D WebGL property experiences.\n\n- **Indicative Planning Window:** 4-7 weeks (3D showcase) or 8-14 weeks (PropTech SaaS portal), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/industries/logistics": {
+      "title": "Logistics & Supply Chain Software | dot and sphere Studio",
+      "description": "Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking.",
+      "markdown": "# Logistics & Supply Chain Software — dot and sphere\n\nReal-time logistics and fleet SaaS development with shipment telemetry ingestion, warehouse WMS API sync, dispatch control towers, and event-driven tracking.\n\n- **Indicative Planning Window:** 4-8 weeks (carrier/telemetry layer) or 8-16 weeks (full logistics platform), subject to written Architecture RFC scoping.\n- **Start Scoping:** [Contact Engineering](https://dot-and-sphere.vercel.app/contact)"
+    },
+    "/blog": {
+      "title": "SaaS Engineering & Architecture Blog | dot and sphere",
+      "description": "Deep technical guides from dot and sphere Engineering on multi-tenant SaaS development, startup MVPs, cloud architecture, billing systems, and TCO planning.",
+      "markdown": "# SaaS Engineering & Architecture Journal.\n\nArchitectural field notes, implementation blueprints, and total-cost frameworks written by dot and sphere Engineering for founders, CTOs, and product teams.\n\n## Topic Hubs\n- [SaaS Development](/blog/saas-development): Production engineering patterns for multi-tenant B2B platforms: RBAC, SAML/OIDC SSO, idempotent billing webhooks, zero-downtime migrations, onboarding UX, and fair job queues.\n- [Startup Guide](/blog/startup-guide): Founder playbooks for shipping durable B2B MVPs, hardening AI-generated prototypes, passing technical due diligence, evaluating India studios, and converting design-partner pilots.\n- [SaaS Architecture](/blog/saas-architecture): Deep dives into PostgreSQL Row-Level Security, permission-aware enterprise RAG, OpenAPI 3.1 contract-first APIs, OpenTelemetry tenant tracing, and WebGL Core Web Vitals.\n- [SaaS Business](/blog/saas-business): Engineering economics and enterprise readiness: usage-based metering pipelines, decoupled entitlement catalogs, security questionnaires, vertical SaaS models, and IP custody.\n- [SaaS Cost & TCO](/blog/saas-cost): Structured frameworks for custom software vs. off-the-shelf SaaS TCO, architectural cost drivers, strangler-fig legacy modernization, LLM token governance, and engineering pods.\n\n## Core Engineering Themes\n- **Isolation & Security By Construction:** Multi-tenant data boundaries, OIDC/SAML federation, workspace RBAC, and permission-aware AI retrieval are designed at the database and middleware layers before UI work begins.\n- **Deterministic Billing, Metering & Operations:** Subscription state machines, webhook deduplication ledgers, usage aggregation windows, and tenant-fair background queues protect revenue and availability under burst load.\n- **Scope Discipline & Transparent TCO Planning:** Written Architecture RFCs, strangler-fig modernization plans, and three-year build-vs-buy worksheets keep engineering budgets grounded in real complexity drivers.\n- **Clean IP Custody & Maintainable Handover:** Standard TypeScript, PostgreSQL, OpenAPI contracts, and reproducible Terraform pipelines ensure your internal engineering team can take ownership without vendor lock-in.\n\n## Related Services & Resources\n- [SaaS Services Hub](/services)\n- [Architecture Solutions](/solutions)\n- [Technology Stack](/technologies)\n- [Documentation Portal](/docs)\n- [Industries We Serve](/industries)\n- [Start a Scope Conversation](/contact)"
+    },
+    "/blog/saas-development": {
+      "title": "SaaS Development Guides & Patterns | dot and sphere Blog",
+      "description": "Practical engineering guides on building B2B SaaS platforms: multi-tenant RBAC, SAML SSO, idempotent billing webhooks, zero-downtime CI/CD, and job queues.",
+      "markdown": "# SaaS Development Guides & Engineering Patterns.\n\nImplementation playbooks for full-stack B2B SaaS engineering—covering platform lifecycles, RBAC and SSO, idempotent billing, zero-downtime migrations, onboarding UX, and background queues.\n\n## Core Engineering Themes\n- **Workspace-Scoped Auth, RBAC & Enterprise SSO:** Separate global identity from per-workspace memberships, enforce server-side policy checks, and integrate SAML 2.0 or OIDC with safe Just-in-Time provisioning.\n- **Idempotent Billing & Schema-Safe CI/CD:** Verify payment webhooks cryptographically, deduplicate events inside ACID database transactions, and run expand-and-contract PostgreSQL migrations under lock timeouts.\n- **Activation UX & Fair Background Processing:** Guide new workspaces through role-aware empty states and sample fixtures while isolating heavy exports and batch jobs inside per-tenant fair queues.\n\n## Related Services & Resources\n- [SaaS Development Services](/services/saas-development)\n- [API Development & Integrations](/services/api-development)\n- [SaaS UI/UX Design](/services/saas-ui-ux-design)\n- [All Blog Topics](/blog)\n- [Contact Engineering Team](/contact)"
+    },
+    "/blog/startup-guide": {
+      "title": "SaaS Startup & MVP Launch Guides | dot and sphere Blog",
+      "description": "Founder playbooks for B2B SaaS startups: MVP scope discipline, hardening AI prototypes, technical due diligence, design partners, and engineering partners.",
+      "markdown": "# SaaS Startup & Production MVP Field Guide.\n\nActionable engineering guidance for pre-seed and Series A founders—scoping lean v1 loops, hardening AI-generated prototypes, passing due diligence, and converting pilot customers.\n\n## Core Engineering Themes\n- **Core Value Loop Scoping & Prototype Hardening:** Separate must-have customer workflows from premature admin dashboards, and audit AI-generated prototypes for client-side auth leaks or unindexed queries before onboarding live accounts.\n- **Technical Due Diligence & Clean IP Custody:** Maintain clean Git history, automated dependency scanning, reproducible infrastructure definitions, and clear IP assignment from day one so enterprise buyers and investors gain confidence quickly.\n- **Design-Partner Pilots Without Bespoke Forks:** Use tenant-scoped feature flags and clean telemetry to validate early pilot workflows on a single shared codebase ready for general availability.\n\n## Related Services & Resources\n- [SaaS MVP Development](/services/saas-mvp-development)\n- [About dot and sphere](/about)\n- [Work & Proof Policy](/work)\n- [All Blog Topics](/blog)\n- [Start Your MVP Scope](/contact)"
+    },
+    "/blog/saas-architecture": {
+      "title": "SaaS Architecture & System Design | dot and sphere Blog",
+      "description": "Technical deep dives into PostgreSQL Row-Level Security, permission-aware RAG, OpenAPI 3.1 contracts, tenant-tagged telemetry, and WebGL performance.",
+      "markdown": "# SaaS Architecture, Isolation & System Design.\n\nPrincipal-level system design guides covering PostgreSQL Row-Level Security, ACL-enforced enterprise RAG, contract-first OpenAPI 3.1 meshes, OpenTelemetry tracing, and fast 3D WebGL.\n\n## Core Engineering Themes\n- **PostgreSQL Row-Level Security & Pooling Hygiene:** Combine shared-schema RLS policies with transaction-scoped tenant context via SET LOCAL so connection poolers never leak tenant state across requests.\n- **Permission-Aware RAG & OpenAPI 3.1 Contracts:** Filter document ACLs before vector retrieval, validate AI tool calls against typed schemas, and enforce deterministic OpenAPI contracts across partners and UIs.\n- **Tenant-Tagged Observability & Web Vitals Budgets:** Propagate correlation IDs and PII-sanitized tenant spans in OpenTelemetry while gating heavy 3D WebGL scenes so LCP, INP, and CLS remain fast.\n\n## Related Services & Resources\n- [Technology Stack](/technologies)\n- [AI SaaS Development](/services/ai-saas-development)\n- [Web Application Development](/services/web-application-development)\n- [All Blog Topics](/blog)\n- [Request Architecture Review](/contact)"
+    },
+    "/blog/saas-business": {
+      "title": "SaaS Business, Billing & Governance | dot and sphere",
+      "description": "Engineering perspectives on SaaS business mechanics: usage-based metering, entitlement gating, enterprise security readiness, vertical SaaS, and IP rights.",
+      "markdown": "# SaaS Business Mechanics, Metering & Governance.\n\nWhere software engineering meets commercial leverage—usage-based metering, decoupled plan entitlements, enterprise procurement security readiness, vertical SaaS design, and IP ownership.\n\n## Core Engineering Themes\n- **Metered Usage Pipelines & Decoupled Entitlements:** Ingest billable usage idempotently, reconcile rolling aggregation windows with invoices, and separate runtime feature gates from marketing plan names.\n- **Enterprise Security Readiness & Vertical Invariants:** Build SSO, KMS encryption, and customer-visible audit logs early while honoring clinical, financial, and logistics domain constraints accurately without overclaiming certifications.\n- **Source Code Custody & Zero Vendor Lock-In:** Ensure clear repository ownership, CI/CD control, standard languages, and portable Terraform infrastructure in every software agreement.\n\n## Related Services & Resources\n- [Architecture Solutions](/solutions)\n- [Industries We Serve](/industries)\n- [Zero-Trust Security](/security)\n- [Legal Contract (MSA)](/legal)\n- [All Blog Topics](/blog)\n- [Discuss Your Platform](/contact)"
+    },
+    "/blog/saas-cost": {
+      "title": "SaaS Cost & Custom Software TCO | dot and sphere Blog",
+      "description": "Transparent engineering frameworks for custom software vs SaaS TCO, scope cost drivers, strangler-fig modernization, LLM token budgets, and delivery pods.",
+      "markdown": "# Custom Software TCO & SaaS Cost Engineering.\n\nPractical total-cost-of-ownership models and scope planning frameworks—custom software vs. off-the-shelf SaaS, budget drivers, strangler modernization, LLM unit margins, and pod economics.\n\n## Core Engineering Themes\n- **Three-Year Build-vs.-Buy & Glue-Code TCO:** Account for per-seat license escalation, manual spreadsheet reconciliation, and brittle third-party glue scripts when comparing commodity SaaS against owned custom workflows.\n- **Strangler-Fig Modernization & Scope Drivers:** Avoid risky big-bang rewrites by routing legacy traffic incrementally through verified API facades and sizing budgets around actual integration and migration complexity.\n- **AI Token Margin Governance & Pod Velocity:** Protect AI SaaS unit economics with tiered model routing, semantic caching, and hard tenant quotas while matching delivery pod capacity to milestone priorities.\n\n## Related Services & Resources\n- [Custom Software Development](/services/custom-software-development)\n- [AI SaaS Development](/services/ai-saas-development)\n- [All SaaS Services](/services)\n- [All Blog Topics](/blog)\n- [Request Planning Range](/contact)"
+    }
+  }
+}

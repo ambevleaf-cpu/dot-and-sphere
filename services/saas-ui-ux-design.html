@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS UI/UX Design &amp; Design Systems | dot and sphere Studio</title>
+  <meta name="description" content="Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/services/saas-ui-ux-design" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SaaS UI/UX Design &amp; Design Systems | dot and sphere Studio" />
+  <meta property="og:description" content="Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/services/saas-ui-ux-design" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SaaS UI/UX Design &amp; Design Systems | dot and sphere Studio" />
+  <meta name="twitter:description" content="Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "SaaS UI/UX Design Services",
+      "description": "Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping.",
+      "url": "https://dot-and-sphere.vercel.app/services/saas-ui-ux-design",
+      "serviceType": "SaaS UI/UX Design",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "SaaS UI/UX Design & Design Systems | dot and sphere Studio",
+      "description": "Conversion-focused SaaS UI/UX design covering multi-tenant onboarding, complex data workflows, WCAG-aware component tokens, and interactive prototyping.",
+      "url": "https://dot-and-sphere.vercel.app/services/saas-ui-ux-design",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://dot-and-sphere.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SaaS UI/UX Design",
+          "item": "https://dot-and-sphere.vercel.app/services/saas-ui-ux-design"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you deliver static mockups only, or production-ready CSS and React components too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We can deliver design tokens and specifications for your internal team or pair directly with our frontend engineers to ship production-ready CSS and React components."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you redesign our existing SaaS product incrementally without disrupting active users?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We design modular token systems and prioritize high-impact activation or daily-use screens first so your team ships UX upgrades incrementally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you design for accessibility and complex enterprise tables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We verify high-contrast text tokens, design explicit keyboard focus indicators, use semantic labels and status messages, and structure responsive tables that remain legible on smaller screens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does SaaS UI/UX design connect with conversion rate optimization?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clear value hierarchy, trustworthy security cues, minimal form friction, and guided onboarding directly reduce signup abandonment and help prospects understand product value faster."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/services">Services</a><span aria-hidden="true">/</span>
+          <span aria-current="page">SaaS UI/UX Design</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">SERVICE • SAAS UI/UX &amp; DESIGN SYSTEMS</span>
+        </div>
+        <h1>SaaS UI/UX Design &amp; Token-Driven Product Systems.</h1>
+        <p class="section-desc">dot and sphere designs high-clarity SaaS interfaces, friction-free B2B onboarding flows, and production-ready CSS/component design systems engineered to convert and retain technical users.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Elevate Your SaaS UX →</a>
+          <a href="/docs" class="btn btn-secondary">Inspect Engineering Standards</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Service Overview</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Product Design Grounded in Real SaaS Constraints &amp; Engineering Reality</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Generic Dribbble mockups look impressive in screenshots and fall apart the moment a real SaaS user hits an empty workspace, a 14-column permissions table, a long-running async import, or a 375px mobile viewport. When design lives divorced from engineering constraints, developers waste sprints guessing edge states and inconsistent components multiply.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            Our SaaS UI/UX design practice pairs product UX architecture directly with production design-token engineering. We design complete user flows—onboarding, empty/loading/error states, role-based settings, billing upgrades, and dense data workflows—and deliver reusable design tokens and semantic component specs that ship cleanly into React, Next.js, or vanilla HTML/CSS.
+          </p>
+        </div>
+        <div>
+          <div class="media-frame">
+            <picture>
+              <source srcset="/images/hero-bg.avif" type="image/avif" />
+              <source srcset="/images/hero-bg.webp" type="image/webp" />
+              <img src="/images/hero-bg.png" width="1600" height="900" alt="Architectural minimalist SaaS interface design system showcase with crisp monochrome grid geometry" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="callout-dark" style="margin-top: 20px;">
+            <div class="section-kicker">Target Customers</div>
+            <h3>Who This Service Is Built For</h3>
+            <ul class="check-list">
+              <li>B2B SaaS founders whose engineering-built UI confuses new trial users during onboarding.</li>
+              <li>Product teams unifying fragmented screens under a coherent, accessible design system.</li>
+              <li>Complex workflow platforms simplifying multi-step forms, permissions, and analytical tables.</li>
+              <li>Teams preparing for enterprise sales where visual polish and accessibility build immediate trust.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Failure Modes We Prevent</div>
+            <h2 class="section-title">SaaS UX &amp; Conversion Friction We Resolve</h2>
+          </div>
+          <p class="section-desc">Clear information hierarchy reduces support tickets, speeds onboarding, and increases trial-to-paid conversion.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Abandoned Trials During Complex First-Run Setup</strong>
+              <p>Dumping new signups into blank dashboards kills activation. We design progressive onboarding checklists, sensible sample states, and clear next-action cues.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Inconsistent Components &amp; CSS Technical Debt</strong>
+              <p>Every new feature inventing custom spacing, modals, and button styles slows delivery. We establish strict CSS custom-property tokens and documented component variants.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Missing Edge States &amp; Unusable Mobile Tables</strong>
+              <p>Designs that only show ideal data break under long names, permission denials, or narrow screens. We specify zero-data, error, loading, and mobile layouts explicitly.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Engineering Deliverables</div>
+            <h2 class="section-title">SaaS UI/UX Design Deliverables</h2>
+          </div>
+          <p class="section-desc">End-to-end product design from information architecture through production-ready tokens.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Activation</div>
+            <h3>Onboarding &amp; Conversion Flow Architecture</h3>
+            <p>Friction-audited signup, workspace creation, team invitation, and first-value journeys engineered to move users smoothly to their first success.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Design System</div>
+            <h3>Token-Driven Component Libraries</h3>
+            <p>Typography scales, high-contrast color tokens, spacing grids, and state variants (hover, focus-visible, disabled, error) shared directly between design and code.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Data UX</div>
+            <h3>Complex Tables, Filters &amp; Admin Consoles</h3>
+            <p>Ergonomic bulk actions, saved filter views, inline validation, and keyboard shortcuts tailored for power users spending hours in your product.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Accessibility</div>
+            <h3>WCAG-Conscious Contrast &amp; Focus Order</h3>
+            <p>Verified text contrast ratios, crisp keyboard focus rings, logical tab navigation, and screen-reader-friendly form labels across every screen.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // Prototyping</div>
+            <h3>Interactive Clickable &amp; Code Prototypes</h3>
+            <p>Validate complex multi-step workflows with real users in interactive prototypes before full backend wiring begins.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Handoff</div>
+            <h3>Production HTML/CSS &amp; React Alignment</h3>
+            <p>Zero translation loss: our designers and principal frontend engineers work together so delivered tokens match real browser rendering pixel for pixel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Delivery Discipline</div>
+            <h2 class="section-title">Development Methodology &amp; Quality Gates</h2>
+          </div>
+          <p class="section-desc">
+            Every engagement runs directly with principal engineers at dot and sphere—backed by written Architecture RFCs, staging pull requests, and clean repository handover.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="section-kicker">Phase 01</div>
+            <h3>UX Audit &amp; Information Architecture</h3>
+            <p>We review existing screens or product specs, map user roles and core tasks, and simplify navigation before drawing visual components.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 02</div>
+            <h3>Wireframes &amp; Edge-State Mapping</h3>
+            <p>Key workflows are sketched with explicit loading, empty, permission-denied, and validation-error states so engineers never have to guess.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 03</div>
+            <h3>Design Token &amp; Component Specification</h3>
+            <p>We build the cohesive visual language, typography hierarchy, and interactive component states tested at both desktop and 375px mobile widths.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 04</div>
+            <h3>Engineering Pairing &amp; QA Walkthrough</h3>
+            <p>We verify implemented staging screens against design tokens, checking spacing, responsive collapse, and accessibility before release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Technology Stack</div>
+            <h2 class="section-title">Production Tooling &amp; Architecture Choices</h2>
+          </div>
+          <p class="section-desc">
+            We choose boring, battle-tested technologies with zero proprietary lock-in so your internal team can maintain and extend every service cleanly. <a href="/technologies" style="text-decoration:underline;font-weight:600;">Explore full stack rationale →</a>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technologies</th>
+                <th>Engineering Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Design &amp; Prototyping</strong></td>
+                <td class="mono">Interactive Wireframes, Token Specs, Browser Prototypes</td>
+                <td>Testing real typography, scroll behavior, and responsive grid collapse early in the browser.</td>
+              </tr>
+              <tr>
+                <td><strong>Token &amp; Styling Layer</strong></td>
+                <td class="mono">CSS Custom Properties, Fluid Clamp Typography, Grid/Flexbox</td>
+                <td>Lightweight, zero-dependency design tokens usable across React, Next.js, or static HTML.</td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Components</strong></td>
+                <td class="mono">TypeScript, React, Accessible Semantic HTML Primitives</td>
+                <td>Built-in keyboard ergonomics and predictable state handling across forms, drawers, and modals.</td>
+              </tr>
+              <tr>
+                <td><strong>Quality Checks</strong></td>
+                <td class="mono">WCAG Contrast Audits, Mobile Viewport &amp; CLS Verification</td>
+                <td>Ensuring high visual polish aligns directly with Core Web Vitals and usability standards.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="card">
+          <div class="section-kicker">Planning &amp; Engagement Ranges</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 3 to 6 weeks for a design system and core user flows; 6 to 10 weeks for a full multi-role SaaS UX overhaul.
+          </p>
+          <p style="margin-bottom: 12px;">
+            <strong>Engagement structures:</strong> Scoped UX/Design-System Sprint or Integrated Design + Frontend Pod.
+          </p>
+          <p style="margin-bottom: 14px;">
+            These figures are general engineering planning ranges rather than fixed quotes or guaranteed delivery commitments. Exact milestones, team allocation, and fee schedules are confirmed only after a written Architecture RFC scoping review.
+          </p>
+          <h3 style="margin-top: 14px;">Primary Factors That Shift Scope</h3>
+          <ul class="check-list">
+              <li>Number of distinct product modules, role views, and complex data-entry workflows.</li>
+              <li>Whether deliverables end at interactive specs/tokens or include implemented React/CSS components.</li>
+              <li>Depth of user-flow validation, multi-tenant onboarding redesign, and pricing/checkout UX.</li>
+              <li>Inclusion of custom interactive 3D or specialized data-visualization components.</li>
+          </ul>
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request a Project Estimate →</a>
+            <a href="/legal" class="btn btn-secondary btn-sm">Review MSA &amp; IP Terms</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="section-kicker">Honest Proof Policy</div>
+          <h2>Architecture Blueprints &amp; Technical Verification</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>dot and sphere Engineering</strong> does not publish fabricated client logos, synthetic metrics, or placeholder testimonials. Instead, prospective buyers verify our architectural depth through inspectable technical artifacts before signing an SOW.
+          </p>
+          <ul class="check-list">
+            <li><a href="/case-studies" style="text-decoration:underline;">Reference Architecture Blueprints</a> — non-client system designs for multi-tenant isolation, AI guardrails, and webhook reliability.</li>
+            <li><a href="/portfolio" style="text-decoration:underline;">First-Party Interactive Systems</a> — live WebGL spatial UI, OpenAPI 3.1 contracts, and SSG runtime engineering on this site.</li>
+            <li><a href="/work" style="text-decoration:underline;">Work &amp; Honest Proof Policy</a> — how live staging pull requests and RFC reviews replace vanity claims.</li>
+            <li><a href="/security" style="text-decoration:underline;">Zero-Trust Security Practices</a> — SDLC threat modeling, RBAC, secrets hygiene, and compliance-ready patterns.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Frequently Asked Questions</div>
+            <h2 class="section-title">SaaS UI/UX Design FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Direct technical answers covering ownership, architecture boundaries, and engagement mechanics.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Do you deliver static mockups only, or production-ready CSS and React components too?</summary>
+            <p>We can deliver design tokens and specifications for your internal team or pair directly with our frontend engineers to ship production-ready CSS and React components.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you redesign our existing SaaS product incrementally without disrupting active users?</summary>
+            <p>Yes. We design modular token systems and prioritize high-impact activation or daily-use screens first so your team ships UX upgrades incrementally.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you design for accessibility and complex enterprise tables?</summary>
+            <p>We verify high-contrast text tokens, design explicit keyboard focus indicators, use semantic labels and status messages, and structure responsive tables that remain legible on smaller screens.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does SaaS UI/UX design connect with conversion rate optimization?</summary>
+            <p>Clear value hierarchy, trustworthy security cues, minimal form friction, and guided onboarding directly reduce signup abandonment and help prospects understand product value faster.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="section-kicker">Complementary Capabilities</div>
+          <h2>Related Engineering Services</h2>
+          <p style="margin-bottom: 14px;">Combine this engagement with specialized architecture, interface design, or API integration tracks from our studio catalog.</p>
+          <div class="tag-row">
+            <a href="/services" class="tag-pill">All Services Hub →</a>
+            <a href="/services/web-application-development" class="tag-pill">Web Application Development →</a>
+            <a href="/services/saas-mvp-development" class="tag-pill">SaaS MVP Development →</a>
+            <a href="/services/saas-development" class="tag-pill">SaaS Development →</a>
+            <a href="/solutions" class="tag-pill">Architecture Solutions →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Vertical Domain Fit</div>
+          <h2>Relevant Industry Architectures</h2>
+          <p style="margin-bottom: 14px;">Inspect domain-specific isolation, workflow, and compliance-ready engineering patterns for regulated and high-throughput sectors.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech UX →</a>
+            <a href="/industries/healthcare" class="tag-pill">Clinical UX →</a>
+            <a href="/industries/real-estate" class="tag-pill">PropTech Portals →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to Turn Complex SaaS Workflows Into Clear UX?</h2>
+            <p>Share your current product screens or MVP concept with dot and sphere to plan a focused UI/UX and design-system engagement.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Elevate Your SaaS UX →</a>
+            <a href="/case-studies" class="btn btn-secondary">Inspect Reference Blueprints</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

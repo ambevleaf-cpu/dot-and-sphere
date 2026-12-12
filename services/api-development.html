@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Development &amp; Integration Services | dot and sphere</title>
+  <meta name="description" content="Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/services/api-development" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="API Development &amp; Integration Services | dot and sphere" />
+  <meta property="og:description" content="Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/services/api-development" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API Development &amp; Integration Services | dot and sphere" />
+  <meta name="twitter:description" content="Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "API Development and Integration Services",
+      "description": "Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization.",
+      "url": "https://dot-and-sphere.vercel.app/services/api-development",
+      "serviceType": "API Development",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "API Development & Integration Services | dot and sphere",
+      "description": "Typed REST and GraphQL API development, OAuth 2.1 security, idempotent webhooks, OpenAPI 3.1 contracts, and resilient ERP or payment synchronization.",
+      "url": "https://dot-and-sphere.vercel.app/services/api-development",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://dot-and-sphere.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "API Development",
+          "item": "https://dot-and-sphere.vercel.app/services/api-development"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you handle duplicate or out-of-order third-party webhooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We verify cryptographic signatures, store unique event IDs in an idempotency table inside database transactions, and process mutations through ordered state machines so retries never duplicate records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should we choose REST with OpenAPI 3.1 or GraphQL for our platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We recommend REST with OpenAPI 3.1 for public partner APIs, webhooks, and cacheable resource endpoints, and reserve GraphQL for complex internal or multi-view frontend aggregation where schema federation adds clear value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you document our APIs so both developers and AI agents can consume them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We ship machine-readable OpenAPI 3.1 specs, structured error catalogs, and clean documentation pages aligned with our own documentation standards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you test integrations when third-party vendor sandboxes are unreliable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We build deterministic contract mocks that simulate vendor rate limits, timeouts, malformed payloads, and duplicate webhooks in CI alongside staging sandbox verification."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/services">Services</a><span aria-hidden="true">/</span>
+          <span aria-current="page">API Development</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">SERVICE • API DEVELOPMENT &amp; INTEGRATION</span>
+        </div>
+        <h1>API Development, Webhooks &amp; Enterprise Integration.</h1>
+        <p class="section-desc">dot and sphere engineers contract-first REST and GraphQL APIs, zero-trust OAuth 2.1 gateways, idempotent webhook workers, and reliable third-party ERP, CRM, and payment integrations.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Architect Your API Layer →</a>
+          <a href="/docs" class="btn btn-secondary">Inspect Engineering Standards</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Service Overview</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Contract-First APIs Built for Reliability Under Retries &amp; Scale</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Unreliable integrations rarely break on the happy path—they break when a third-party webhook fires twice, an ERP rate-limits a bulk sync halfway through a batch, or an undocumented payload change silently corrupts downstream billing records.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            We build API platforms and integration layers with explicit OpenAPI 3.1 or GraphQL contracts, strict runtime payload validation, scoped API credentials, and durable dead-letter retry queues. Both human developers and automated AI agents can inspect, authenticate, and integrate against predictable endpoints from day one.
+          </p>
+        </div>
+        <div>
+          <div class="media-frame">
+            <picture>
+              <source srcset="/images/security.avif" type="image/avif" />
+              <source srcset="/images/security.webp" type="image/webp" />
+              <img src="/images/security.jpg" width="800" height="800" alt="Zero-trust API gateway and cryptographic contract verification illustration" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="callout-dark" style="margin-top: 20px;">
+            <div class="section-kicker">Target Customers</div>
+            <h3>Who This Service Is Built For</h3>
+            <ul class="check-list">
+              <li>B2B SaaS companies launching public developer APIs, scoped API keys, and outbound webhooks.</li>
+              <li>Enterprises synchronizing core databases with ERPs, CRMs, logistics carriers, or payment gateways.</li>
+              <li>Engineering teams unifying fragmented internal services behind an authenticated API gateway.</li>
+              <li>Platform owners adding machine-readable OpenAPI 3.1 catalogs and rate-limited edge endpoints.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Failure Modes We Prevent</div>
+            <h2 class="section-title">Integration &amp; Gateway Failures We Prevent</h2>
+          </div>
+          <p class="section-desc">Every network call can fail, time out, or arrive out of order—our APIs are engineered assuming it will.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Duplicate Mutations From Webhook Retries</strong>
+              <p>Payment and logistics providers routinely retry webhook deliveries on slow responses. We enforce cryptographic signature checks, persistent idempotency keys, and fast queue handoff.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Undocumented Endpoints &amp; Breaking Schema Drift</strong>
+              <p>Hand-written docs fall out of sync with production code immediately. We derive validation schemas and OpenAPI 3.1 specs cleanly alongside typed endpoints and deterministic error envelopes.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Over-Privileged Keys &amp; Missing Rate Limits</strong>
+              <p>Sharing global admin tokens across partners creates huge blast radii. We implement scoped OAuth 2.1 / API tokens, per-tenant sliding-window rate limits, and clean revocation controls.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Engineering Deliverables</div>
+            <h2 class="section-title">API &amp; Integration Engineering Capabilities</h2>
+          </div>
+          <p class="section-desc">Resilient interfaces connecting your product, partners, and internal systems.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Contracts</div>
+            <h3>OpenAPI 3.1 &amp; Typed GraphQL Design</h3>
+            <p>Versioned endpoints, strict request/response schema validation, cursor pagination, and consistent machine-readable error codes.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Webhooks</div>
+            <h3>Idempotent Inbound &amp; Outbound Webhooks</h3>
+            <p>HMAC signature verification, replay-window protection, exponential backoff retries, and operator-visible dead-letter queues.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Security</div>
+            <h3>OAuth 2.1, Scoped Keys &amp; Rate Limiting</h3>
+            <p>Hashed API credentials, fine-grained permission scopes, IP/tenant throttling, and immutable audit trails for every privileged call.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Synchronization</div>
+            <h3>ERP, CRM &amp; Payment Connectors</h3>
+            <p>Fault-tolerant sync workers bridging your platform with accounting, inventory, identity, and payment systems with reconciliation reports.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // Developer UX</div>
+            <h3>Developer Portals &amp; Machine Discovery</h3>
+            <p>Clear endpoint references, executable request examples, RFC 9727 api-catalog manifests, and agent-friendly Markdown summaries.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Telemetry</div>
+            <h3>Correlation IDs &amp; Latency Budgets</h3>
+            <p>End-to-end request ID propagation across gateways and background workers so support teams trace any failed integration in seconds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Delivery Discipline</div>
+            <h2 class="section-title">Development Methodology &amp; Quality Gates</h2>
+          </div>
+          <p class="section-desc">
+            Every engagement runs directly with principal engineers at dot and sphere—backed by written Architecture RFCs, staging pull requests, and clean repository handover.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="section-kicker">Phase 01</div>
+            <h3>Contract &amp; Failure-Mode Specification</h3>
+            <p>We author OpenAPI 3.1 schemas, error code catalogs, and idempotency rules in a written Architecture RFC before writing integration workers.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 02</div>
+            <h3>Gateway, Auth &amp; Validation Layer</h3>
+            <p>Authentication middleware, permission scopes, rate limits, and payload validators are implemented and tested against malformed inputs first.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 03</div>
+            <h3>Fault-Injected Integration Testing</h3>
+            <p>We test duplicate webhooks, upstream 429 rate limits, timeouts, and partial batch failures locally and in staging before production cutover.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 04</div>
+            <h3>Documentation &amp; Clean Handover</h3>
+            <p>Your engineering team receives live OpenAPI specifications, Postman/cURL fixtures, operational runbooks, and full repository ownership.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Technology Stack</div>
+            <h2 class="section-title">Production Tooling &amp; Architecture Choices</h2>
+          </div>
+          <p class="section-desc">
+            We choose boring, battle-tested technologies with zero proprietary lock-in so your internal team can maintain and extend every service cleanly. <a href="/technologies" style="text-decoration:underline;font-weight:600;">Explore full stack rationale →</a>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technologies</th>
+                <th>Engineering Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>API Runtime &amp; Contracts</strong></td>
+                <td class="mono">Node.js ESM, TypeScript, OpenAPI 3.1, GraphQL, JSON Schema</td>
+                <td>Predictable runtime validation and self-documenting interface definitions.</td>
+              </tr>
+              <tr>
+                <td><strong>Queuing &amp; Idempotency</strong></td>
+                <td class="mono">PostgreSQL Idempotency Ledgers, Redis Queues, Dead-Letter Workers</td>
+                <td>Zero lost events and safe replayability when downstream vendors experience outages.</td>
+              </tr>
+              <tr>
+                <td><strong>Auth &amp; Edge Protection</strong></td>
+                <td class="mono">OAuth 2.1, HMAC Signatures, Sliding-Window Rate Limiters</td>
+                <td>Defense-in-depth protection against replay attacks, brute-force abuse, and noisy partners.</td>
+              </tr>
+              <tr>
+                <td><strong>Observability</strong></td>
+                <td class="mono">OpenTelemetry, Structured JSON Logs, Request Correlation IDs</td>
+                <td>Instant visibility into upstream vendor latency and error spikes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="card">
+          <div class="section-kicker">Planning &amp; Engagement Ranges</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 3 to 7 weeks for a typed API gateway and webhook worker layer; 6 to 10 weeks for multi-system ERP or payment sync.
+          </p>
+          <p style="margin-bottom: 12px;">
+            <strong>Engagement structures:</strong> Scoped Integration SOW or Dedicated Backend/API Pod.
+          </p>
+          <p style="margin-bottom: 14px;">
+            These figures are general engineering planning ranges rather than fixed quotes or guaranteed delivery commitments. Exact milestones, team allocation, and fee schedules are confirmed only after a written Architecture RFC scoping review.
+          </p>
+          <h3 style="margin-top: 14px;">Primary Factors That Shift Scope</h3>
+          <ul class="check-list">
+              <li>Number of external third-party APIs and quality of their sandbox environments and documentation.</li>
+              <li>Bi-directional conflict resolution rules and historical backfill volume.</li>
+              <li>Public developer portal requirements (self-serve key rotation, webhook test UI, usage logs).</li>
+              <li>Regulatory or financial reconciliation precision requirements.</li>
+          </ul>
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request a Project Estimate →</a>
+            <a href="/legal" class="btn btn-secondary btn-sm">Review MSA &amp; IP Terms</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="section-kicker">Honest Proof Policy</div>
+          <h2>Architecture Blueprints &amp; Technical Verification</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>dot and sphere Engineering</strong> does not publish fabricated client logos, synthetic metrics, or placeholder testimonials. Instead, prospective buyers verify our architectural depth through inspectable technical artifacts before signing an SOW.
+          </p>
+          <ul class="check-list">
+            <li><a href="/case-studies" style="text-decoration:underline;">Reference Architecture Blueprints</a> — non-client system designs for multi-tenant isolation, AI guardrails, and webhook reliability.</li>
+            <li><a href="/portfolio" style="text-decoration:underline;">First-Party Interactive Systems</a> — live WebGL spatial UI, OpenAPI 3.1 contracts, and SSG runtime engineering on this site.</li>
+            <li><a href="/work" style="text-decoration:underline;">Work &amp; Honest Proof Policy</a> — how live staging pull requests and RFC reviews replace vanity claims.</li>
+            <li><a href="/security" style="text-decoration:underline;">Zero-Trust Security Practices</a> — SDLC threat modeling, RBAC, secrets hygiene, and compliance-ready patterns.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Frequently Asked Questions</div>
+            <h2 class="section-title">API Development &amp; Integration FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Direct technical answers covering ownership, architecture boundaries, and engagement mechanics.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do you handle duplicate or out-of-order third-party webhooks?</summary>
+            <p>We verify cryptographic signatures, store unique event IDs in an idempotency table inside database transactions, and process mutations through ordered state machines so retries never duplicate records.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Should we choose REST with OpenAPI 3.1 or GraphQL for our platform?</summary>
+            <p>We recommend REST with OpenAPI 3.1 for public partner APIs, webhooks, and cacheable resource endpoints, and reserve GraphQL for complex internal or multi-view frontend aggregation where schema federation adds clear value.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you document our APIs so both developers and AI agents can consume them?</summary>
+            <p>Yes. We ship machine-readable OpenAPI 3.1 specs, structured error catalogs, and clean documentation pages aligned with our own documentation standards.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you test integrations when third-party vendor sandboxes are unreliable?</summary>
+            <p>We build deterministic contract mocks that simulate vendor rate limits, timeouts, malformed payloads, and duplicate webhooks in CI alongside staging sandbox verification.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="section-kicker">Complementary Capabilities</div>
+          <h2>Related Engineering Services</h2>
+          <p style="margin-bottom: 14px;">Combine this engagement with specialized architecture, interface design, or API integration tracks from our studio catalog.</p>
+          <div class="tag-row">
+            <a href="/services" class="tag-pill">All Services Hub →</a>
+            <a href="/services/saas-development" class="tag-pill">SaaS Development →</a>
+            <a href="/services/custom-software-development" class="tag-pill">Custom Software →</a>
+            <a href="/services/ai-saas-development" class="tag-pill">AI SaaS Development →</a>
+            <a href="/solutions" class="tag-pill">Architecture Solutions →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Vertical Domain Fit</div>
+          <h2>Relevant Industry Architectures</h2>
+          <p style="margin-bottom: 14px;">Inspect domain-specific isolation, workflow, and compliance-ready engineering patterns for regulated and high-throughput sectors.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech &amp; Payments →</a>
+            <a href="/industries/ecommerce" class="tag-pill">E-Commerce Sync →</a>
+            <a href="/industries/logistics" class="tag-pill">Logistics Telemetry →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Need Bulletproof APIs or Enterprise System Sync?</h2>
+            <p>Send your integration targets and reliability constraints to dot and sphere engineers for a concrete API architecture review.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Architect Your API Layer →</a>
+            <a href="/case-studies" class="btn btn-secondary">Inspect Reference Blueprints</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

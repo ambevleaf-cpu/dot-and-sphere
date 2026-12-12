@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logistics &amp; Supply Chain Software | dot and sphere Studio</title>
+  <meta name="description" content="Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/industries/logistics" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Logistics &amp; Supply Chain Software | dot and sphere Studio" />
+  <meta property="og:description" content="Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/industries/logistics" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Logistics &amp; Supply Chain Software | dot and sphere Studio" />
+  <meta name="twitter:description" content="Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Logistics and Supply Chain Software Engineering",
+      "description": "Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking.",
+      "url": "https://dot-and-sphere.vercel.app/industries/logistics",
+      "serviceType": "Logistics Software Development",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Logistics & Supply Chain Software | dot and sphere Studio",
+      "description": "Real-time logistics and fleet SaaS development with shipment telemetry, warehouse API sync, dispatch workflows, and resilient event-driven tracking.",
+      "url": "https://dot-and-sphere.vercel.app/industries/logistics",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Industries",
+          "item": "https://dot-and-sphere.vercel.app/industries"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Logistics",
+          "item": "https://dot-and-sphere.vercel.app/industries/logistics"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you handle out-of-order tracking events from multiple freight carriers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We normalize carrier payloads into canonical shipment events with explicit event timestamps and idempotency keys, using ordered state-machine rules so late events never overwrite newer milestones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate with existing warehouse management systems and carrier APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We build fault-tolerant API and webhook adapters with retry queues and dead-letter inspection so WMS manifests and shipment statuses stay synchronized."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do multi-tenant portals prevent shippers from seeing each other’s freight data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every shipment, load, and document query is scoped by workspace authorization middleware and PostgreSQL Row-Level Security policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the platform handle bursty GPS or IoT fleet telemetry cleanly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We decouple telemetry ingestion behind buffered queues and partitioned time-indexed storage so real-time pings never block dispatch operator dashboards."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/industries">Industries</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Logistics</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">INDUSTRY • LOGISTICS &amp; SUPPLY CHAIN</span>
+        </div>
+        <h1>Logistics, Fleet Telemetry &amp; Supply Chain Software.</h1>
+        <p class="section-desc">dot and sphere engineers supply chain SaaS platforms, fleet telemetry pipelines, warehouse API integrations, and real-time dispatch control towers built to stay reliable across noisy carrier networks.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Discuss Logistics Software →</a>
+          <a href="/security" class="btn btn-secondary">Review Security Architecture</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Domain Engineering Context</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Supply Chain Software Built for Real-Time Telemetry &amp; Carrier Chaos</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Logistics operations run across heterogeneous carriers, intermittent GPS feeds, warehouse scanners, customs checkpoints, and ERP order queues. When carrier webhooks arrive out of sequence or telemetry bursts spike during peak freight windows, brittle CRUD apps drop status events and leave dispatchers blind.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            We build logistics and supply chain software around durable event-ingestion pipelines, ordered shipment state machines, warehouse WMS synchronization, and high-clarity exception consoles. Dispatchers and enterprise shippers see accurate milestone timelines without polling lag or lost telemetry.
+          </p>
+        </div>
+        <div class="media-frame">
+            <picture>
+              <source srcset="/images/global.avif" type="image/avif" />
+              <source srcset="/images/global.webp" type="image/webp" />
+              <img src="/images/global.jpg" width="800" height="800" alt="Global logistics network and real-time fleet shipment telemetry architecture" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Domain Constraints &amp; Failure Modes</div>
+            <h2 class="section-title">Supply Chain &amp; Fleet Engineering Risks We Solve</h2>
+          </div>
+          <p class="section-desc">Resilient ingestion and clear exception handling separate dependable logistics platforms from fragile trackers.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Out-of-Order Carrier Webhooks &amp; Dropped GPS Telemetry</strong>
+              <p>External carrier and telematics feeds frequently arrive delayed or duplicated. We ingest events through idempotent queues and resolve shipment milestones using event timestamps and state rules.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Disconnected Warehouse WMS &amp; Dispatch Consoles</strong>
+              <p>Manual handoffs between warehouse pick-pack systems and transport dispatch create dock bottlenecks. We build typed API connectors syncing manifests, ASN notices, and dock schedules.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Alert Fatigue Without Actionable Exception Triage</strong>
+              <p>Raw telemetry floods operators with noise. We surface prioritized exception queues highlighting delayed shipments, geofence breaches, and missed SLA windows cleanly.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Core Workflow Modules</div>
+            <h2 class="section-title">Core Logistics &amp; Supply Chain Modules</h2>
+          </div>
+          <p class="section-desc">Event-driven operational systems engineered for 3PLs, fleet operators, and supply chain SaaS.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Telemetry</div>
+            <h3>High-Throughput Fleet &amp; GPS Ingestion</h3>
+            <p>Buffered telemetry pipelines storing location pings, sensor readings, and route history cleanly with efficient time-series indexing.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Tracking</div>
+            <h3>Shipment Lifecycle &amp; Milestone Engine</h3>
+            <p>Normalized tracking states across multi-modal carriers with deterministic milestone timelines and customer-facing tracking links.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Dispatch</div>
+            <h3>Dispatch Control Tower &amp; Exception Queues</h3>
+            <p>Operator-focused consoles for load assignment, route status monitoring, exception triage, and rapid status updates.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Warehouse</div>
+            <h3>WMS, ASN &amp; Manifest Synchronization</h3>
+            <p>Bidirectional API and EDI/webhook bridges keeping warehouse inventory, packing slips, and carrier labels synchronized.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // B2B Portals</div>
+            <h3>Multi-Tenant Shipper &amp; Carrier Portals</h3>
+            <p>Workspace-isolated views giving shippers, brokers, and carriers scoped visibility into their active loads and proof-of-delivery docs.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Analytics</div>
+            <h3>Carrier Performance &amp; Dwell-Time Metrics</h3>
+            <p>Aggregated transit-time, on-time delivery, and warehouse dwell reporting built directly on clean historical event logs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="callout-dark">
+          <div class="section-kicker">Security &amp; Governance</div>
+          <h2>Operational Security &amp; Multi-Partner Access Controls</h2>
+          <p>Supply chain platforms coordinate sensitive manifests, route data, and commercial rates across multiple partners:</p>
+          <ul class="check-list">
+              <li>Strict workspace isolation separating competing shippers, brokers, and carrier accounts.</li>
+              <li>Signed webhook verification, scoped partner API keys, and rate-limited ingestion gateways.</li>
+              <li>Immutable audit logs covering manifest edits, proof-of-delivery uploads, and dispatch overrides.</li>
+              <li>High-availability queue buffering and dead-letter replay for uninterrupted carrier sync.</li>
+          </ul>
+          <p style="margin-top: 14px; font-size: 13.5px;">
+            We engineer compliance-ready technical controls aligned with industry frameworks while distinguishing clearly between software architecture readiness and formal organizational audit certifications.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Scoping &amp; Stack Pairing</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 8 to 16 weeks for a core logistics SaaS or dispatch control tower; 4 to 8 weeks for a carrier API and telemetry pipeline.
+          </p>
+          <p style="margin-bottom: 14px;">
+            Planning ranges scale with the number of carrier/EDI integrations, sensor telemetry volume, and warehouse WMS complexity. All estimates are general engineering planning ranges subject to a written Architecture RFC scoping engagement.
+          </p>
+          <h3>Recommended Services &amp; Blueprints</h3>
+          <div class="tag-row" style="margin-top: 12px;">
+            <a href="/services/custom-software-development" class="tag-pill">Custom Logistics Software →</a>
+            <a href="/services/api-development" class="tag-pill">Carrier &amp; WMS APIs →</a>
+            <a href="/services/saas-development" class="tag-pill">Supply Chain SaaS →</a>
+            <a href="/technologies" class="tag-pill">Technology Stack →</a>
+            <a href="/solutions" class="tag-pill">Solutions →</a>
+            <a href="/case-studies" class="tag-pill">Reference Blueprints →</a>
+          </div>
+          <div style="margin-top: 20px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request Scoping Consultation →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Vertical Engineering FAQs</div>
+            <h2 class="section-title">Logistics &amp; Supply Chain Engineering FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Practical answers covering domain data models, integrations, and security boundaries.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do you handle out-of-order tracking events from multiple freight carriers?</summary>
+            <p>We normalize carrier payloads into canonical shipment events with explicit event timestamps and idempotency keys, using ordered state-machine rules so late events never overwrite newer milestones.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you integrate with existing warehouse management systems and carrier APIs?</summary>
+            <p>Yes. We build fault-tolerant API and webhook adapters with retry queues and dead-letter inspection so WMS manifests and shipment statuses stay synchronized.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do multi-tenant portals prevent shippers from seeing each other’s freight data?</summary>
+            <p>Every shipment, load, and document query is scoped by workspace authorization middleware and PostgreSQL Row-Level Security policies.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can the platform handle bursty GPS or IoT fleet telemetry cleanly?</summary>
+            <p>Yes. We decouple telemetry ingestion behind buffered queues and partitioned time-indexed storage so real-time pings never block dispatch operator dashboards.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="card">
+          <div class="section-kicker">Explore More Verticals</div>
+          <h2>Related Industries &amp; Engineering Documentation</h2>
+          <p style="margin-bottom: 14px;">Compare cross-industry patterns or inspect our engineering and API documentation directly.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries Hub →</a>
+            <a href="/industries/ecommerce" class="tag-pill">E-Commerce →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech →</a>
+            <a href="/industries/real-estate" class="tag-pill">Real Estate →</a>
+            <a href="/docs" class="tag-pill">Engineering Docs →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Modernizing Logistics Operations or Building Supply Chain SaaS?</h2>
+            <p>Discuss your carrier integrations, telemetry throughput, and dispatch workflows directly with dot and sphere engineers.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Discuss Logistics Software →</a>
+            <a href="/industries" class="btn btn-secondary">Browse All Industries</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

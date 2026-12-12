@@ -75,7 +75,6 @@ Case studies are currently coming soon. See [Services](https://dot-and-sphere.ve
 const ALIAS_MAP = {
   '/service': '/services',
   '/case-study': '/work',
-  '/case-studies': '/work',
   '/documentation': '/docs',
   '/contract': '/legal',
   '/legal-contract': '/legal',

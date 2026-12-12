@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI SaaS Development Services | RAG &amp; Agents — dot and sphere</title>
+  <meta name="description" content="Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="KhdsDUKISXMhckHyWdWtuPSuORVT7qkq0my5B0aXWjE" />
+  <link rel="canonical" href="https://dot-and-sphere.vercel.app/services/ai-saas-development" />
+  <link rel="alternate" type="text/markdown" href="https://dot-and-sphere.vercel.app/llms.txt" title="AI Agent Context (llms.txt)" />
+
+  <meta property="og:site_name" content="dot and sphere" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI SaaS Development Services | RAG &amp; Agents — dot and sphere" />
+  <meta property="og:description" content="Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance." />
+  <meta property="og:url" content="https://dot-and-sphere.vercel.app/services/ai-saas-development" />
+  <meta property="og:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI SaaS Development Services | RAG &amp; Agents — dot and sphere" />
+  <meta name="twitter:description" content="Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance." />
+  <meta name="twitter:image" content="https://dot-and-sphere.vercel.app/images/og-cover.webp" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/webp" href="/images/logo-icon.webp" />
+  <link rel="icon" type="image/png" href="/images/logo-icon.png" />
+  <link rel="stylesheet" href="/shared/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI SaaS Development Services",
+      "description": "Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance.",
+      "url": "https://dot-and-sphere.vercel.app/services/ai-saas-development",
+      "serviceType": "AI SaaS Development",
+      "areaServed": "Worldwide",
+      "provider": {
+        "@type": "Organization",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "AI SaaS Development Services | RAG & Agents — dot and sphere",
+      "description": "Applied AI SaaS development featuring permission-aware RAG pipelines, guardrailed tool calling, evaluation harnesses, and token cost governance.",
+      "url": "https://dot-and-sphere.vercel.app/services/ai-saas-development",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "dot and sphere",
+        "url": "https://dot-and-sphere.vercel.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dot-and-sphere.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://dot-and-sphere.vercel.app/services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI SaaS Development",
+          "item": "https://dot-and-sphere.vercel.app/services/ai-saas-development"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you stop an AI assistant from leaking another customer’s documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We enforce tenant and role access filters directly inside the retrieval query before any chunks are scored or passed into the model prompt, backed by automated cross-tenant tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are we locked into a single LLM vendor if we build with dot and sphere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We abstract model invocation behind clean provider adapters and structured JSON schemas so you can swap or route across models based on cost, latency, or accuracy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you verify AI feature accuracy before shipping changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We build versioned evaluation harnesses containing representative queries, edge cases, and adversarial prompts so every prompt or retrieval change is scored before deployment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate AI workflows into our existing SaaS application?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We frequently build isolated AI microservices or typed API endpoints that plug directly into your existing authentication, database permissions, and billing entitlements."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="site-navbar" data-prerendered="true">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <div class="brand-mark">
+            <picture>
+              <source srcset="/images/logo-icon.webp" type="image/webp" />
+              <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+            </picture>
+          </div>
+          <div>
+            <div class="brand-name">dot and sphere</div>
+            <div class="brand-sub">India • Global SaaS Engineering</div>
+          </div>
+        </a>
+
+        <nav class="nav-pill-group" aria-label="Primary">
+          <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <a href="/" class="">3D Home</a>
+          <a href="/services" class="active">Services</a>
+          <a href="/about" class="">About</a>
+          <a href="/work" class="">Case Studies</a>
+          <a href="/docs" class="">Docs</a>
+          <a href="/contact" class="">Contact</a>
+        <div class="mobile-nav-cta">
+          <a href="/" class="btn btn-secondary btn-sm">3D Universe</a>
+          <a href="/contact" class="btn btn-primary btn-sm">Start Project →</a>
+        </div>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/services">Services</a><span aria-hidden="true">/</span>
+          <span aria-current="page">AI SaaS Development</span>
+        </nav>
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span class="mono">SERVICE • APPLIED AI SAAS DEVELOPMENT</span>
+        </div>
+        <h1>Applied AI SaaS Development With Real Guardrails.</h1>
+        <p class="section-desc">dot and sphere engineers production AI SaaS features—permission-aware RAG, schema-validated tool execution, automated evaluation harnesses, and per-tenant token governance—built for enterprise reliability.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">Scope Your AI SaaS Feature →</a>
+          <a href="/docs" class="btn btn-secondary">Inspect Engineering Standards</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div>
+          <div class="section-kicker">Service Overview</div>
+          <h2 class="section-title" style="margin-bottom: 16px;">Applied AI Engineering That Respects Tenant Permissions &amp; Budgets</h2>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72; margin-bottom: 16px;">
+            Shipping an AI wrapper takes an afternoon; shipping a multi-tenant AI SaaS product that enterprise security teams actually approve takes rigorous systems engineering. Naive vector databases ignore workspace access controls, unvalidated tool calls execute destructive actions from prompt injections, and unmonitored inference loops turn unit economics upside down.
+          </p>
+          <p style="font-size: 15.5px; color: var(--c-700); line-height: 1.72;">
+            Our AI SaaS development practice integrates LLM capabilities into real software architecture rather than treating prompts as magic. We enforce document-level ACL filtering before retrieval context ever reaches a model, validate structured outputs against strict JSON schemas, build repeatable regression evaluation harnesses, and meter token consumption cleanly per workspace.
+          </p>
+        </div>
+        <div>
+          <div class="media-frame">
+            <picture>
+              <source srcset="/images/ai.avif" type="image/avif" />
+              <source srcset="/images/ai.webp" type="image/webp" />
+              <img src="/images/ai.jpg" width="800" height="800" alt="Applied AI neural pipeline architecture graphic representing guardrailed RAG and evaluation flows" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <div class="callout-dark" style="margin-top: 20px;">
+            <div class="section-kicker">Target Customers</div>
+            <h3>Who This Service Is Built For</h3>
+            <ul class="check-list">
+              <li>B2B SaaS teams embedding private knowledge search, summarization, or workflow copilots.</li>
+              <li>AI-native startups moving from notebook prototypes to multi-tenant production reliability.</li>
+              <li>Engineering leaders requiring deterministic structured extraction and human-in-the-loop approvals.</li>
+              <li>Product teams needing predictable per-tenant token budgets, latency bounds, and audit logs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Failure Modes We Prevent</div>
+            <h2 class="section-title">Production AI Failure Modes We Prevent</h2>
+          </div>
+          <p class="section-desc">Enterprise buyers reject AI products when retrieval leaks private documents or hallucinations trigger silent errors.</p>
+        </div>
+        <div class="pillar-list">
+            <div class="pillar-item">
+              <strong>Cross-Tenant Context Leakage in Vector Search</strong>
+              <p>If embeddings from multiple customers share an index without mandatory pre-query ACL filtering, prompts can surface another workspace’s data. We enforce tenant and role predicates before retrieval.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Unchecked Tool Execution &amp; Prompt Injection</strong>
+              <p>Giving an LLM direct write access to production APIs invites catastrophic mutations. We isolate tools behind strict JSON schemas, read/write scopes, and explicit human confirmation gates.</p>
+            </div>
+            <div class="pillar-item">
+              <strong>Silent Quality Regressions &amp; Runaway Token Costs</strong>
+              <p>Swapping model versions or chunking rules without an evaluation suite breaks accuracy silently. We ship curated golden eval sets, fallback model routing, and per-tenant token caps.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Engineering Deliverables</div>
+            <h2 class="section-title">AI SaaS Engineering Capabilities</h2>
+          </div>
+          <p class="section-desc">Six production subsystems for reliable, auditable, and cost-controlled AI software.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="section-kicker">01 // Retrieval</div>
+            <h3>Permission-Aware Hybrid RAG</h3>
+            <p>Combining lexical keyword search and semantic embeddings with strict tenant ACL pre-filtering, metadata citations, and clean document ingestion pipelines.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">02 // Tool Calling</div>
+            <h3>Schema-Validated Agents &amp; Guardrails</h3>
+            <p>Typed input/output schemas, bounded retry loops, sandboxing for risky actions, and explicit approval checkpoints before mutating customer records.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">03 // Quality</div>
+            <h3>Automated Evaluation Harnesses</h3>
+            <p>Versioned golden test datasets measuring citation accuracy, refusal behavior, schema compliance, and latency before any prompt or model change ships.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">04 // Economics</div>
+            <h3>Token Metering &amp; Tiered Model Routing</h3>
+            <p>Routing classification or extraction tasks to smaller fast models while reserving frontier models for complex synthesis, tracked per workspace.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">05 // UX</div>
+            <h3>Streaming Interfaces &amp; Grounded Citations</h3>
+            <p>Server-Sent Events streaming, inline source previews, transparent loading states, and graceful fallback UX when upstream model providers throttle.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">06 // Governance</div>
+            <h3>PII Redaction &amp; Prompt Audit Trails</h3>
+            <p>Optional sensitive-field masking prior to external model calls, configurable retention policies, and traceable execution logs per request ID.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Delivery Discipline</div>
+            <h2 class="section-title">Development Methodology &amp; Quality Gates</h2>
+          </div>
+          <p class="section-desc">
+            Every engagement runs directly with principal engineers at dot and sphere—backed by written Architecture RFCs, staging pull requests, and clean repository handover.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="section-kicker">Phase 01</div>
+            <h3>Use-Case Triage &amp; Threat Modeling</h3>
+            <p>We verify where deterministic code beats an LLM, define acceptable error tolerances, and document data privacy boundaries in an Architecture RFC.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 02</div>
+            <h3>Ingestion, ACL &amp; Eval Baseline First</h3>
+            <p>Before polishing chat UI, we build the document chunking pipeline, tenant permission filter, and baseline evaluation dataset.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 03</div>
+            <h3>Guardrailed Orchestration &amp; Streaming UX</h3>
+            <p>Model calls, structured outputs, fallback providers, and citation UIs are wired together with strict timeout and token-budget controls.</p>
+          </article>
+          <article class="card">
+            <div class="section-kicker">Phase 04</div>
+            <h3>Regression Monitoring &amp; Clean Handover</h3>
+            <p>Every prompt template, eval script, and telemetry dashboard is versioned in your repository so your team iterates safely after launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Technology Stack</div>
+            <h2 class="section-title">Production Tooling &amp; Architecture Choices</h2>
+          </div>
+          <p class="section-desc">
+            We choose boring, battle-tested technologies with zero proprietary lock-in so your internal team can maintain and extend every service cleanly. <a href="/technologies" style="text-decoration:underline;font-weight:600;">Explore full stack rationale →</a>
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technologies</th>
+                <th>Engineering Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Retrieval &amp; Indexing</strong></td>
+                <td class="mono">PostgreSQL pgvector, Hybrid BM25 + Vector Search, ACL Filters</td>
+                <td>Keeping vector indexes co-located with relational tenant permissions prevents stale authorization drift.</td>
+              </tr>
+              <tr>
+                <td><strong>Orchestration &amp; APIs</strong></td>
+                <td class="mono">Node.js ESM, TypeScript, JSON Schema Validation, SSE Streaming</td>
+                <td>Lightweight, inspectable orchestration without opaque framework magic or hidden prompt mutations.</td>
+              </tr>
+              <tr>
+                <td><strong>Model &amp; Eval Layer</strong></td>
+                <td class="mono">Multi-Provider Model Adapters, Golden Eval Suites, Token Meters</td>
+                <td>Zero single-provider lock-in with repeatable quality benchmarks across model upgrades.</td>
+              </tr>
+              <tr>
+                <td><strong>Observability &amp; Security</strong></td>
+                <td class="mono">OpenTelemetry Spans, PII Scrubbing, Per-Tenant Rate Limits</td>
+                <td>Full visibility into latency, cost per action, and privacy compliance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container split-layout">
+        <div class="card">
+          <div class="section-kicker">Planning &amp; Engagement Ranges</div>
+          <h2>General Engineering Planning Ranges</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>Indicative timeline window:</strong> 4 to 8 weeks for a guardrailed RAG or AI workflow module; 8 to 14 weeks for a full AI-native SaaS product.
+          </p>
+          <p style="margin-bottom: 12px;">
+            <strong>Engagement structures:</strong> Scoped AI Capability Sprint or Dedicated AI + Full-Stack Product Pod.
+          </p>
+          <p style="margin-bottom: 14px;">
+            These figures are general engineering planning ranges rather than fixed quotes or guaranteed delivery commitments. Exact milestones, team allocation, and fee schedules are confirmed only after a written Architecture RFC scoping review.
+          </p>
+          <h3 style="margin-top: 14px;">Primary Factors That Shift Scope</h3>
+          <ul class="check-list">
+              <li>Heterogeneity of ingested documents (clean markdown vs. multi-column PDFs, spreadsheets, or scanned records).</li>
+              <li>Complexity of multi-step tool calling and human-in-the-loop approval workflows.</li>
+              <li>Strictness of data residency, zero-retention provider agreements, and PII redaction rules.</li>
+              <li>Whether surrounding multi-tenant SaaS auth, billing, and UI already exist.</li>
+          </ul>
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="/contact" class="btn btn-primary btn-sm">Request a Project Estimate →</a>
+            <a href="/legal" class="btn btn-secondary btn-sm">Review MSA &amp; IP Terms</a>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="section-kicker">Honest Proof Policy</div>
+          <h2>Architecture Blueprints &amp; Technical Verification</h2>
+          <p style="margin-bottom: 12px;">
+            <strong>dot and sphere Engineering</strong> does not publish fabricated client logos, synthetic metrics, or placeholder testimonials. Instead, prospective buyers verify our architectural depth through inspectable technical artifacts before signing an SOW.
+          </p>
+          <ul class="check-list">
+            <li><a href="/case-studies" style="text-decoration:underline;">Reference Architecture Blueprints</a> — non-client system designs for multi-tenant isolation, AI guardrails, and webhook reliability.</li>
+            <li><a href="/portfolio" style="text-decoration:underline;">First-Party Interactive Systems</a> — live WebGL spatial UI, OpenAPI 3.1 contracts, and SSG runtime engineering on this site.</li>
+            <li><a href="/work" style="text-decoration:underline;">Work &amp; Honest Proof Policy</a> — how live staging pull requests and RFC reviews replace vanity claims.</li>
+            <li><a href="/security" style="text-decoration:underline;">Zero-Trust Security Practices</a> — SDLC threat modeling, RBAC, secrets hygiene, and compliance-ready patterns.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Frequently Asked Questions</div>
+            <h2 class="section-title">AI SaaS Development FAQs</h2>
+          </div>
+          <p class="section-desc">
+            Direct technical answers covering ownership, architecture boundaries, and engagement mechanics.
+          </p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do you stop an AI assistant from leaking another customer’s documents?</summary>
+            <p>We enforce tenant and role access filters directly inside the retrieval query before any chunks are scored or passed into the model prompt, backed by automated cross-tenant tests.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are we locked into a single LLM vendor if we build with dot and sphere?</summary>
+            <p>No. We abstract model invocation behind clean provider adapters and structured JSON schemas so you can swap or route across models based on cost, latency, or accuracy.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you verify AI feature accuracy before shipping changes?</summary>
+            <p>We build versioned evaluation harnesses containing representative queries, edge cases, and adversarial prompts so every prompt or retrieval change is scored before deployment.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you integrate AI workflows into our existing SaaS application?</summary>
+            <p>Yes. We frequently build isolated AI microservices or typed API endpoints that plug directly into your existing authentication, database permissions, and billing entitlements.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cement">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="section-kicker">Complementary Capabilities</div>
+          <h2>Related Engineering Services</h2>
+          <p style="margin-bottom: 14px;">Combine this engagement with specialized architecture, interface design, or API integration tracks from our studio catalog.</p>
+          <div class="tag-row">
+            <a href="/services" class="tag-pill">All Services Hub →</a>
+            <a href="/services/saas-development" class="tag-pill">SaaS Development →</a>
+            <a href="/services/api-development" class="tag-pill">API Development →</a>
+            <a href="/services/saas-mvp-development" class="tag-pill">SaaS MVP Development →</a>
+            <a href="/solutions" class="tag-pill">Architecture Solutions →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-kicker">Vertical Domain Fit</div>
+          <h2>Relevant Industry Architectures</h2>
+          <p style="margin-bottom: 14px;">Inspect domain-specific isolation, workflow, and compliance-ready engineering patterns for regulated and high-throughput sectors.</p>
+          <div class="tag-row">
+            <a href="/industries" class="tag-pill">All Industries →</a>
+            <a href="/industries/healthcare" class="tag-pill">Healthcare Workflows →</a>
+            <a href="/industries/fintech" class="tag-pill">Fintech Operations →</a>
+            <a href="/industries/education" class="tag-pill">EdTech Learning →</a>
+            <a href="/security" class="tag-pill">Zero-Trust Security →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Building an AI Feature That Must Hold Up in Production?</h2>
+            <p>Discuss your retrieval constraints, evaluation goals, and model governance needs directly with dot and sphere engineers.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="/contact" class="btn btn-dark">Scope Your AI SaaS Feature →</a>
+            <a href="/case-studies" class="btn btn-secondary">Inspect Reference Blueprints</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-prerendered="true">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand" style="margin-bottom: 14px;">
+              <div class="brand-mark">
+                <picture>
+                  <source srcset="/images/logo-icon.webp" type="image/webp" />
+                  <img src="/images/logo-icon.png" width="44" height="44" alt="dot and sphere logo" />
+                </picture>
+              </div>
+              <div>
+                <div class="brand-name">dot and sphere</div>
+                <div class="brand-sub">Indian Software Solutions • Worldwide</div>
+              </div>
+            </a>
+            <p style="font-size: 13px; color: var(--c-400); max-width: 310px;">
+              Autonomous cloud platforms, applied AI engines, and zero-trust enterprise systems built in India for global teams.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Company</p>
+            <ul>
+              <li><a href="/">3D Home Showcase</a></li>
+              <li><a href="/about">About Us &amp; Culture</a></li>
+              <li><a href="/work">Work &amp; Proof Policy</a></li>
+              <li><a href="/case-studies">Case Studies &amp; Blueprints</a></li>
+              <li><a href="/portfolio">Engineering Portfolio</a></li>
+              <li><a href="/contact">Global Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Platform &amp; Docs</p>
+            <ul>
+              <li><a href="/services">SaaS Services</a></li>
+              <li><a href="/solutions">Architecture Solutions</a></li>
+              <li><a href="/industries">Industries We Serve</a></li>
+              <li><a href="/technologies">Technology Stack</a></li>
+              <li><a href="/docs">Documentation Portal</a></li>
+              <li><a href="/blog">Engineering Blog</a></li>
+              <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+              <li><a href="/openapi.json">OpenAPI 3.1 Spec</a></li>
+              <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="footer-heading">Legal &amp; Trust</p>
+            <ul>
+              <li><a href="/security">Zero-Trust Security</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/terms">Terms &amp; Conditions</a></li>
+              <li><a href="/legal">Legal Contract (MSA)</a></li>
+              <li><a href="/cookies">Cookie Policy</a></li>
+              <li><a href="/cookie-preferences">Cookie Preferences</a></li>
+              <li><button type="button" id="open-cookie-settings" class="footer-cookie-btn">Manage Cookie Banner</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 dot and sphere. All rights reserved.</span>
+          <span class="mono">India HQ • Global Edge Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/shared/site.js"></script>
+</body>
+</html>

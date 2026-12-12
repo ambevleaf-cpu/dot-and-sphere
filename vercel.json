@@ -1,23 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "trailingSlash": false,
   "proxy": {
     "entrypoint": "proxy.js",
     "matcher": [
       "/((?!api/|images/|shared/|components/|app\\.js|favicon\\.ico|404\\.html|robots\\.txt|sitemap\\.xml|openapi\\.json|llms.*\\.txt|\\.well-known/).*)"
     ]
   },
-  "rewrites": [
-    { "source": "/service", "destination": "/services" },
-    { "source": "/case-study", "destination": "/work" },
-    { "source": "/case-studies", "destination": "/work" },
-    { "source": "/contract", "destination": "/legal" },
-    { "source": "/legal-contract", "destination": "/legal" },
-    { "source": "/privacy-policy", "destination": "/privacy" },
-    { "source": "/terms-and-condition", "destination": "/terms" },
-    { "source": "/cookie-policy", "destination": "/cookies" },
-    { "source": "/cookie-preference", "destination": "/cookie-preferences" },
-    { "source": "/documentation", "destination": "/docs" }
+  "redirects": [
+    { "source": "/service", "destination": "/services", "permanent": true },
+    { "source": "/case-study", "destination": "/work", "permanent": true },
+    { "source": "/contract", "destination": "/legal", "permanent": true },
+    { "source": "/legal-contract", "destination": "/legal", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-and-condition", "destination": "/terms", "permanent": true },
+    { "source": "/cookie-policy", "destination": "/cookies", "permanent": true },
+    { "source": "/cookie-preference", "destination": "/cookie-preferences", "permanent": true },
+    { "source": "/documentation", "destination": "/docs", "permanent": true }
   ],
   "headers": [
     {
